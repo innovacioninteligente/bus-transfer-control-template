@@ -1,0 +1,250 @@
+"use client";
+
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useFieldArray, useForm } from "react-hook-form";
+import { CalendarIcon, Loader2, PlusCircle, Trash2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { invoiceFormSchema, type InvoiceFormValues } from "@/lib/schemas";
+import { createInvoiceAction } from "@/app/actions/invoice.actions";
+import { useToast } from "@/hooks/use-toast";
+
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { Separator } from "@/components/ui/separator";
+
+export function InvoiceForm() {
+  const { toast } = useToast();
+  const form = useForm<InvoiceFormValues>({
+    resolver: zodResolver(invoiceFormSchema),
+    defaultValues: {
+      issuer: { taxId: "B12345678", name: "My Company SL", address: "123 Main St, Madrid" },
+      customer: { taxId: "A87654321", name: "Client Corp", email: "contact@clientcorp.com" },
+      invoiceNumber: `2024-${String(Math.floor(Math.random() * 9000) + 1000).padStart(4, '0')}`,
+      issueDate: new Date(),
+      dueDate: new Date(new Date().setDate(new Date().getDate() + 30)),
+      lines: [{ description: "Web Development Services", quantity: 10, unitPrice: 100, taxRate: 0.21 }],
+    },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: "lines",
+  });
+  
+  const { isSubmitting } = form.formState;
+
+  async function onSubmit(values: InvoiceFormValues) {
+    const result = await createInvoiceAction(values);
+
+    if (result.success) {
+      toast({
+        title: "Invoice Created",
+        description: `Successfully created invoice with ID: ${result.invoiceId}`,
+      });
+      form.reset();
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: result.error,
+      });
+    }
+  }
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)}>
+        <Card className="shadow-lg bg-card/80 backdrop-blur-sm">
+          <CardHeader>
+            <CardTitle className="text-3xl font-headline">Create New Invoice</CardTitle>
+            <CardDescription>
+              Fill in the details below to create a new Veri*factu compliant invoice.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-8">
+            {/* Parties Section */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold font-headline">Issuer</h3>
+                <FormField control={form.control} name="issuer.name" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Company Name</FormLabel>
+                    <FormControl><Input placeholder="Your Company Name" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}/>
+                <FormField control={form.control} name="issuer.taxId" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Tax ID (NIF)</FormLabel>
+                    <FormControl><Input placeholder="B12345678" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}/>
+                <FormField control={form.control} name="issuer.address" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Address</FormLabel>
+                    <FormControl><Input placeholder="Street, City, Country" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}/>
+              </div>
+              <div className="space-y-4">
+                <h3 className="text-lg font-semibold font-headline">Customer</h3>
+                 <FormField control={form.control} name="customer.name" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Customer Name</FormLabel>
+                    <FormControl><Input placeholder="Customer's Name" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}/>
+                <FormField control={form.control} name="customer.taxId" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Tax ID (NIF)</FormLabel>
+                    <FormControl><Input placeholder="A87654321" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}/>
+                <FormField control={form.control} name="customer.email" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Email</FormLabel>
+                    <FormControl><Input placeholder="customer@example.com" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}/>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Invoice Details Section */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold font-headline">Invoice Details</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <FormField control={form.control} name="invoiceNumber" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Invoice Number</FormLabel>
+                    <FormControl><Input placeholder="2024-0001" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}/>
+                 <FormField control={form.control} name="issueDate" render={({ field }) => (
+                  <FormItem className="flex flex-col pt-2">
+                    <FormLabel>Issue Date</FormLabel>
+                    <Popover><PopoverTrigger asChild>
+                      <FormControl>
+                        <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
+                          {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
+                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus />
+                    </PopoverContent></Popover>
+                    <FormMessage />
+                  </FormItem>
+                )}/>
+                <FormField control={form.control} name="dueDate" render={({ field }) => (
+                  <FormItem className="flex flex-col pt-2">
+                    <FormLabel>Due Date</FormLabel>
+                     <Popover><PopoverTrigger asChild>
+                      <FormControl>
+                        <Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>
+                          {field.value ? format(field.value, "PPP") : <span>Pick a date</span>}
+                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus />
+                    </PopoverContent></Popover>
+                    <FormMessage />
+                  </FormItem>
+                )}/>
+              </div>
+            </div>
+            
+            <Separator />
+
+            {/* Line Items Section */}
+            <div className="space-y-4">
+                <h3 className="text-lg font-semibold font-headline">Line Items</h3>
+                <div className="space-y-4">
+                  {fields.map((field, index) => (
+                    <div key={field.id} className="flex items-start gap-4 p-4 border rounded-lg bg-background/50">
+                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 flex-grow">
+                        <FormField control={form.control} name={`lines.${index}.description`} render={({ field }) => (
+                          <FormItem className="col-span-12 sm:col-span-5">
+                            <FormLabel className="sr-only">Description</FormLabel>
+                            <FormControl><Input placeholder="Item Description" {...field} /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}/>
+                        <FormField control={form.control} name={`lines.${index}.quantity`} render={({ field }) => (
+                           <FormItem className="col-span-4 sm:col-span-2">
+                            <FormLabel className="sr-only">Quantity</FormLabel>
+                            <FormControl><Input type="number" placeholder="Qty" {...field} /></FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}/>
+                        <FormField control={form.control} name={`lines.${index}.unitPrice`} render={({ field }) => (
+                          <FormItem className="col-span-4 sm:col-span-2">
+                             <FormLabel className="sr-only">Unit Price</FormLabel>
+                            <FormControl><Input type="number" placeholder="Price" {...field} /></FormControl>
+                             <FormMessage />
+                          </FormItem>
+                        )}/>
+                         <FormField control={form.control} name={`lines.${index}.taxRate`} render={({ field }) => (
+                          <FormItem className="col-span-4 sm:col-span-2">
+                             <FormLabel className="sr-only">Tax Rate</FormLabel>
+                            <FormControl><Input type="number" step="0.01" placeholder="Tax (0.21)" {...field} /></FormControl>
+                             <FormMessage />
+                          </FormItem>
+                        )}/>
+                      </div>
+                      <Button variant="ghost" size="icon" onClick={() => remove(index)} className="shrink-0 text-destructive hover:bg-destructive/10 hover:text-destructive mt-1">
+                        <Trash2 className="h-4 w-4" />
+                        <span className="sr-only">Remove item</span>
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+                <Button type="button" variant="outline" size="sm" onClick={() => append({ description: "", quantity: 1, unitPrice: 0, taxRate: 0.21 })}>
+                  <PlusCircle className="mr-2 h-4 w-4" /> Add Item
+                </Button>
+            </div>
+          </CardContent>
+          <CardFooter>
+            <Button type="submit" size="lg" className="w-full md:w-auto bg-accent text-accent-foreground hover:bg-accent/90" disabled={isSubmitting}>
+              {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              Create and Issue Invoice
+            </Button>
+          </CardFooter>
+        </Card>
+      </form>
+    </Form>
+  );
+}
