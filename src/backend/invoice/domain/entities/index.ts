@@ -1,7 +1,26 @@
-import type { InvoiceLine, Issuer, Customer } from "@/types";
 import { Timestamp } from "firebase/firestore";
 
-export { type InvoiceLine, type Issuer, type Customer };
+export interface Issuer {
+  id?: string;
+  taxId: string;
+  name: string;
+  address: string;
+  certificateSecretId: string;
+}
+
+export interface Customer {
+  id?: string;
+  taxId: string;
+  name: string;
+  email: string;
+}
+
+export interface InvoiceLine {
+  description: string;
+  quantity: number;
+  unitPrice: number;
+  taxRate: number; // e.g., 0.21 for 21%
+}
 
 export class Invoice {
   id?: string;

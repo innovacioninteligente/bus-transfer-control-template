@@ -1,4 +1,4 @@
-import type { BillingRecord, Invoice } from './entities';
+import type { BillingRecord, Invoice } from '../entities';
 
 export interface InvoiceRepository {
   findLastBillingRecord(issuerId: string): Promise<BillingRecord | null>;

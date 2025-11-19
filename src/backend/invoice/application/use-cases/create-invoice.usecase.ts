@@ -1,6 +1,6 @@
-import { Invoice, BillingRecord, type InvoiceLine } from '@/domain/entities';
-import type { InvoiceRepository, SigningService } from '@/domain/ports';
-import { generateSha256Hash } from '@/services/hashService';
+import { Invoice, BillingRecord, type InvoiceLine } from '@/backend/invoice/domain/entities';
+import type { InvoiceRepository, SigningService } from '@/backend/invoice/domain/ports';
+import { generateSha256Hash } from '@/lib/hash';
 import { Timestamp } from 'firebase/firestore';
 
 export interface CreateInvoiceData {

@@ -1,6 +1,6 @@
 import { db } from '@/lib/firebase';
-import type { InvoiceRepository } from '@/domain/ports';
-import type { BillingRecord, Invoice } from '@/domain/entities';
+import type { InvoiceRepository } from '@/backend/invoice/domain/ports';
+import type { BillingRecord, Invoice } from '@/backend/invoice/domain/entities';
 import {
   collection,
   query,

@@ -1,4 +1,4 @@
-import type { SigningService } from '@/domain/ports';
+import type { SigningService } from '@/backend/invoice/domain/ports';
 
 /**
  * Placeholder implementation of the SigningService.
