@@ -61,28 +61,41 @@ export class CreateInvoiceUseCase {
       electronicSignature: electronicSignature,
     });
     
-    // 6. Map data to Verifacti format (Task 1.3)
-    const verifactiPayload = invoiceToVerifactiJSON(
-      { ...invoice, id: 'temp-id' }, // Pass a temporary ID for mapping
-      { ...data.issuer, certificateSecretId: "placeholder" }, // full issuer
-      data.customer, // full customer
-      billingRecord
-    );
+    try {
+      // 6. Map data to Verifacti format (Task 1.3)
+      const verifactiPayload = invoiceToVerifactiJSON(
+        { ...invoice, id: 'temp-id' }, // Pass a temporary ID for mapping
+        { ...data.issuer, certificateSecretId: "placeholder" }, // full issuer
+        data.customer, // full customer
+        billingRecord
+      );
 
-    // 7. Send to Verifacti API
-    const verifactiResponse = await sendToVerifacti(verifactiPayload);
+      // 7. Send to Verifacti API
+      const verifactiResponse = await sendToVerifacti(verifactiPayload);
 
-    // 8. Update invoice with data from Verifacti
-    invoice.verifactiId = verifactiResponse.id;
-    invoice.qrCodeContent = verifactiResponse.qr;
-    invoice.aeatStatus = 'ACCEPTED'; // Assuming success, Task 2.2 will add error handling
-
-    // 9. Persist entities in a single transaction via the repository port
-    const { invoiceId } = await this.invoiceRepository.saveInvoiceAndBillingRecord(
-      invoice,
-      billingRecord
-    );
-
-    return { invoiceId };
+      // 8. Update invoice with data from Verifacti on success
+      invoice.verifactiId = verifactiResponse.id;
+      invoice.qrCodeContent = verifactiResponse.qr;
+      invoice.aeatStatus = 'ACCEPTED';
+    
+    } catch (error) {
+       // 9. Handle errors from Verifacti API
+       console.error('[CreateInvoiceUseCase] Error from Verifacti:', error);
+       invoice.aeatStatus = 'REJECTED';
+       // We still want to save the invoice to have a record of the attempt
+       // The repository will save the invoice with the REJECTED status
+       // Re-throw the error so the action layer can inform the user
+       if (error instanceof Error) {
+        throw new Error(`Verifacti Error: ${error.message}`);
+       }
+       throw new Error('An unknown error occurred while communicating with Verifacti.');
+    } finally {
+       // 10. Persist entities in a single transaction via the repository port
+      const { invoiceId } = await this.invoiceRepository.saveInvoiceAndBillingRecord(
+        invoice,
+        billingRecord
+      );
+       return { invoiceId };
+    }
   }
 }

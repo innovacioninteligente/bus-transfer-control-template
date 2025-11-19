@@ -61,15 +61,20 @@ export function InvoiceForm() {
 
     if (result.success) {
       toast({
-        title: "Invoice Created",
-        description: `Successfully created invoice with ID: ${result.invoiceId}`,
+        title: "Invoice Registration Success",
+        description: `Successfully registered invoice with Verifacti. ID: ${result.invoiceId}`,
       });
-      form.reset();
+      // You might want to reset the form to a new random invoice number
+      form.reset({
+        ...form.getValues(), // keep issuer/customer data if desired
+        invoiceNumber: `2024-${String(Math.floor(Math.random() * 9000) + 1000).padStart(4, '0')}`,
+        lines: [{ description: "", quantity: 1, unitPrice: 0, taxRate: 0.21 }],
+      });
     } else {
       toast({
         variant: "destructive",
-        title: "Error",
-        description: result.error,
+        title: "Invoice Registration Failed",
+        description: result.error || "An unknown error occurred.",
       });
     }
   }
@@ -81,7 +86,7 @@ export function InvoiceForm() {
           <CardHeader>
             <CardTitle className="text-3xl">Create New Invoice</CardTitle>
             <CardDescription>
-              Fill in the details below to create a new Veri*factu compliant invoice.
+              Fill in the details below to create a new Veri*factu compliant invoice. To test the error handling, use 'INVALID_NIF' as the customer's Tax ID.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-8">

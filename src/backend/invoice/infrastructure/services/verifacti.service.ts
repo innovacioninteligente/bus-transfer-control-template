@@ -36,7 +36,7 @@ export async function sendToVerifacti(payload: any): Promise<VerifactiResponse> 
     });
 
     if (!response.ok) {
-        // Handle API errors (this will be done in Task 2.2)
+        // Handle API errors (this is Task 2.2)
         const errorBody = await response.json();
         throw new Error(`Verifacti API Error: ${response.status} ${JSON.stringify(errorBody)}`);
     }
@@ -44,9 +44,17 @@ export async function sendToVerifacti(payload: any): Promise<VerifactiResponse> 
     return response.json();
     */
 
-    // For now, return a simulated successful response
-    await new Promise(resolve => setTimeout(resolve, 500)); // Simulate network delay
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 500)); 
 
+    // --- MOCK ERROR HANDLING ---
+    // Simulate an error if the customer NIF is a specific value for testing
+    if (payload?.receptor?.nif === 'INVALID_NIF') {
+        console.error('[Verifacti Service] Simulating API error: Invalid NIF.');
+        throw new Error('NIF del cliente no es válido. Código de error: 400 - Bad Request.');
+    }
+
+    // For now, return a simulated successful response
     const mockResponse: VerifactiResponse = {
         id: `vf-${crypto.randomUUID()}`,
         qr: `https://www.aeat.es/qr/${payload.serie_factura}/${payload.num_factura}/${payload.fecha_expedicion}`,
