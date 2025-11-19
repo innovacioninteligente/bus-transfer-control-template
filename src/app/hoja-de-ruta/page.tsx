@@ -33,15 +33,15 @@ const roadmapData = [
         requirements: [
             { id: "1.1", title: "Actualización de Modelos", tasks: [{ description: "Añadir campos verifactiId, qrCodeContent, aeatStatus a las entidades.", owner: "gemini" }], status: "completado" },
             { id: "1.2", title: "Ajuste del BillingRecord", tasks: [{ description: "Asegurar que el encadenamiento de hash SHA-256 interno continúa funcionando.", owner: "gemini" }], status: "completado" },
-            { id: "1.3", title: "Normalización de Datos", tasks: [{ description: "Crear un mapper dedicado (invoiceToVerifactiJSON) para transformar datos de Firestore al payload de Verifacti.", owner: "gemini" }], status: "pendiente" },
+            { id: "1.3", title: "Normalización de Datos", tasks: [{ description: "Crear un mapper dedicado (invoiceToVerifactiJSON) para transformar datos de Firestore al payload de Verifacti.", owner: "gemini" }], status: "completado" },
         ],
     },
     {
         phase: "FASE 2: Integración de Creación y Firma",
         objective: "Implementar la comunicación real con Verifacti para la creación de facturas.",
         requirements: [
-            { id: "2.1", title: "Implementación de createInvoice API Route", tasks: [{ description: "Modificar la API para generar el registro, enviarlo a Verifacti y guardar los metadatos.", owner: "gemini" }], status: "pendiente" },
-            { id: "2.2", title: "Manejo de Errores de Firma", tasks: [{ description: "Implementar la gestión de errores de la API de Verifacti, actualizando el estado de la factura si el registro falla.", owner: "gemini" }], status: "pendiente" },
+            { id: "2.1", title: "Implementación de createInvoice API Route", tasks: [{ description: "Modificar la API para generar el registro, enviarlo a Verifacti y guardar los metadatos.", owner: "gemini" }], status: "completado" },
+            { id: "2.2", title: "Manejo de Errores de Firma", tasks: [{ description: "Implementar la gestión de errores de la API de Verifacti, actualizando el estado de la factura si el registro falla.", owner: "gemini" }], status: "completado" },
         ],
     },
     {
