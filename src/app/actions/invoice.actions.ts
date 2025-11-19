@@ -4,7 +4,6 @@ import { z } from 'zod';
 import { invoiceFormSchema } from '@/lib/schemas';
 import { CreateInvoiceUseCase } from '@/backend/invoice/application/use-cases/create-invoice.usecase';
 import { FirestoreInvoiceRepository } from '@/backend/invoice/infrastructure/repositories/firestore.repository';
-import { PlaceholderSigningService } from '@/backend/invoice/infrastructure/services/signing.service';
 import type { Issuer, Customer } from '@/backend/invoice/domain/entities';
 import { db } from '@/lib/firebase';
 import { collection, doc, setDoc, getDocs, query, where } from 'firebase/firestore';
@@ -42,8 +41,8 @@ export async function createInvoiceAction(values: z.infer<typeof invoiceFormSche
 
     // Composition Root: Instantiate dependencies for the use case
     const invoiceRepository = new FirestoreInvoiceRepository();
-    const signingService = new PlaceholderSigningService();
-    const createInvoiceUseCase = new CreateInvoiceUseCase(invoiceRepository, signingService);
+    // The PlaceholderSigningService is no longer needed here as Verifacti handles the signing
+    const createInvoiceUseCase = new CreateInvoiceUseCase(invoiceRepository);
 
     // Execute the use case
     const result = await createInvoiceUseCase.execute({

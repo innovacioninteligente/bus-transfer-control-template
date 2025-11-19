@@ -5,6 +5,9 @@ import type { SigningService } from '@/backend/invoice/domain/ports';
  * In a real application, this service would interact with a secure key management
  * system (like Google Cloud KMS, Azure Key Vault, or a hardware security module)
  * to sign the data hash with a private key.
+ *
+ * NOTE: With the Verifacti integration, this service is no longer used for invoice CREATION,
+ * as Verifacti handles the signing process. It might still be used for other internal purposes.
  */
 export class PlaceholderSigningService implements SigningService {
   /**

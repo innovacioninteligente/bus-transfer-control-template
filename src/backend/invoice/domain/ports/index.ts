@@ -5,10 +5,12 @@ export interface InvoiceRepository {
   saveInvoiceAndBillingRecord(invoice: Invoice, record: BillingRecord): Promise<{invoiceId: string; recordId: string}>;
 }
 
-export interface HashingService {
-  generate(data: string): Promise<string>;
-}
+// Hashing is now a local utility, not a port
+// export interface HashingService {
+//   generate(data: string): Promise<string>;
+// }
 
+// Signing is now handled by Verifacti, so this port is no longer needed for creation
 export interface SigningService {
   sign(data: string): Promise<string>;
 }
