@@ -94,7 +94,7 @@ export default function RoadmapPage() {
       <Header />
       <main className="w-full max-w-6xl px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold font-headline text-primary">Hoja de Ruta del Proyecto</h1>
+          <h1 className="text-4xl font-bold text-primary">Hoja de Ruta del Proyecto</h1>
           <p className="text-lg text-muted-foreground mt-2">Cumplimiento Veri*factu con Integración de Verifacti</p>
         </div>
 
@@ -102,7 +102,7 @@ export default function RoadmapPage() {
           {roadmapData.map((phaseData, index) => (
             <Card key={index} className="bg-card/60">
               <CardHeader>
-                <CardTitle className="flex items-center gap-3 text-2xl font-headline">
+                <CardTitle className="flex items-center gap-3 text-2xl">
                   <Milestone className="h-6 w-6 text-accent"/>
                   {phaseData.phase}
                 </CardTitle>

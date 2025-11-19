@@ -79,7 +79,7 @@ export function InvoiceForm() {
       <form onSubmit={form.handleSubmit(onSubmit)}>
         <Card className="shadow-lg bg-card/80 backdrop-blur-sm">
           <CardHeader>
-            <CardTitle className="text-3xl font-headline">Create New Invoice</CardTitle>
+            <CardTitle className="text-3xl">Create New Invoice</CardTitle>
             <CardDescription>
               Fill in the details below to create a new Veri*factu compliant invoice.
             </CardDescription>
@@ -88,7 +88,7 @@ export function InvoiceForm() {
             {/* Parties Section */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold font-headline">Issuer</h3>
+                <h3 className="text-lg font-semibold">Issuer</h3>
                 <FormField control={form.control} name="issuer.name" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Company Name</FormLabel>
@@ -112,7 +112,7 @@ export function InvoiceForm() {
                 )}/>
               </div>
               <div className="space-y-4">
-                <h3 className="text-lg font-semibold font-headline">Customer</h3>
+                <h3 className="text-lg font-semibold">Customer</h3>
                  <FormField control={form.control} name="customer.name" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Customer Name</FormLabel>
@@ -141,7 +141,7 @@ export function InvoiceForm() {
 
             {/* Invoice Details Section */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold font-headline">Invoice Details</h3>
+              <h3 className="text-lg font-semibold">Invoice Details</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <FormField control={form.control} name="invoiceNumber" render={({ field }) => (
                   <FormItem>
@@ -191,7 +191,7 @@ export function InvoiceForm() {
 
             {/* Line Items Section */}
             <div className="space-y-4">
-                <h3 className="text-lg font-semibold font-headline">Line Items</h3>
+                <h3 className="text-lg font-semibold">Line Items</h3>
                 <div className="space-y-4">
                   {fields.map((field, index) => (
                     <div key={field.id} className="flex items-start gap-4 p-4 border rounded-lg bg-background/50">
