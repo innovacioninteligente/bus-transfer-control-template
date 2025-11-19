@@ -15,6 +15,9 @@ export class Invoice {
   totalTax: number;
   totalAmount: number;
   status: 'draft' | 'issued' | 'cancelled';
+  verifactiId?: string;
+  qrCodeContent?: string;
+  aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED';
 
   constructor(
     props: Omit<Invoice, 'status' | 'id'> & { id?: string }
@@ -30,6 +33,9 @@ export class Invoice {
     this.totalTax = props.totalTax;
     this.totalAmount = props.totalAmount;
     this.status = 'draft';
+    this.verifactiId = props.verifactiId;
+    this.qrCodeContent = props.qrCodeContent;
+    this.aeatStatus = props.aeatStatus;
   }
 
   public issue(): void {

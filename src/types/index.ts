@@ -34,6 +34,9 @@ export interface Invoice {
   totalTax: number;
   totalAmount: number;
   status: 'draft' | 'issued' | 'cancelled';
+  verifactiId?: string;
+  qrCodeContent?: string;
+  aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED';
 }
 
 export interface BillingRecord {
