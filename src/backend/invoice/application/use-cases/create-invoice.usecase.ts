@@ -1,15 +1,18 @@
-import { Invoice, BillingRecord, type InvoiceLine } from '@/backend/invoice/domain/entities';
+import { Invoice, BillingRecord, type InvoiceLine, type Issuer, type Customer } from '@/backend/invoice/domain/entities';
 import type { InvoiceRepository, SigningService } from '@/backend/invoice/domain/ports';
 import { generateSha256Hash } from '@/lib/hash';
 import { Timestamp } from 'firebase/firestore';
+import { invoiceToVerifactiJSON } from '@/backend/invoice/infrastructure/services/verifacti.mapper';
 
 export interface CreateInvoiceData {
-  issuerId: string;
-  customerId: string;
+  issuer: Omit<Issuer, 'id' | 'certificateSecretId'>;
+  customer: Omit<Customer, 'id'>;
   invoiceNumber: string;
   issueDate: Date;
   dueDate: Date;
   lines: InvoiceLine[];
+  issuerId: string;
+  customerId: string;
 }
 
 export class CreateInvoiceUseCase {
@@ -62,10 +65,20 @@ export class CreateInvoiceUseCase {
       invoice,
       billingRecord
     );
+    
+    // 7. Map data to Verifacti format (Task 1.3)
+    const verifactiPayload = invoiceToVerifactiJSON(
+      { ...invoice, id: invoiceId },
+      { ...data.issuer, certificateSecretId: "placeholder" }, // full issuer
+      data.customer, // full customer
+      billingRecord
+    );
 
-    // 7. (Placeholder) In a real scenario, you would now send the billing record
+    // 8. (Placeholder) In a real scenario, you would now send the billing record
     // to the tax agency's API (e.g., Veri*factu)
-    console.log(`[UseCase] Placeholder for sending record ${invoiceId} to tax agency.`);
+    console.log(`[UseCase] Mapped Verifacti Payload for invoice ${invoiceId}:`);
+    console.log(JSON.stringify(verifactiPayload, null, 2));
+
 
     return { invoiceId };
   }

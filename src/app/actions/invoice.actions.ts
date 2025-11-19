@@ -48,6 +48,16 @@ export async function createInvoiceAction(values: z.infer<typeof invoiceFormSche
     // Execute the use case
     const result = await createInvoiceUseCase.execute({
       ...invoiceData,
+      issuer: {
+        name: issuer.name,
+        address: issuer.address,
+        taxId: issuer.taxId
+      },
+      customer: {
+        name: customer.name,
+        email: customer.email,
+        taxId: customer.taxId
+      },
       issuerId,
       customerId
     });
