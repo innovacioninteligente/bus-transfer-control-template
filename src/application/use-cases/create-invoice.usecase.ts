@@ -1,6 +1,6 @@
-import { generateInvoiceHash, type InvoiceHashInput } from '@/ai/flows/invoice-hash-generation';
 import { Invoice, BillingRecord, type InvoiceLine } from '@/domain/entities';
 import type { InvoiceRepository, SigningService } from '@/domain/ports';
+import { generateSha256Hash } from '@/services/hashService';
 import { Timestamp } from 'firebase/firestore';
 
 export interface CreateInvoiceData {
@@ -23,29 +23,27 @@ export class CreateInvoiceUseCase {
     const lastRecord = await this.invoiceRepository.findLastBillingRecord(data.issuerId);
     const previousRecordHash = lastRecord?.currentRecordHash ?? 'START_OF_CHAIN';
 
-    // 2. Prepare data for the AI-powered hashing and calculation flow
-    const hashInput: InvoiceHashInput = {
-      issuerId: data.issuerId,
-      invoiceNumber: data.invoiceNumber,
-      issueDate: data.issueDate.toISOString().split('T')[0], // YYYY-MM-DD
-      lines: data.lines,
-      previousRecordHash: previousRecordHash,
-    };
+    // 2. Calculate totals directly in the use case
+    const subtotal = data.lines.reduce((acc, line) => acc + line.quantity * line.unitPrice, 0);
+    const totalTax = data.lines.reduce((acc, line) => acc + line.quantity * line.unitPrice * line.taxRate, 0);
+    const totalAmount = subtotal + totalTax;
 
-    // 3. Call the Genkit flow to get calculated totals and the new hash
-    const hashOutput = await generateInvoiceHash(hashInput);
-
+    // 3. Prepare data string and generate hash
+    const issueDateString = data.issueDate.toISOString().split('T')[0]; // YYYY-MM-DD
+    const dataToHash = `${data.issuerId}${data.invoiceNumber}${issueDateString}${totalAmount}${previousRecordHash}`;
+    const currentRecordHash = await generateSha256Hash(dataToHash);
+    
     // 4. (Placeholder) Sign the newly generated hash
-    const electronicSignature = await this.signingService.sign(hashOutput.currentRecordHash);
+    const electronicSignature = await this.signingService.sign(currentRecordHash);
 
     // 5. Create domain entities
     const invoice = new Invoice({
       ...data,
       issueDate: Timestamp.fromDate(data.issueDate),
       dueDate: Timestamp.fromDate(data.dueDate),
-      subtotal: hashOutput.subtotal,
-      totalTax: hashOutput.totalTax,
-      totalAmount: hashOutput.totalAmount,
+      subtotal: subtotal,
+      totalTax: totalTax,
+      totalAmount: totalAmount,
     });
     invoice.issue(); // Mark as issued
 
@@ -55,7 +53,7 @@ export class CreateInvoiceUseCase {
       recordType: 'creation',
       timestamp: Timestamp.now(), // This will be replaced by serverTimestamp
       previousRecordHash: previousRecordHash,
-      currentRecordHash: hashOutput.currentRecordHash,
+      currentRecordHash: currentRecordHash,
       electronicSignature: electronicSignature,
     });
 
