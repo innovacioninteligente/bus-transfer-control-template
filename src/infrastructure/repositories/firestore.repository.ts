@@ -14,7 +14,7 @@ import {
 } from 'firebase/firestore';
 
 export class FirestoreInvoiceRepository implements InvoiceRepository {
-  async findLastBillingRecord(issuerId: string): Promise<{ hash: string } | null> {
+  async findLastBillingRecord(issuerId: string): Promise<BillingRecord | null> {
     const recordsRef = collection(db, 'billing_records');
     const q = query(
       recordsRef,
@@ -29,8 +29,7 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
       return null;
     }
 
-    const lastRecord = querySnapshot.docs[0].data();
-    return { hash: lastRecord.currentRecordHash };
+    return querySnapshot.docs[0].data() as BillingRecord;
   }
 
   async saveInvoiceAndBillingRecord(

@@ -32,7 +32,7 @@ const roadmapData = [
         objective: "Adaptar entidades y lógica de hashing para incluir metadatos de Verifacti.",
         requirements: [
             { id: "1.1", title: "Actualización de Modelos", tasks: [{ description: "Añadir campos verifactiId, qrCodeContent, aeatStatus a las entidades.", owner: "gemini" }], status: "completado" },
-            { id: "1.2", title: "Ajuste del BillingRecord", tasks: [{ description: "Asegurar que el encadenamiento de hash SHA-256 interno continúa funcionando.", owner: "gemini" }], status: "pendiente" },
+            { id: "1.2", title: "Ajuste del BillingRecord", tasks: [{ description: "Asegurar que el encadenamiento de hash SHA-256 interno continúa funcionando.", owner: "gemini" }], status: "completado" },
             { id: "1.3", title: "Normalización de Datos", tasks: [{ description: "Crear un mapper dedicado (invoiceToVerifactiJSON) para transformar datos de Firestore al payload de Verifacti.", owner: "gemini" }], status: "pendiente" },
         ],
     },

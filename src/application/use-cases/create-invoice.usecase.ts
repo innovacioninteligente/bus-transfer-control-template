@@ -21,7 +21,7 @@ export class CreateInvoiceUseCase {
   async execute(data: CreateInvoiceData): Promise<{ invoiceId: string }> {
     // 1. Fetch the previous billing record hash
     const lastRecord = await this.invoiceRepository.findLastBillingRecord(data.issuerId);
-    const previousRecordHash = lastRecord?.hash ?? 'START_OF_CHAIN';
+    const previousRecordHash = lastRecord?.currentRecordHash ?? 'START_OF_CHAIN';
 
     // 2. Prepare data for the AI-powered hashing and calculation flow
     const hashInput: InvoiceHashInput = {
