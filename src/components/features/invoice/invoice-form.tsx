@@ -46,6 +46,7 @@ export function InvoiceForm() {
       issueDate: new Date(),
       dueDate: new Date(new Date().setDate(new Date().getDate() + 30)),
       lines: [{ description: "Web Development Services", quantity: 10, unitPrice: 100, taxRate: 0.21 }],
+      invoiceType: 'F1'
     },
   });
 
@@ -128,7 +129,7 @@ export function InvoiceForm() {
                 <FormField control={form.control} name="customer.taxId" render={({ field }) => (
                   <FormItem>
                     <FormLabel>Tax ID (NIF)</FormLabel>
-                    <FormControl><Input placeholder="A87654321" {...field} /></FormControl>
+                    <FormControl><Input placeholder="A87654321 (optional for non-spanish)" {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )}/>

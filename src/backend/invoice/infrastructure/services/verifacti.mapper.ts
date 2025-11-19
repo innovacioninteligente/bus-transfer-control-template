@@ -2,8 +2,7 @@ import type { Invoice, Issuer, Customer, BillingRecord } from '@/backend/invoice
 
 /**
  * Transforms internal invoice data into the JSON format required by the Verifacti API.
- * NOTE: This is a presumptive structure based on common invoicing API patterns.
- * It should be verified against the official Verifacti API documentation.
+ * This mapper handles different customer identification types (NIF, VIES, Passport, etc.).
  *
  * @param invoice - The internal Invoice object.
  * @param issuer - The internal Issuer object.
@@ -22,12 +21,36 @@ export function invoiceToVerifactiJSON(
     return date.toDate().toISOString().split('T')[0];
   };
 
+  const receptor = () => {
+    let receptorData: any = {
+      nombre_razon_social: customer.name,
+      email: customer.email,
+    };
+    if (customer.taxId) {
+      receptorData.nif = customer.taxId;
+    } else if (customer.id_otro) {
+      receptorData.id_otro = {
+        codigo_pais: customer.id_otro.codigo_pais,
+        id_type: customer.id_otro.id_type,
+        id: customer.id_otro.id,
+      };
+    }
+    // For simplified invoices, customer details are not included in the 'receptor' block
+    if (invoice.invoiceType === 'F2') {
+        return undefined;
+    }
+    return receptorData;
+  }
+
   return {
     // Invoice identification
     serie_factura: invoice.invoiceNumber.split('-')[0] || '',
     num_factura: invoice.invoiceNumber,
     fecha_expedicion: formatDate(invoice.issueDate),
     hora_expedicion: invoice.issueDate.toDate().toTimeString().split(' ')[0], // HH:MM:SS
+    tipo_factura: invoice.invoiceType,
+    descripcion: `Factura ${invoice.invoiceType === 'F1' ? 'normal' : 'simplificada'}`,
+
 
     // Issuer details
     emisor: {
@@ -37,11 +60,7 @@ export function invoiceToVerifactiJSON(
     },
 
     // Customer details
-    receptor: {
-      nif: customer.taxId,
-      nombre_razon_social: customer.name,
-      email: customer.email,
-    },
+    receptor: receptor(),
 
     // Invoice line items
     items: invoice.lines.map(line => ({
@@ -49,7 +68,7 @@ export function invoiceToVerifactiJSON(
       cantidad: line.quantity,
       precio_unitario: line.unitPrice,
       importe: line.quantity * line.unitPrice,
-      tipo_impositivo: line.taxRate * 100, // Assuming Verifacti wants percentage
+      tipo_impositivo: line.taxRate * 100, // Verifacti expects percentage
     })),
 
     // Totals
@@ -60,19 +79,13 @@ export function invoiceToVerifactiJSON(
     },
 
     // Veri*factu specific data
-    // This is the core of the Veri*factu compliance
     registro_verifactu: {
       hash_anterior: billingRecord.previousRecordHash,
-      // The current hash is sent for Verifacti to sign it.
-      // Verifacti will generate its own signature which becomes the "firma"
-      hash_actual_sin_firma: billingRecord.currentRecordHash, 
-      // The signature from our system (placeholder for now)
+      hash_actual_sin_firma: billingRecord.currentRecordHash,
       firma_dispositivo: billingRecord.electronicSignature,
-      // Timestamp from our system
       timestamp: billingRecord.timestamp.toDate().toISOString(),
     },
     
-    // URL for callbacks or notifications from Verifacti (optional, but good practice)
     // callback_url: "https://yourapp.com/api/verifactu/webhook"
   };
 }

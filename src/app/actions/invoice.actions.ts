@@ -10,16 +10,16 @@ import { collection, doc, setDoc, getDocs, query, where } from 'firebase/firesto
 
 
 // Helper to find or create a document
-async function findOrCreateDoc(collectionName: string, taxId: string, data: Omit<Issuer | Customer, 'id' | 'taxId'>): Promise<string> {
+async function findOrCreateDoc(collectionName: string, queryField: string, queryValue: string, data: Omit<Issuer | Customer, 'id'>): Promise<string> {
   const collRef = collection(db, collectionName);
-  const q = query(collRef, where('taxId', '==', taxId));
+  const q = query(collRef, where(queryField, '==', queryValue));
   const snapshot = await getDocs(q);
 
   if (!snapshot.empty) {
     return snapshot.docs[0].id;
   } else {
     const newDocRef = doc(collRef);
-    await setDoc(newDocRef, { ...data, taxId, id: newDocRef.id });
+    await setDoc(newDocRef, { ...data, id: newDocRef.id });
     return newDocRef.id;
   }
 }
@@ -29,19 +29,24 @@ export async function createInvoiceAction(values: z.infer<typeof invoiceFormSche
   try {
     const validation = invoiceFormSchema.safeParse(values);
     if (!validation.success) {
-      return { success: false, error: 'Invalid input data.' };
+        const errors = validation.error.flatten().fieldErrors;
+        const errorMessage = Object.entries(errors).map(([key, value]) => `${key}: ${value}`).join("\n");
+      return { success: false, error: `Invalid input data: ${errorMessage}` };
     }
     
     const { issuer, customer, ...invoiceData } = validation.data;
 
     // In a real app, issuer certificate would be handled securely
-    const issuerId = await findOrCreateDoc('issuers', issuer.taxId, { name: issuer.name, address: issuer.address, certificateSecretId: 'placeholder_secret_id'});
-    const customerId = await findOrCreateDoc('customers', customer.taxId, { name: customer.name, email: customer.email });
+    const issuerId = await findOrCreateDoc('issuers', 'taxId', issuer.taxId, { name: issuer.name, address: issuer.address, certificateSecretId: 'placeholder_secret_id'});
+    
+    // Use taxId for Spanish customers, or a composite key for others
+    const customerQueryField = customer.taxId ? 'taxId' : 'id_otro.id';
+    const customerQueryValue = customer.taxId || customer.id_otro!.id;
+    const customerId = await findOrCreateDoc('customers', customerQueryField, customerQueryValue, { name: customer.name, email: customer.email, taxId: customer.taxId, id_otro: customer.id_otro });
 
 
-    // Composition Root: Instantiate dependencies for the use case
+    // Composition Root
     const invoiceRepository = new FirestoreInvoiceRepository();
-    // The PlaceholderSigningService is no longer needed here as Verifacti handles the signing
     const createInvoiceUseCase = new CreateInvoiceUseCase(invoiceRepository);
 
     // Execute the use case
@@ -52,13 +57,10 @@ export async function createInvoiceAction(values: z.infer<typeof invoiceFormSche
         address: issuer.address,
         taxId: issuer.taxId
       },
-      customer: {
-        name: customer.name,
-        email: customer.email,
-        taxId: customer.taxId
-      },
+      customer: customer,
       issuerId,
-      customerId
+      customerId,
+      invoiceType: invoiceData.invoiceType,
     });
 
     return { success: true, invoiceId: result.invoiceId };

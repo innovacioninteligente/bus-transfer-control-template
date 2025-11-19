@@ -8,11 +8,18 @@ export interface Issuer {
   certificateSecretId: string;
 }
 
+export interface CustomerIdOtro {
+    codigo_pais: string;
+    id_type: "02" | "03" | "04" | "05" | "06"; // 02: VIES, 03: Passport...
+    id: string;
+}
+
 export interface Customer {
   id?: string;
-  taxId: string;
+  taxId?: string; // NIF
+  id_otro?: CustomerIdOtro;
   name: string;
-  email: string;
+  email?: string;
 }
 
 export interface InvoiceLine {
@@ -37,6 +44,7 @@ export class Invoice {
   verifactiId?: string;
   qrCodeContent?: string;
   aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED';
+  invoiceType: 'F1' | 'F2'; // F1: Normal, F2: Simplificada
 
   constructor(
     props: Omit<Invoice, 'status' | 'id'> & { id?: string }
@@ -55,6 +63,7 @@ export class Invoice {
     this.verifactiId = props.verifactiId;
     this.qrCodeContent = props.qrCodeContent;
     this.aeatStatus = props.aeatStatus;
+    this.invoiceType = props.invoiceType || 'F1';
   }
 
   public issue(): void {
@@ -69,7 +78,7 @@ export class BillingRecord {
   id?: string;
   invoiceId: string;
   issuerId: string;
-  recordType: 'creation' | 'cancellation';
+  recordType: 'creation' | 'cancellation' | 'modification';
   timestamp: Timestamp;
   previousRecordHash: string;
   currentRecordHash: string;
@@ -80,7 +89,7 @@ export class BillingRecord {
     this.id = props.id;
     this.invoiceId = props.invoiceId;
     this.issuerId = props.issuerId;
-    this.recordType = 'creation';
+    this.recordType = props.recordType || 'creation';
     this.timestamp = props.timestamp;
     this.previousRecordHash = props.previousRecordHash;
     this.currentRecordHash = props.currentRecordHash;
