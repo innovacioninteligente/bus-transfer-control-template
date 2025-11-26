@@ -27,9 +27,12 @@ const customerSchema = z.object({
     taxId: z.string().optional(),
     id_otro: idOtroSchema.optional(),
   }).refine(data => {
-    return !!data.taxId || (!!data.id_otro?.id && !!data.id_otro?.id_type && !!data.id_otro?.codigo_pais);
+    const hasTaxId = !!data.taxId;
+    const hasIdOtro = !!data.id_otro?.id && !!data.id_otro?.id_type && !!data.id_otro?.codigo_pais;
+    // For F1 invoices, one of the two must be present
+    return hasTaxId || hasIdOtro;
   }, {
-    message: "Either Customer Tax ID or a complete alternative ID must be provided.",
+    message: "Either Customer Tax ID or a complete alternative ID must be provided for F1 invoices.",
     path: ["taxId"],
 });
 

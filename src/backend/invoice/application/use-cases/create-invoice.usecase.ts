@@ -14,7 +14,7 @@ export interface CreateInvoiceData {
   lines: InvoiceLine[];
   issuerId: string;
   customerId: string;
-  invoiceType: 'F1' | 'F2';
+  invoiceType: 'F1' | 'F2' | 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'F3';
 }
 
 export class CreateInvoiceUseCase {
@@ -34,8 +34,8 @@ export class CreateInvoiceUseCase {
     const dataToHash = `${data.issuerId}${data.invoiceNumber}${issueDateString}${totalAmount}${previousRecordHash}`;
     const currentRecordHash = await generateSha256Hash(dataToHash);
     
-    // The signature is now handled by Verifacti, but we keep the hash chain logic
-    const electronicSignature = `sent-to-verifacti`;
+    // This signature is for our internal hash chain, not for Verifacti.
+    const electronicSignature = `internal_hash_record`;
 
     const invoice = new Invoice({
       ...data,
@@ -60,6 +60,7 @@ export class CreateInvoiceUseCase {
     });
     
     try {
+      // The mapper no longer needs the issuer or the billing record for the payload
       const verifactiPayload = invoiceToVerifactiJSON(
         { ...invoice, id: 'temp-id' }, 
         { ...data.issuer, certificateSecretId: "placeholder" },
@@ -74,7 +75,6 @@ export class CreateInvoiceUseCase {
       invoice.qrCodeContent = verifactiResponse.qr;
       
       // The status is PENDING, we don't know if it's ACCEPTED yet.
-      // We set this in the constructor, but we re-affirm it here.
       invoice.aeatStatus = 'PENDING';
     
     } catch (error) {

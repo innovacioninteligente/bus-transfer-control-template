@@ -27,6 +27,9 @@ export interface InvoiceLine {
   quantity: number;
   unitPrice: number;
   taxRate: number; // e.g., 0.21 for 21%
+  impuesto?: "01" | "02" | "03" | "05"; // IVA, IPSI, IGIC, Otros
+  calificacion_operacion?: "S1" | "S2" | "N1" | "N2";
+  clave_regimen?: "01" | "02" | "03" | "04" | "05" | "06" | "07" | "08" | "09" | "10" | "11" | "14" | "15" | "17" | "18" | "19" | "20";
 }
 
 export class Invoice {
@@ -44,7 +47,7 @@ export class Invoice {
   verifactiId?: string;
   qrCodeContent?: string;
   aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED' | 'CANCELLATION_REJECTED';
-  invoiceType: 'F1' | 'F2'; // F1: Normal, F2: Simplificada
+  invoiceType: 'F1' | 'F2' | 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'F3';
 
   constructor(
     props: Omit<Invoice, 'status' | 'issue' | 'cancel' | 'id'> & { id?: string, status?: 'draft' | 'issued' | 'cancelled' }

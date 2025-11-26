@@ -16,15 +16,24 @@ export function invoiceToVerifactiJSON(
   customer: Customer,
   billingRecord: BillingRecord
 ) {
-  // Helper to format dates to YYYY-MM-DD
+  // Helper to format dates to DD-MM-YYYY as per new documentation
   const formatDate = (date: { toDate: () => Date }): string => {
-    return date.toDate().toISOString().split('T')[0];
+    const d = date.toDate();
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+    return `${day}-${month}-${year}`;
   };
 
   const receptor = () => {
+    // For simplified invoices, customer details are not included
+    if (invoice.invoiceType === 'F2') {
+        return undefined;
+    }
+
     let receptorData: any = {
-      nombre_razon_social: customer.name,
-      email: customer.email,
+      nombre: customer.name,
+      // email is not part of the verifacti spec, so we don't send it.
     };
     if (customer.taxId) {
       receptorData.nif = customer.taxId;
@@ -35,57 +44,47 @@ export function invoiceToVerifactiJSON(
         id: customer.id_otro.id,
       };
     }
-    // For simplified invoices, customer details are not included in the 'receptor' block
-    if (invoice.invoiceType === 'F2') {
-        return undefined;
-    }
     return receptorData;
+  };
+
+  const totales = {
+      base_imponible: invoice.subtotal.toFixed(2),
+      importe_total: invoice.totalAmount.toFixed(2),
   }
 
-  return {
-    // Invoice identification
-    serie_factura: invoice.invoiceNumber.split('-')[0] || '',
-    num_factura: invoice.invoiceNumber,
+  // --- Verifacti Payload ---
+  const payload: any = {
+    serie: invoice.invoiceNumber.split('-')[0] || '',
+    numero: invoice.invoiceNumber,
     fecha_expedicion: formatDate(invoice.issueDate),
-    hora_expedicion: invoice.issueDate.toDate().toTimeString().split(' ')[0], // HH:MM:SS
     tipo_factura: invoice.invoiceType,
     descripcion: `Factura ${invoice.invoiceType === 'F1' ? 'normal' : 'simplificada'}`,
-
-
-    // Issuer details
-    emisor: {
-      nif: issuer.taxId,
-      nombre_razon_social: issuer.name,
-      domicilio: issuer.address,
-    },
-
-    // Customer details
-    receptor: receptor(),
-
-    // Invoice line items
-    items: invoice.lines.map(line => ({
-      descripcion: line.description,
-      cantidad: line.quantity,
-      precio_unitario: line.unitPrice,
-      importe: line.quantity * line.unitPrice,
-      tipo_impositivo: line.taxRate * 100, // Verifacti expects percentage
-    })),
-
-    // Totals
-    totales: {
-      base_imponible: invoice.subtotal,
-      total_iva: invoice.totalTax,
-      total_factura: invoice.totalAmount,
-    },
-
-    // Veri*factu specific data
-    registro_verifactu: {
-      hash_anterior: billingRecord.previousRecordHash,
-      hash_actual_sin_firma: billingRecord.currentRecordHash,
-      firma_dispositivo: billingRecord.electronicSignature,
-      timestamp: billingRecord.timestamp.toDate().toISOString(),
-    },
     
-    // callback_url: "https://yourapp.com/api/verifactu/webhook"
+    // Customer Details
+    ...receptor(),
+
+    // Line items
+    lineas: invoice.lines.map(line => {
+      const baseImponible = line.quantity * line.unitPrice;
+      const cuotaRepercutida = baseImponible * line.taxRate;
+      return {
+        base_imponible: baseImponible.toFixed(2),
+        tipo_impositivo: (line.taxRate * 100).toFixed(2),
+        cuota_repercutida: cuotaRepercutida.toFixed(2),
+        // Use provided values or defaults from documentation
+        impuesto: line.impuesto || '01', 
+        calificacion_operacion: line.calificacion_operacion || 'S1',
+        clave_regimen: line.clave_regimen || '01',
+      };
+    }),
+    
+    // Totals
+    importe_total: invoice.totalAmount.toFixed(2),
+
+    // The 'registro_verifactu' block is no longer part of the /create endpoint
+    // It's a concept handled internally by Verifacti based on our API Key.
+    // The hash chain is for our own internal audit trail.
   };
+
+  return payload;
 }
