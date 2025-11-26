@@ -57,15 +57,7 @@ export class CreateInvoiceUseCase {
     });
     invoice.issue();
 
-    const billingRecord = new BillingRecord({
-      invoiceId: '', 
-      issuerId: data.issuerId,
-      recordType: 'creation',
-      timestamp: Timestamp.now(),
-      previousRecordHash: previousRecordHash,
-      currentRecordHash: currentRecordHash,
-      electronicSignature: electronicSignature,
-    });
+    let billingRecord: BillingRecord;
     
     try {
       const verifactiPayload = invoiceToVerifactiJSON(
@@ -80,14 +72,36 @@ export class CreateInvoiceUseCase {
       invoice.qrCodeContent = verifactiResponse.qr;
       
       invoice.aeatStatus = 'PENDING';
+      
+      // Create the billing record AFTER getting the response
+      billingRecord = new BillingRecord({
+        invoiceId: '', 
+        issuerId: data.issuerId,
+        recordType: 'creation',
+        timestamp: Timestamp.now(),
+        previousRecordHash: previousRecordHash,
+        currentRecordHash: currentRecordHash,
+        electronicSignature: electronicSignature,
+        verifactuResponse: verifactiResponse, // Save the response
+      });
     
     } catch (error) {
        console.error('[CreateInvoiceUseCase] Error from Verifacti:', error);
        invoice.aeatStatus = 'REJECTED';
-       if (error instanceof Error) {
-        throw new Error(`Verifacti Error: ${error.message}`);
-       }
-       throw new Error('An unknown error occurred while communicating with Verifacti.');
+
+       // Create the billing record even on failure to log the attempt
+       billingRecord = new BillingRecord({
+        invoiceId: '', 
+        issuerId: data.issuerId,
+        recordType: 'creation',
+        timestamp: Timestamp.now(),
+        previousRecordHash: previousRecordHash,
+        currentRecordHash: currentRecordHash,
+        electronicSignature: electronicSignature,
+        verifactuResponse: { error: error instanceof Error ? error.message : "Unknown error" },
+       });
+
+       throw error; // Re-throw the error to be handled by the action
     } finally {
       const { invoiceId } = await this.invoiceRepository.saveInvoiceAndBillingRecord(
         invoice,
