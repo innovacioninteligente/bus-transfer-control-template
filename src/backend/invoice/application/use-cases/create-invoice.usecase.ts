@@ -16,9 +16,9 @@ export interface CreateInvoiceData {
   customerId: string;
   invoiceType: 'F1' | 'F2' | 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'F3';
   // --- Rectification Fields ---
-  tipo_rectificativa?: 'S' | 'I';
-  facturas_rectificadas?: { serie: string; numero: string; fecha_expedicion: string }[];
-  importe_rectificativa?: { base_rectificada: number; cuota_rectificada: number };
+  tipo_rectificativa?: 'S' | 'I' | null;
+  facturas_rectificadas?: { serie: string; numero: string; fecha_expedicion: string }[] | null;
+  importe_rectificativa?: { base_rectificada: number; cuota_rectificada: number } | null;
 }
 
 export class CreateInvoiceUseCase {
@@ -50,10 +50,10 @@ export class CreateInvoiceUseCase {
       totalAmount: totalAmount,
       aeatStatus: 'PENDING', // Start as PENDING
       invoiceType: data.invoiceType,
-      // Pass rectification data if it exists
-      tipo_rectificativa: data.tipo_rectificativa,
-      facturas_rectificadas: data.facturas_rectificadas,
-      importe_rectificativa: data.importe_rectificativa,
+      // Pass rectification data if it exists, ensuring they are null if not present
+      tipo_rectificativa: data.tipo_rectificativa || null,
+      facturas_rectificadas: data.facturas_rectificadas || null,
+      importe_rectificativa: data.importe_rectificativa || null,
     });
     invoice.issue();
 

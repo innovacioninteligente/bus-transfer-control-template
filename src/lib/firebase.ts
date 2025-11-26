@@ -16,7 +16,7 @@ if (!admin.apps.length) {
 }
 
 export const db = admin.firestore();
-// Ignore undefined properties, preventing crashes when saving objects with optional fields
-db.settings({ ignoreUndefinedProperties: true }); 
+// We will handle undefined properties in our application logic instead of relying on this setting.
+// db.settings({ ignoreUndefinedProperties: true }); 
 
 export const auth = admin.auth();

@@ -49,9 +49,9 @@ export class Invoice {
   aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED' | 'CANCELLATION_REJECTED';
   invoiceType: 'F1' | 'F2' | 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'F3';
   // --- Rectification Fields ---
-  tipo_rectificativa?: 'S' | 'I';
-  facturas_rectificadas?: { serie: string; numero: string; fecha_expedicion: string }[];
-  importe_rectificativa?: { base_rectificada: number; cuota_rectificada: number };
+  tipo_rectificativa?: 'S' | 'I' | null;
+  facturas_rectificadas?: { serie: string; numero: string; fecha_expedicion: string }[] | null;
+  importe_rectificativa?: { base_rectificada: number; cuota_rectificada: number } | null;
 
 
   constructor(
