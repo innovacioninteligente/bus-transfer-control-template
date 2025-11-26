@@ -1,12 +1,12 @@
 'use server';
 
-// This is a mock response, adjust to match the actual Verifacti API response
-interface VerifactiResponse {
-    id: string; // The ID Verifacti assigns to the record
-    qr: string; // The content for the QR code
-    signature: string; // The signature from Verifacti
-    timestamp: string; // The timestamp from Verifacti
-    status: string; // e.g., 'ACCEPTED'
+// Mock response for a successful creation (200 OK)
+interface VerifactiCreateResponse {
+    uuid: string;       // Unique identifier for the record
+    estado: 'Pendiente';// Initial state is always Pending
+    url: string;        // Verification URL contained in the QR
+    qr: string;         // Base64 encoded QR code image
+    huella: string;     // Hash of the record
 }
 
 interface VerifactiCancelResponse {
@@ -18,55 +18,57 @@ interface VerifactiCancelResponse {
 /**
  * Sends the invoice payload to the Verifacti API.
  * In a real scenario, this would use `fetch` to make an HTTP POST request.
- * For this MVP, we will simulate the API call.
+ * For this MVP, we will simulate the API call based on the new documentation.
  *
  * @param payload The invoice data formatted for the Verifacti API.
  * @returns A promise that resolves to the response from Verifacti.
  */
-export async function sendToVerifacti(payload: any): Promise<VerifactiResponse> {
+export async function sendToVerifacti(payload: any): Promise<VerifactiCreateResponse> {
     console.log('[Verifacti Service] Sending payload to Verifacti API:', JSON.stringify(payload, null, 2));
 
     // --- MOCK API CALL ---
-    // In a real implementation, you would replace this with a `fetch` call:
     /*
-    const VERIFACTI_API_URL = process.env.VERIFACTI_API_URL; // e.g., https://api.verifacti.es/v1/create
+    const VERIFACTI_API_URL = process.env.VERIFACTI_API_URL_CREATE; // e.g., https://api.verifacti.es/v1/create
     const VERIFACTI_API_KEY = process.env.VERIFACTI_API_KEY;
 
     const response = await fetch(VERIFACTI_API_URL, {
         method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${VERIFACTI_API_KEY}`
-        },
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${VERIFACTI_API_KEY}` },
         body: JSON.stringify(payload)
     });
-
-    if (!response.ok) {
-        // Handle API errors (this is Task 2.2)
+    
+    // Status 400: Validation error
+    if (response.status === 400) {
         const errorBody = await response.json();
-        throw new Error(`Verifacti API Error: ${response.status} ${JSON.stringify(errorBody)}`);
+        throw new Error(`Verifacti API Validation Error: ${JSON.stringify(errorBody)}`);
     }
 
+    // Status 500: Server error
+    if (!response.ok && response.status >= 500) {
+         throw new Error(`Verifacti Server Error: ${response.status}`);
+    }
+
+    // Status 200: Accepted and queued
     return response.json();
     */
 
     // Simulate network delay
     await new Promise(resolve => setTimeout(resolve, 500)); 
 
-    // --- MOCK ERROR HANDLING ---
-    // Simulate an error if the customer NIF is a specific value for testing
+    // --- MOCK ERROR HANDLING (400 Bad Request) ---
     if (payload?.receptor?.nif === 'INVALID_NIF') {
         console.error('[Verifacti Service] Simulating API error: Invalid NIF.');
         throw new Error('NIF del cliente no es válido. Código de error: 400 - Bad Request.');
     }
 
-    // For now, return a simulated successful response
-    const mockResponse: VerifactiResponse = {
-        id: `vf-${crypto.randomUUID()}`,
-        qr: `https://www.aeat.es/qr/${payload.serie_factura}/${payload.num_factura}/${payload.fecha_expedicion}`,
-        signature: `verifacti_signed(${payload.registro_verifactu.hash_actual_sin_firma})`,
-        timestamp: new Date().toISOString(),
-        status: 'ACCEPTED',
+    // --- MOCK SUCCESSFUL RESPONSE (200 OK) ---
+    const mockResponse: VerifactiCreateResponse = {
+        uuid: `vf-uuid-${crypto.randomUUID()}`,
+        estado: 'Pendiente',
+        url: `https://verifacti.es/verify/vf-uuid-${payload.serie_factura}-${payload.num_factura}`,
+        // This is a placeholder for a real base64 image string
+        qr: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+        huella: `mock_hash(${payload.registro_verifactu.hash_actual_sin_firma})`,
     };
 
     console.log('[Verifacti Service] Received mock response:', mockResponse);

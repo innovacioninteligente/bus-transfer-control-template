@@ -34,6 +34,7 @@ export class CreateInvoiceUseCase {
     const dataToHash = `${data.issuerId}${data.invoiceNumber}${issueDateString}${totalAmount}${previousRecordHash}`;
     const currentRecordHash = await generateSha256Hash(dataToHash);
     
+    // The signature is now handled by Verifacti, but we keep the hash chain logic
     const electronicSignature = `sent-to-verifacti`;
 
     const invoice = new Invoice({
@@ -43,7 +44,7 @@ export class CreateInvoiceUseCase {
       subtotal: subtotal,
       totalTax: totalTax,
       totalAmount: totalAmount,
-      aeatStatus: 'PENDING',
+      aeatStatus: 'PENDING', // Start as PENDING
       invoiceType: data.invoiceType,
     });
     invoice.issue();
@@ -68,11 +69,16 @@ export class CreateInvoiceUseCase {
 
       const verifactiResponse = await sendToVerifacti(verifactiPayload);
 
-      invoice.verifactiId = verifactiResponse.id;
+      // Store the UUID and QR content from the response
+      invoice.verifactiId = verifactiResponse.uuid; 
       invoice.qrCodeContent = verifactiResponse.qr;
-      invoice.aeatStatus = 'ACCEPTED';
+      
+      // The status is PENDING, we don't know if it's ACCEPTED yet.
+      // We set this in the constructor, but we re-affirm it here.
+      invoice.aeatStatus = 'PENDING';
     
     } catch (error) {
+       // If the API returns a 400 or 500, the invoice is rejected before being queued.
        console.error('[CreateInvoiceUseCase] Error from Verifacti:', error);
        invoice.aeatStatus = 'REJECTED';
        if (error instanceof Error) {
