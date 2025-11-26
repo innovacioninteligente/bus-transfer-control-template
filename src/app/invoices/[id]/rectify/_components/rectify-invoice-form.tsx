@@ -78,7 +78,7 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     name: "tipo_rectificativa",
   });
   
-  const { isSubmitting } = form.formState;
+  const { formState: { isSubmitting } } = form;
 
   async function onSubmit(values: RectifyInvoiceFormValues) {
     const totalAmount = values.lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice * (1 + line.taxRate)), 0);
@@ -89,7 +89,7 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
             base_rectificada: values.lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice), 0),
             cuota_rectificada: values.lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice * line.taxRate), 0),
         } : undefined,
-    }
+    };
 
     const result = await createInvoiceAction(payload);
 
