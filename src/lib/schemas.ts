@@ -12,7 +12,6 @@ const idOtroSchema = z.object({
   id_type: z.enum(["02", "03", "04", "05", "06"]).optional(),
   id: z.string().optional(),
 }).refine(data => {
-    // If one of the optional fields is filled, all should be.
     const fields = [data.codigo_pais, data.id_type, data.id];
     const filledFields = fields.filter(f => f !== undefined && f !== '').length;
     return filledFields === 0 || filledFields === 3;
@@ -29,7 +28,6 @@ const customerSchema = z.object({
   }).refine(data => {
     const hasTaxId = !!data.taxId;
     const hasIdOtro = !!data.id_otro?.id && !!data.id_otro?.id_type && !!data.id_otro?.codigo_pais;
-    // For F1 invoices, one of the two must be present
     return hasTaxId || hasIdOtro;
   }, {
     message: "Either Customer Tax ID or a complete alternative ID must be provided for F1 invoices.",
@@ -43,7 +41,6 @@ export const invoiceFormSchema = z.object({
     name: z.string().min(1, 'Issuer Name is required.'),
     address: z.string().min(1, 'Issuer Address is required.'),
   }),
-  // Conditionally apply customer schema based on invoice type
   customer: z.any(),
   invoiceType: z.enum(['F1', 'F2']).default('F1'),
   invoiceNumber: z.string().min(1, 'Invoice number is required.'),
@@ -66,4 +63,29 @@ export const invoiceFormSchema = z.object({
 
 export type InvoiceFormValues = z.infer<typeof invoiceFormSchema>;
 
-    
+
+// --- Rectification Schemas ---
+export const rectifyInvoiceFormSchema = invoiceFormSchema.extend({
+  invoiceType: z.enum(['R1', 'R2', 'R3', 'R4', 'R5']).default('R1'),
+  tipo_rectificativa: z.enum(['S', 'I']).default('S'),
+  facturas_rectificadas: z.array(z.object({
+    serie: z.string(),
+    numero: z.string(),
+    fecha_expedicion: z.string(),
+  })).min(1),
+  importe_rectificativa: z.object({
+    base_rectificada: z.coerce.number(),
+    cuota_rectificada: z.coerce.number(),
+  }).optional(),
+}).superRefine((data, ctx) => {
+    if (data.tipo_rectificativa === 'S' && !data.importe_rectificativa) {
+        ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Corrected total amounts are required for 'Substitution' type.",
+            path: ['importe_rectificativa'],
+        });
+    }
+});
+
+
+export type RectifyInvoiceFormValues = z.infer<typeof rectifyInvoiceFormSchema>;

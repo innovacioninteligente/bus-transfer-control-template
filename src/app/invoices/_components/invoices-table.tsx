@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 import { Ban, CheckCircle, CircleDot, FilePenLine, Loader2, QrCode, RefreshCw, XCircle } from "lucide-react";
@@ -279,18 +280,15 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
                     {invoice.aeatStatus === 'ACCEPTED' && (
                         <Tooltip>
                           <TooltipTrigger asChild>
-                              <Button 
-                                variant="ghost" 
-                                size="icon"
-                                disabled={true}
-                                // onClick={() => handleRectify(invoice.id!)}
-                              >
+                             <Button asChild variant="ghost" size="icon">
+                                <Link href={`/invoices/${invoice.id}/rectify`}>
                                   <FilePenLine className="h-4 w-4" />
                                   <span className="sr-only">Rectify Invoice</span>
+                                </Link>
                               </Button>
                           </TooltipTrigger>
                           <TooltipContent>
-                            <p>Rectify Invoice (WIP)</p>
+                            <p>Rectify Invoice</p>
                           </TooltipContent>
                         </Tooltip>
                     )}
