@@ -81,8 +81,6 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
   const { formState: { isSubmitting } } = form;
 
   async function onSubmit(values: RectifyInvoiceFormValues) {
-    const totalAmount = values.lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice * (1 + line.taxRate)), 0);
-
     const payload: any = {
         ...values,
         importe_rectificativa: tipoRectificativa === 'S' ? {
@@ -260,3 +258,5 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     </Form>
   );
 }
+
+    
