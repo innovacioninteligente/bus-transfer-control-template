@@ -1,25 +1,14 @@
 import { db } from '@/lib/firebase';
 import type { InvoiceRepository } from '@/backend/invoice/domain/ports';
-import { BillingRecord, Invoice, type Customer, type Issuer } from '@/backend/invoice/domain/entities';
+import { BillingRecord, Invoice } from '@/backend/invoice/domain/entities';
 import {
-  collection,
-  query,
-  where,
-  orderBy,
-  limit,
-  getDocs,
-  runTransaction,
-  doc,
-  serverTimestamp,
-  getDoc,
-  DocumentSnapshot,
-} from 'firebase/firestore';
+  Timestamp,
+  type DocumentSnapshot,
+} from 'firebase-admin/firestore';
 
 function snapshotToInvoice(snapshot: DocumentSnapshot): Invoice {
     const data = snapshot.data()!;
     // Firestore Timestamps need to be converted to our domain entity, which expects Timestamps.
-    // If they are already Timestamps, this is fine. If they are something else, we need to convert.
-    // For this case, we assume they are valid Firestore Timestamps.
     return new Invoice({
         ...data,
         id: snapshot.id,
@@ -31,41 +20,38 @@ function snapshotToInvoice(snapshot: DocumentSnapshot): Invoice {
 export class FirestoreInvoiceRepository implements InvoiceRepository {
   
   async findInvoiceById(invoiceId: string): Promise<Invoice | null> {
-    const invoiceRef = doc(db, 'invoices', invoiceId);
-    const invoiceSnap = await getDoc(invoiceRef);
+    const invoiceRef = db.collection('invoices').doc(invoiceId);
+    const invoiceSnap = await invoiceRef.get();
 
-    if (!invoiceSnap.exists()) {
+    if (!invoiceSnap.exists) {
         return null;
     }
     return snapshotToInvoice(invoiceSnap);
   }
 
   async findLastBillingRecord(issuerId: string): Promise<BillingRecord | null> {
-    const recordsRef = collection(db, 'billing_records');
-    const q = query(
-      recordsRef,
-      where('issuerId', '==', issuerId),
-      orderBy('timestamp', 'desc'),
-      limit(1)
-    );
+    const recordsRef = db.collection('billing_records');
+    const q = await recordsRef
+      .where('issuerId', '==', issuerId)
+      .orderBy('timestamp', 'desc')
+      .limit(1)
+      .get();
 
-    const querySnapshot = await getDocs(q);
-
-    if (querySnapshot.empty) {
+    if (q.empty) {
       return null;
     }
 
-    return querySnapshot.docs[0].data() as BillingRecord;
+    return q.docs[0].data() as BillingRecord;
   }
 
   async saveInvoiceAndBillingRecord(
     invoice: Invoice,
     record: BillingRecord
   ): Promise<{ invoiceId: string; recordId: string }> {
-    const newInvoiceRef = doc(collection(db, 'invoices'));
-    const newRecordRef = doc(collection(db, 'billing_records'));
+    const newInvoiceRef = db.collection('invoices').doc();
+    const newRecordRef = db.collection('billing_records').doc();
 
-    await runTransaction(db, async (transaction) => {
+    await db.runTransaction(async (transaction) => {
       transaction.set(newInvoiceRef, {
         ...invoice,
         id: newInvoiceRef.id,
@@ -75,7 +61,7 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
         ...record,
         id: newRecordRef.id,
         invoiceId: newInvoiceRef.id,
-        timestamp: serverTimestamp(),
+        timestamp: Timestamp.now(),
       });
     });
 
@@ -86,10 +72,10 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
     invoice: Invoice,
     record: BillingRecord
   ): Promise<{ invoiceId: string; recordId: string }> {
-    const invoiceRef = doc(db, 'invoices', invoice.id!);
-    const newRecordRef = doc(collection(db, 'billing_records'));
+    const invoiceRef = db.collection('invoices').doc(invoice.id!);
+    const newRecordRef = db.collection('billing_records').doc();
 
-    await runTransaction(db, async (transaction) => {
+    await db.runTransaction(async (transaction) => {
       // Update the existing invoice's status
       transaction.update(invoiceRef, { 
         status: 'cancelled',
@@ -101,7 +87,7 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
         ...record,
         id: newRecordRef.id,
         invoiceId: invoice.id,
-        timestamp: serverTimestamp(),
+        timestamp: Timestamp.now(),
       });
     });
 

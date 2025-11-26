@@ -1,7 +1,7 @@
 import { Invoice, BillingRecord, type InvoiceLine, type Issuer, type Customer } from '@/backend/invoice/domain/entities';
 import type { InvoiceRepository } from '@/backend/invoice/domain/ports';
 import { generateSha256Hash } from '@/lib/hash';
-import { Timestamp } from 'firebase/firestore';
+import { Timestamp } from 'firebase-admin/firestore';
 import { invoiceToVerifactiJSON } from '@/backend/invoice/infrastructure/services/verifacti.mapper';
 import { sendToVerifacti } from '@/backend/invoice/infrastructure/services/verifacti.service';
 

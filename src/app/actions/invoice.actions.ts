@@ -7,20 +7,17 @@ import { CancelInvoiceUseCase } from '@/backend/invoice/application/use-cases/ca
 import { FirestoreInvoiceRepository } from '@/backend/invoice/infrastructure/repositories/firestore.repository';
 import type { Issuer, Customer } from '@/backend/invoice/domain/entities';
 import { db } from '@/lib/firebase';
-import { collection, doc, setDoc, getDocs, query, where } from 'firebase/firestore';
-
 
 // Helper to find or create a document
 async function findOrCreateDoc(collectionName: string, queryField: string, queryValue: string, data: Omit<Issuer | Customer, 'id'>): Promise<string> {
-  const collRef = collection(db, collectionName);
-  const q = query(collRef, where(queryField, '==', queryValue));
-  const snapshot = await getDocs(q);
+  const collRef = db.collection(collectionName);
+  const q = await collRef.where(queryField, '==', queryValue).get();
 
-  if (!snapshot.empty) {
-    return snapshot.docs[0].id;
+  if (!q.empty) {
+    return q.docs[0].id;
   } else {
-    const newDocRef = doc(collRef);
-    await setDoc(newDocRef, { ...data, id: newDocRef.id });
+    const newDocRef = collRef.doc();
+    await newDocRef.set({ ...data, id: newDocRef.id });
     return newDocRef.id;
   }
 }

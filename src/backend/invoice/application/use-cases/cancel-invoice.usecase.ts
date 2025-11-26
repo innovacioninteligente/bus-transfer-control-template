@@ -1,7 +1,7 @@
 import type { InvoiceRepository } from '@/backend/invoice/domain/ports';
 import { BillingRecord, Invoice } from '@/backend/invoice/domain/entities';
 import { generateSha256Hash } from '@/lib/hash';
-import { Timestamp } from 'firebase/firestore';
+import { Timestamp } from 'firebase-admin/firestore';
 import { cancelInVerifacti } from '@/backend/invoice/infrastructure/services/verifacti.service';
 
 export interface CancelInvoiceData {
