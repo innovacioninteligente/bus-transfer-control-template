@@ -15,6 +15,10 @@ export interface CreateInvoiceData {
   issuerId: string;
   customerId: string;
   invoiceType: 'F1' | 'F2' | 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'F3';
+  // --- Rectification Fields ---
+  tipo_rectificativa?: 'S' | 'I';
+  facturas_rectificadas?: { serie: string; numero: string; fecha_expedicion: string }[];
+  importe_rectificativa?: { base_rectificada: number; cuota_rectificada: number };
 }
 
 export class CreateInvoiceUseCase {
@@ -46,6 +50,10 @@ export class CreateInvoiceUseCase {
       totalAmount: totalAmount,
       aeatStatus: 'PENDING', // Start as PENDING
       invoiceType: data.invoiceType,
+      // Pass rectification data if it exists
+      tipo_rectificativa: data.tipo_rectificativa,
+      facturas_rectificadas: data.facturas_rectificadas,
+      importe_rectificativa: data.importe_rectificativa,
     });
     invoice.issue();
 
@@ -60,25 +68,20 @@ export class CreateInvoiceUseCase {
     });
     
     try {
-      // The mapper no longer needs the issuer or the billing record for the payload
       const verifactiPayload = invoiceToVerifactiJSON(
         { ...invoice, id: 'temp-id' }, 
         { ...data.issuer, certificateSecretId: "placeholder" },
         data.customer,
-        billingRecord
       );
 
       const verifactiResponse = await sendToVerifacti(verifactiPayload);
 
-      // Store the UUID and QR content from the response
       invoice.verifactiId = verifactiResponse.uuid; 
       invoice.qrCodeContent = verifactiResponse.qr;
       
-      // The status is PENDING, we don't know if it's ACCEPTED yet.
       invoice.aeatStatus = 'PENDING';
     
     } catch (error) {
-       // If the API returns a 400 or 500, the invoice is rejected before being queued.
        console.error('[CreateInvoiceUseCase] Error from Verifacti:', error);
        invoice.aeatStatus = 'REJECTED';
        if (error instanceof Error) {

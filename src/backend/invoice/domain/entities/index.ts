@@ -48,6 +48,11 @@ export class Invoice {
   qrCodeContent?: string;
   aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED' | 'CANCELLATION_REJECTED';
   invoiceType: 'F1' | 'F2' | 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'F3';
+  // --- Rectification Fields ---
+  tipo_rectificativa?: 'S' | 'I';
+  facturas_rectificadas?: { serie: string; numero: string; fecha_expedicion: string }[];
+  importe_rectificativa?: { base_rectificada: number; cuota_rectificada: number };
+
 
   constructor(
     props: Omit<Invoice, 'status' | 'issue' | 'cancel' | 'id'> & { id?: string, status?: 'draft' | 'issued' | 'cancelled' }
@@ -67,6 +72,10 @@ export class Invoice {
     this.qrCodeContent = props.qrCodeContent;
     this.aeatStatus = props.aeatStatus;
     this.invoiceType = props.invoiceType || 'F1';
+    // --- Rectification Fields ---
+    this.tipo_rectificativa = props.tipo_rectificativa;
+    this.facturas_rectificadas = props.facturas_rectificadas;
+    this.importe_rectificativa = props.importe_rectificativa;
   }
 
   public issue(): void {

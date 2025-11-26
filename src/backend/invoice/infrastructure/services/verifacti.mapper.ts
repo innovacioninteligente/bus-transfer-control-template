@@ -1,20 +1,19 @@
-import type { Invoice, Issuer, Customer, BillingRecord } from '@/backend/invoice/domain/entities';
+import type { Invoice, Issuer, Customer } from '@/backend/invoice/domain/entities';
 
 /**
  * Transforms internal invoice data into the JSON format required by the Verifacti API.
- * This mapper handles different customer identification types (NIF, VIES, Passport, etc.).
+ * This mapper handles different customer identification types (NIF, VIES, Passport, etc.)
+ * and includes rectification data when necessary.
  *
  * @param invoice - The internal Invoice object.
  * @param issuer - The internal Issuer object.
  * @param customer - The internal Customer object.
- * @param billingRecord - The internal BillingRecord object containing hash information.
  * @returns A JSON object ready to be sent to Verifacti.
  */
 export function invoiceToVerifactiJSON(
   invoice: Invoice,
   issuer: Issuer,
-  customer: Customer,
-  billingRecord: BillingRecord
+  customer: Customer
 ) {
   // Helper to format dates to DD-MM-YYYY as per new documentation
   const formatDate = (date: { toDate: () => Date }): string => {
@@ -25,15 +24,14 @@ export function invoiceToVerifactiJSON(
     return `${day}-${month}-${year}`;
   };
 
-  const receptor = () => {
+  const getReceptor = () => {
     // For simplified invoices, customer details are not included
     if (invoice.invoiceType === 'F2') {
-        return undefined;
+        return {};
     }
 
     let receptorData: any = {
       nombre: customer.name,
-      // email is not part of the verifacti spec, so we don't send it.
     };
     if (customer.taxId) {
       receptorData.nif = customer.taxId;
@@ -44,13 +42,30 @@ export function invoiceToVerifactiJSON(
         id: customer.id_otro.id,
       };
     }
-    return receptorData;
+    return { ...receptorData };
   };
 
-  const totales = {
-      base_imponible: invoice.subtotal.toFixed(2),
-      importe_total: invoice.totalAmount.toFixed(2),
-  }
+  const getRectificationData = () => {
+    if (!invoice.invoiceType.startsWith('R')) {
+        return {};
+    }
+    
+    const rectificationPayload: any = {};
+    if (invoice.tipo_rectificativa) {
+        rectificationPayload.tipo_rectificativa = invoice.tipo_rectificativa;
+    }
+    if (invoice.facturas_rectificadas) {
+        rectificationPayload.facturas_rectificadas = invoice.facturas_rectificadas;
+    }
+    if (invoice.importe_rectificativa) {
+        rectificationPayload.importe_rectificativa = {
+            base_rectificada: invoice.importe_rectificativa.base_rectificada.toFixed(2),
+            cuota_rectificada: invoice.importe_rectificativa.cuota_rectificada.toFixed(2),
+        };
+    }
+    return rectificationPayload;
+  };
+
 
   // --- Verifacti Payload ---
   const payload: any = {
@@ -58,10 +73,10 @@ export function invoiceToVerifactiJSON(
     numero: invoice.invoiceNumber,
     fecha_expedicion: formatDate(invoice.issueDate),
     tipo_factura: invoice.invoiceType,
-    descripcion: `Factura ${invoice.invoiceType === 'F1' ? 'normal' : 'simplificada'}`,
+    descripcion: `Factura ${invoice.invoiceType}`,
     
     // Customer Details
-    ...receptor(),
+    ...getReceptor(),
 
     // Line items
     lineas: invoice.lines.map(line => {
@@ -71,7 +86,6 @@ export function invoiceToVerifactiJSON(
         base_imponible: baseImponible.toFixed(2),
         tipo_impositivo: (line.taxRate * 100).toFixed(2),
         cuota_repercutida: cuotaRepercutida.toFixed(2),
-        // Use provided values or defaults from documentation
         impuesto: line.impuesto || '01', 
         calificacion_operacion: line.calificacion_operacion || 'S1',
         clave_regimen: line.clave_regimen || '01',
@@ -81,9 +95,8 @@ export function invoiceToVerifactiJSON(
     // Totals
     importe_total: invoice.totalAmount.toFixed(2),
 
-    // The 'registro_verifactu' block is no longer part of the /create endpoint
-    // It's a concept handled internally by Verifacti based on our API Key.
-    // The hash chain is for our own internal audit trail.
+    // Rectification data (if applicable)
+    ...getRectificationData(),
   };
 
   return payload;
