@@ -50,15 +50,14 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
       ...originalInvoice,
       issueDate: new Date(),
       dueDate: new Date(new Date().setDate(new Date().getDate() + 30)),
-      invoiceNumber: `R-${originalInvoice.invoiceNumber}`, // Suggest new number
-      invoiceType: 'R1', // Default rectifying type
-      tipo_rectificativa: 'S', // Default to Substitution
+      invoiceNumber: `R-${originalInvoice.invoiceNumber}`,
+      invoiceType: 'R1',
+      tipo_rectificativa: 'S',
       facturas_rectificadas: [{
         serie: originalInvoice.invoiceNumber.split('-')[0] || '',
         numero: originalInvoice.invoiceNumber,
         fecha_expedicion: format(toDate(originalInvoice.issueDate), "dd-MM-yyyy"),
       }],
-      // The customer data comes from the original invoice
       customer: {
         name: originalInvoice.customer.name,
         taxId: originalInvoice.customer.taxId,
@@ -78,7 +77,7 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     name: "tipo_rectificativa",
   });
   
-  const { isSubmitting } = form.formState;
+  const { formState: { isSubmitting } } = form;
 
   async function onSubmit(values: RectifyInvoiceFormValues) {
     const payload: any = {
@@ -200,10 +199,10 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
                   </FormItem>
                 )}/>
                  <FormField control={form.control} name="issueDate" render={({ field }) => (
-                  <FormItem className="flex flex-col pt-2"><FormLabel>Issue Date</FormLabel><Popover><PopoverTrigger asChild><FormControl><Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}><>{field.value ? format(field.value, "PPP") : <span>Pick a date</span>}<CalendarIcon className="ml-auto h-4 w-4 opacity-50" /></Button></FormControl></PopoverTrigger><PopoverContent className="w-auto p-0" align="start"><Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus /></PopoverContent></Popover><FormMessage /></FormItem>
+                  <FormItem className="flex flex-col pt-2"><FormLabel>Issue Date</FormLabel><Popover><PopoverTrigger asChild><FormControl><Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>{field.value ? format(field.value, "PPP") : <span>Pick a date</span>}<CalendarIcon className="ml-auto h-4 w-4 opacity-50" /></Button></FormControl></PopoverTrigger><PopoverContent className="w-auto p-0" align="start"><Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus /></PopoverContent></Popover><FormMessage /></FormItem>
                 )}/>
                 <FormField control={form.control} name="dueDate" render={({ field }) => (
-                  <FormItem className="flex flex-col pt-2"><FormLabel>Due Date</FormLabel><Popover><PopoverTrigger asChild><FormControl><Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}><>{field.value ? format(field.value, "PPP") : <span>Pick a date</span>}<CalendarIcon className="ml-auto h-4 w-4 opacity-50" /></Button></FormControl></PopoverTrigger><PopoverContent className="w-auto p-0" align="start"><Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus /></PopoverContent></Popover><FormMessage /></FormItem>
+                  <FormItem className="flex flex-col pt-2"><FormLabel>Due Date</FormLabel><Popover><PopoverTrigger asChild><FormControl><Button variant={"outline"} className={cn("pl-3 text-left font-normal", !field.value && "text-muted-foreground")}>{field.value ? format(field.value, "PPP") : <span>Pick a date</span>}<CalendarIcon className="ml-auto h-4 w-4 opacity-50" /></Button></FormControl></PopoverTrigger><PopoverContent className="w-auto p-0" align="start"><Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus /></PopoverContent></Popover><FormMessage /></FormItem>
                 )}/>
               </div>
             </div>
