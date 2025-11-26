@@ -39,13 +39,12 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
-
 // Define a more specific type for the original invoice prop
 type OriginalInvoiceProp = Omit<Invoice, 'issueDate' | 'dueDate' | 'issuer' | 'customer'> & {
   issueDate: string;
   dueDate: string;
   issuer: Issuer;
-  customer: Customer;
+  customer?: Customer | null;
 };
 interface RectifyInvoiceFormProps {
     originalInvoice: OriginalInvoiceProp;
@@ -72,10 +71,10 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
           cuota_rectificada: originalInvoice.importe_rectificativa.cuota_rectificada,
       } : undefined,
       customer: {
-        name: originalInvoice.customer.name,
-        taxId: originalInvoice.customer.taxId,
-        id_otro: originalInvoice.customer.id_otro,
-        email: originalInvoice.customer.email,
+        name: originalInvoice.customer?.name || '',
+        taxId: originalInvoice.customer?.taxId,
+        id_otro: originalInvoice.customer?.id_otro,
+        email: originalInvoice.customer?.email,
       },
     },
   });
@@ -214,9 +213,9 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
               {/* Customer Details (read-only) */}
                <div className="space-y-4">
                 <h3 className="text-lg font-semibold">Customer (Read-only)</h3>
-                <Input value={originalInvoice.customer.name} readOnly disabled />
-                <Input value={originalInvoice.customer.taxId || originalInvoice.customer.id_otro?.id} readOnly disabled />
-                <Input value={originalInvoice.customer.email || ''} readOnly disabled />
+                <Input value={originalInvoice.customer?.name || 'N/A'} readOnly disabled />
+                <Input value={originalInvoice.customer?.taxId || originalInvoice.customer?.id_otro?.id || ''} readOnly disabled />
+                <Input value={originalInvoice.customer?.email || ''} readOnly disabled />
               </div>
             </div>
 
@@ -258,9 +257,9 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
                     <div key={field.id} className="flex items-start gap-4 p-4 border rounded-lg bg-background/50">
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 flex-grow">
                         <FormField control={form.control} name={`lines.${index}.description`} render={({ field }) => (<FormItem className="col-span-12 sm:col-span-5"><FormLabel className="sr-only">Description</FormLabel><FormControl><Input placeholder="Item Description" {...field} /></FormControl><FormMessage /></FormItem>)}/>
-                        <FormField control={form.control} name={`lines.${index}.quantity`} render={({ field }) => (<FormItem className="col-span-4 sm:col-span-2"><FormLabel className="sr-only">Quantity</FormLabel><FormControl><Input type="number" placeholder="Qty" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} /></FormControl><FormMessage /></FormItem>)}/>
-                        <FormField control={form.control} name={`lines.${index}.unitPrice`} render={({ field }) => (<FormItem className="col-span-4 sm:col-span-2"><FormLabel className="sr-only">Unit Price</FormLabel><FormControl><Input type="number" placeholder="Price" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} /></FormControl><FormMessage /></FormItem>)}/>
-                         <FormField control={form.control} name={`lines.${index}.taxRate`} render={({ field }) => (<FormItem className="col-span-4 sm:col-span-2"><FormLabel className="sr-only">Tax Rate</FormLabel><FormControl><Input type="number" step="0.01" placeholder="Tax (0.21)" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} /></FormControl><FormMessage /></FormItem>)}/>
+                        <FormField control={form.control} name={`lines.${index}.quantity`} render={({ field }) => (<FormItem className="col-span-4 sm:col-span-2"><FormLabel className="sr-only">Quantity</FormLabel><FormControl><Input type="number" placeholder="Qty" {...field} onChange={e => field.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))} /></FormControl><FormMessage /></FormItem>)}/>
+                        <FormField control={form.control} name={`lines.${index}.unitPrice`} render={({ field }) => (<FormItem className="col-span-4 sm:col-span-2"><FormLabel className="sr-only">Unit Price</FormLabel><FormControl><Input type="number" placeholder="Price" {...field} onChange={e => field.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))} /></FormControl><FormMessage /></FormItem>)}/>
+                         <FormField control={form.control} name={`lines.${index}.taxRate`} render={({ field }) => (<FormItem className="col-span-4 sm:col-span-2"><FormLabel className="sr-only">Tax Rate</FormLabel><FormControl><Input type="number" step="0.01" placeholder="Tax (0.21)" {...field} onChange={e => field.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))} /></FormControl><FormMessage /></FormItem>)}/>
                       </div>
                       <Button type="button" variant="ghost" size="icon" onClick={() => remove(index)} className="shrink-0 text-destructive hover:bg-destructive/10 hover:text-destructive mt-1"><Trash2 className="h-4 w-4" /><span className="sr-only">Remove item</span></Button>
                     </div>

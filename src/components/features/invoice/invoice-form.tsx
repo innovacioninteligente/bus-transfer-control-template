@@ -299,21 +299,21 @@ export function InvoiceForm() {
                         <FormField control={form.control} name={`lines.${index}.quantity`} render={({ field }) => (
                            <FormItem className="col-span-4 sm:col-span-2">
                             <FormLabel className="sr-only">Quantity</FormLabel>
-                            <FormControl><Input type="number" placeholder="Qty" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} /></FormControl>
+                            <FormControl><Input type="number" placeholder="Qty" {...field} onChange={e => field.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}/>
                         <FormField control={form.control} name={`lines.${index}.unitPrice`} render={({ field }) => (
                           <FormItem className="col-span-4 sm:col-span-2">
                              <FormLabel className="sr-only">Unit Price</FormLabel>
-                            <FormControl><Input type="number" placeholder="Price" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} /></FormControl>
+                            <FormControl><Input type="number" placeholder="Price" {...field} onChange={e => field.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))} /></FormControl>
                              <FormMessage />
                           </FormItem>
                         )}/>
                          <FormField control={form.control} name={`lines.${index}.taxRate`} render={({ field }) => (
                           <FormItem className="col-span-4 sm:col-span-2">
                              <FormLabel className="sr-only">Tax Rate</FormLabel>
-                            <FormControl><Input type="number" step="0.01" placeholder="Tax (0.21)" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} /></FormControl>
+                            <FormControl><Input type="number" step="0.01" placeholder="Tax (0.21)" {...field} onChange={e => field.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))} /></FormControl>
                              <FormMessage />
                           </FormItem>
                         )}/>
@@ -341,5 +341,3 @@ export function InvoiceForm() {
     </Form>
   );
 }
-
-    
