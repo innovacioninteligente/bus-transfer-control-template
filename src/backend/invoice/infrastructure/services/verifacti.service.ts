@@ -15,6 +15,12 @@ interface VerifactiCancelResponse {
     timestamp: string;
 }
 
+interface VerifactiStatusResponse {
+    status: 'ACCEPTED' | 'REJECTED';
+    timestamp: string;
+}
+
+
 /**
  * Sends the invoice payload to the Verifacti API.
  * In a real scenario, this would use `fetch` to make an HTTP POST request.
@@ -56,7 +62,7 @@ export async function sendToVerifacti(payload: any): Promise<VerifactiCreateResp
     await new Promise(resolve => setTimeout(resolve, 500)); 
 
     // --- MOCK ERROR HANDLING (400 Bad Request) ---
-    if (payload?.receptor?.nif === 'INVALID_NIF') {
+    if (payload?.nif === 'INVALID_NIF') {
         console.error('[Verifacti Service] Simulating API error: Invalid NIF.');
         throw new Error('NIF del cliente no es válido. Código de error: 400 - Bad Request.');
     }
@@ -65,10 +71,10 @@ export async function sendToVerifacti(payload: any): Promise<VerifactiCreateResp
     const mockResponse: VerifactiCreateResponse = {
         uuid: `vf-uuid-${crypto.randomUUID()}`,
         estado: 'Pendiente',
-        url: `https://verifacti.es/verify/vf-uuid-${payload.serie_factura}-${payload.num_factura}`,
+        url: `https://verifacti.es/verify/vf-uuid-${payload.serie}-${payload.numero}`,
         // This is a placeholder for a real base64 image string
         qr: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
-        huella: `mock_hash(${payload.registro_verifactu.hash_actual_sin_firma})`,
+        huella: `mock_hash(${payload.serie})`,
     };
 
     console.log('[Verifacti Service] Received mock response:', mockResponse);
@@ -100,5 +106,29 @@ export async function cancelInVerifacti(verifactiId: string): Promise<VerifactiC
     };
     
     console.log('[Verifacti Service] Received mock cancellation response:', mockResponse);
+    return mockResponse;
+}
+
+
+/**
+ * Checks the status of a record in Verifacti.
+ * @param verifactiId The Verifacti ID of the invoice to check.
+ * @returns A promise that resolves to the status response.
+ */
+export async function checkVerifactiStatus(verifactiId: string): Promise<VerifactiStatusResponse> {
+    console.log(`[Verifacti Service] Checking status for ID: ${verifactiId}`);
+    
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Simulate a random outcome for demonstration purposes
+    const isAccepted = Math.random() > 0.3; // 70% chance of being accepted
+
+    const mockResponse: VerifactiStatusResponse = {
+        status: isAccepted ? 'ACCEPTED' : 'REJECTED',
+        timestamp: new Date().toISOString(),
+    };
+
+    console.log('[Verifacti Service] Received mock status response:', mockResponse);
     return mockResponse;
 }

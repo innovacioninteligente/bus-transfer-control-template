@@ -6,6 +6,7 @@ export interface InvoiceRepository {
   findLastBillingRecord(issuerId: string): Promise<BillingRecord | null>;
   saveInvoiceAndBillingRecord(invoice: Invoice, record: BillingRecord): Promise<{invoiceId: string; recordId: string}>;
   saveCancellation(invoice: Invoice, record: BillingRecord): Promise<{invoiceId: string; recordId: string}>;
+  updateAeatStatus(invoiceId: string, status: Invoice['aeatStatus']): Promise<void>;
 }
 
 // Hashing is now a local utility, not a port

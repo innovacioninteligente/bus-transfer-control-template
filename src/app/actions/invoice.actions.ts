@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { invoiceFormSchema } from '@/lib/schemas';
 import { CreateInvoiceUseCase } from '@/backend/invoice/application/use-cases/create-invoice.usecase';
 import { CancelInvoiceUseCase } from '@/backend/invoice/application/use-cases/cancel-invoice.usecase';
+import { CheckInvoiceStatusUseCase } from '@/backend/invoice/application/use-cases/check-invoice-status.usecase';
 import { FirestoreInvoiceRepository } from '@/backend/invoice/infrastructure/repositories/firestore.repository';
 import type { Issuer, Customer } from '@/backend/invoice/domain/entities';
 import { db } from '@/lib/firebase';
@@ -37,10 +38,14 @@ export async function createInvoiceAction(values: z.infer<typeof invoiceFormSche
     // In a real app, issuer certificate would be handled securely
     const issuerId = await findOrCreateDoc('issuers', 'taxId', issuer.taxId, { name: issuer.name, address: issuer.address, certificateSecretId: 'placeholder_secret_id'});
     
-    // Use taxId for Spanish customers, or a composite key for others
-    const customerQueryField = customer.taxId ? 'taxId' : 'id_otro.id';
-    const customerQueryValue = customer.taxId || customer.id_otro!.id;
-    const customerId = await findOrCreateDoc('customers', customerQueryField, customerQueryValue, { name: customer.name, email: customer.email, taxId: customer.taxId, id_otro: customer.id_otro });
+    let customerId = '';
+    // Only look for customer if it's a normal invoice (F1)
+    if (invoiceData.invoiceType === 'F1' && customer) {
+        // Use taxId for Spanish customers, or a composite key for others
+        const customerQueryField = customer.taxId ? 'taxId' : 'id_otro.id';
+        const customerQueryValue = customer.taxId || customer.id_otro!.id;
+        customerId = await findOrCreateDoc('customers', customerQueryField, customerQueryValue, { name: customer.name, email: customer.email, taxId: customer.taxId, id_otro: customer.id_otro });
+    }
 
 
     // Composition Root
@@ -85,5 +90,25 @@ export async function cancelInvoiceAction(invoiceId: string, issuerId: string) {
         console.error('Error cancelling invoice:', error);
         const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
         return { success: false, error: `Failed to cancel invoice: ${errorMessage}` };
+    }
+}
+
+
+export async function checkInvoiceStatusAction(invoiceId: string) {
+    if (!invoiceId) {
+        return { success: false, error: 'Invoice ID is required.' };
+    }
+
+    try {
+        const invoiceRepository = new FirestoreInvoiceRepository();
+        const checkStatusUseCase = new CheckInvoiceStatusUseCase(invoiceRepository);
+
+        const result = await checkStatusUseCase.execute({ invoiceId });
+
+        return { success: true, status: result.newStatus };
+    } catch (error) {
+        console.error('Error checking invoice status:', error);
+        const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
+        return { success: false, error: `Failed to check status: ${errorMessage}` };
     }
 }

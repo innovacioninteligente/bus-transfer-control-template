@@ -107,4 +107,9 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
 
     return { invoiceId: invoice.id!, recordId: newRecordRef.id };
   }
+
+  async updateAeatStatus(invoiceId: string, status: Invoice['aeatStatus']): Promise<void> {
+    const invoiceRef = db.collection('invoices').doc(invoiceId);
+    await invoiceRef.update({ aeatStatus: status });
+  }
 }

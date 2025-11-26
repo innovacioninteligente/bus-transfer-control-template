@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { Ban, CheckCircle, CircleDot, Loader2, XCircle } from "lucide-react";
+import { Ban, CheckCircle, CircleDot, Loader2, RefreshCw, XCircle } from "lucide-react";
 
 import {
   Table,
@@ -15,9 +15,10 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { useToast } from "@/hooks/use-toast";
 import type { Invoice } from "@/backend/invoice/domain/entities";
-import { cancelInvoiceAction } from "@/app/actions/invoice.actions";
+import { cancelInvoiceAction, checkInvoiceStatusAction } from "@/app/actions/invoice.actions";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -43,6 +44,7 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
   const router = useRouter();
   const { toast } = useToast();
   const [cancellingId, setCancellingId] = React.useState<string | null>(null);
+  const [checkingStatusId, setCheckingStatusId] = React.useState<string | null>(null);
 
   const handleCancel = async (invoiceId: string, issuerId: string) => {
     setCancellingId(invoiceId);
@@ -69,6 +71,32 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
       setCancellingId(null);
     }
   };
+
+  const handleCheckStatus = async (invoiceId: string) => {
+    setCheckingStatusId(invoiceId);
+    try {
+      const result = await checkInvoiceStatusAction(invoiceId);
+      if (result.success) {
+        toast({
+          title: "Status Updated",
+          description: `Invoice status is now: ${result.status}`,
+        });
+        router.refresh();
+      } else {
+        throw new Error(result.error);
+      }
+    } catch (error) {
+       console.error(error);
+      toast({
+        variant: "destructive",
+        title: "Status Check Failed",
+        description:
+          error instanceof Error ? error.message : "An unknown error occurred.",
+      });
+    } finally {
+      setCheckingStatusId(null);
+    }
+  }
 
   const StatusBadge = ({
     status,
@@ -136,94 +164,118 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
   };
 
   return (
-    <div className="rounded-lg border bg-card/80">
-      <Table>
-        <TableHeader>
-          <TableRow>
-            <TableHead>Number</TableHead>
-            <TableHead>Customer</TableHead>
-            <TableHead>Issue Date</TableHead>
-            <TableHead className="text-right">Total</TableHead>
-            <TableHead className="text-center">Status</TableHead>
-            <TableHead className="text-center">AEAT Status</TableHead>
-            <TableHead className="text-right">Actions</TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {invoices.length === 0 ? (
+    <TooltipProvider>
+      <div className="rounded-lg border bg-card/80">
+        <Table>
+          <TableHeader>
             <TableRow>
-              <TableCell colSpan={7} className="text-center py-10">
-                No invoices found.
-              </TableCell>
+              <TableHead>Number</TableHead>
+              <TableHead>Customer</TableHead>
+              <TableHead>Issue Date</TableHead>
+              <TableHead className="text-right">Total</TableHead>
+              <TableHead className="text-center">Status</TableHead>
+              <TableHead className="text-center">AEAT Status</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
-          ) : (
-            invoices.map((invoice) => (
-              <TableRow key={invoice.id}>
-                <TableCell className="font-medium">
-                  {invoice.invoiceNumber}
-                </TableCell>
-                <TableCell>{invoice.customer.name}</TableCell>
-                <TableCell>
-                  {format(new Date(invoice.issueDate), "MMM dd, yyyy")}
-                </TableCell>
-                <TableCell className="text-right">
-                  {new Intl.NumberFormat("es-ES", {
-                    style: "currency",
-                    currency: "EUR",
-                  }).format(invoice.totalAmount)}
-                </TableCell>
-                <TableCell className="text-center">
-                  <StatusBadge status={invoice.status} />
-                </TableCell>
-                <TableCell className="text-center">
-                  <AEATStatusBadge status={invoice.aeatStatus} />
-                </TableCell>
-                <TableCell className="text-right">
-                  {invoice.status === "issued" && (
-                    <AlertDialog>
-                      <AlertDialogTrigger asChild>
-                        <Button
-                          variant="destructive"
-                          size="sm"
-                          disabled={cancellingId === invoice.id}
-                        >
-                          {cancellingId === invoice.id ? (
-                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          ) : (
-                            <Ban className="mr-2 h-4 w-4" />
-                          )}
-                          Cancel
-                        </Button>
-                      </AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                          <AlertDialogDescription>
-                            This action will cancel the invoice and send a
-                            cancellation record to Verifacti. This cannot be
-                            undone.
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Back</AlertDialogCancel>
-                          <AlertDialogAction
-                            onClick={() =>
-                              handleCancel(invoice.id!, invoice.issuerId)
-                            }
-                            className="bg-destructive hover:bg-destructive/90"
-                          >
-                            Yes, Cancel Invoice
-                          </AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
-                  )}
+          </TableHeader>
+          <TableBody>
+            {invoices.length === 0 ? (
+              <TableRow>
+                <TableCell colSpan={7} className="text-center py-10">
+                  No invoices found.
                 </TableCell>
               </TableRow>
-            ))
-          )}
-        </TableBody>
-      </Table>
-    </div>
+            ) : (
+              invoices.map((invoice) => (
+                <TableRow key={invoice.id}>
+                  <TableCell className="font-medium">
+                    {invoice.invoiceNumber}
+                  </TableCell>
+                  <TableCell>{invoice.customer?.name || "N/A"}</TableCell>
+                  <TableCell>
+                    {format(new Date(invoice.issueDate), "MMM dd, yyyy")}
+                  </TableCell>
+                  <TableCell className="text-right">
+                    {new Intl.NumberFormat("es-ES", {
+                      style: "currency",
+                      currency: "EUR",
+                    }).format(invoice.totalAmount)}
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <StatusBadge status={invoice.status} />
+                  </TableCell>
+                  <TableCell className="text-center">
+                    <AEATStatusBadge status={invoice.aeatStatus} />
+                  </TableCell>
+                  <TableCell className="text-right space-x-2">
+                    {invoice.aeatStatus === 'PENDING' && (
+                       <Tooltip>
+                        <TooltipTrigger asChild>
+                           <Button 
+                              variant="ghost" 
+                              size="icon"
+                              disabled={checkingStatusId === invoice.id}
+                              onClick={() => handleCheckStatus(invoice.id!)}
+                            >
+                              {checkingStatusId === invoice.id ? (
+                                <Loader2 className="h-4 w-4 animate-spin" />
+                              ) : (
+                                <RefreshCw className="h-4 w-4" />
+                              )}
+                              <span className="sr-only">Check Status</span>
+                           </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>Check Status with Verifacti</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    )}
+                    {invoice.status === "issued" && (
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button
+                            variant="destructive"
+                            size="sm"
+                            disabled={cancellingId === invoice.id}
+                          >
+                            {cancellingId === invoice.id ? (
+                              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            ) : (
+                              <Ban className="mr-2 h-4 w-4" />
+                            )}
+                            Cancel
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              This action will cancel the invoice and send a
+                              cancellation record to Verifacti. This cannot be
+                              undone.
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>Back</AlertDialogCancel>
+                            <AlertDialogAction
+                              onClick={() =>
+                                handleCancel(invoice.id!, invoice.issuerId)
+                              }
+                              className="bg-destructive hover:bg-destructive/90"
+                            >
+                              Yes, Cancel Invoice
+                            </AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+                    )}
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
+          </TableBody>
+        </Table>
+      </div>
+    </TooltipProvider>
   );
 }
