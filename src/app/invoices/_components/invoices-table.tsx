@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { Ban, CheckCircle, CircleDot, FilePenLine, Loader2, RefreshCw, XCircle } from "lucide-react";
+import { Ban, CheckCircle, CircleDot, FilePenLine, Loader2, QrCode, RefreshCw, XCircle } from "lucide-react";
 
 import {
   Table,
@@ -30,6 +31,15 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+
 
 type InvoiceWithSerializedDates = Invoice & {
   issueDate: string;
@@ -52,8 +62,8 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
       const result = await cancelInvoiceAction(invoiceId, issuerId);
       if (result.success) {
         toast({
-          title: "Invoice Cancelled",
-          description: "The invoice has been successfully cancelled.",
+          title: "Invoice Cancellation Sent",
+          description: "The invoice cancellation has been queued in Verifacti.",
         });
         router.refresh(); // Re-fetch data on the server and re-render
       } else {
@@ -208,6 +218,42 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
                     <AEATStatusBadge status={invoice.aeatStatus} />
                   </TableCell>
                   <TableCell className="text-right space-x-2">
+                    {invoice.verifactiId && invoice.qrCodeContent && (
+                       <Dialog>
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <DialogTrigger asChild>
+                              <Button variant="ghost" size="icon">
+                                <QrCode className="h-4 w-4" />
+                                <span className="sr-only">Show Verifacti Details</span>
+                              </Button>
+                            </DialogTrigger>
+                          </TooltipTrigger>
+                          <TooltipContent><p>Show Verifacti QR and ID</p></TooltipContent>
+                        </Tooltip>
+                        <DialogContent className="sm:max-w-md">
+                          <DialogHeader>
+                            <DialogTitle>Verifacti Registration Details</DialogTitle>
+                            <DialogDescription>
+                              This QR code can be used to verify the invoice registration with the AEAT.
+                            </DialogDescription>
+                          </DialogHeader>
+                          <div className="flex flex-col items-center justify-center space-y-4">
+                            <Image
+                              src={invoice.qrCodeContent}
+                              alt="Verifacti QR Code"
+                              width={256}
+                              height={256}
+                              className="rounded-lg"
+                            />
+                            <div className="space-y-1 text-center">
+                              <p className="text-sm font-medium text-muted-foreground">Verifacti UUID</p>
+                              <p className="text-xs font-mono break-all rounded bg-muted px-2 py-1">{invoice.verifactiId}</p>
+                            </div>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
+                    )}
                      {invoice.aeatStatus === 'PENDING' && (
                        <Tooltip>
                         <TooltipTrigger asChild>
@@ -254,7 +300,7 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
                           <Button
                             variant="destructive"
                             size="sm"
-                            disabled={cancellingId === invoice.id}
+                            disabled={cancellingId === invoice.id || invoice.aeatStatus === 'CANCELLED'}
                           >
                             {cancellingId === invoice.id ? (
                               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -268,8 +314,7 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
                           <AlertDialogHeader>
                             <AlertDialogTitle>Are you sure?</AlertDialogTitle>
                             <AlertDialogDescription>
-                              This action will cancel the invoice and send a
-                              cancellation record to Verifacti. This cannot be
+                              This action will send a cancellation record to Verifacti. This cannot be
                               undone.
                             </AlertDialogDescription>
                           </AlertDialogHeader>
