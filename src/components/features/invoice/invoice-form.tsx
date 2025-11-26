@@ -119,7 +119,7 @@ export function InvoiceForm() {
   const form = useForm<InvoiceFormValues>({
     resolver: zodResolver(invoiceFormSchema),
     defaultValues: {
-      issuer: { taxId: "B75777847", name: "Empresa de prueba SL", address: "Calle Mayor, 16, 28013 Madrid" },
+      issuer: { taxId: "B15022510", name: "Empresa de prueba SL", address: "Calle Mayor, 16, 28013 Madrid" },
       customer: { taxId: "A87654321", name: "Client Corp", email: "contact@clientcorp.com" },
       invoiceNumber: `2024-${String(Math.floor(Math.random() * 9000) + 1000).padStart(4, '0')}`,
       issueDate: new Date(),
@@ -299,21 +299,21 @@ export function InvoiceForm() {
                         <FormField control={form.control} name={`lines.${index}.quantity`} render={({ field }) => (
                            <FormItem className="col-span-4 sm:col-span-2">
                             <FormLabel className="sr-only">Quantity</FormLabel>
-                            <FormControl><Input type="number" placeholder="Qty" {...field} onChange={e => field.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))} /></FormControl>
+                            <FormControl><Input type="number" placeholder="Qty" {...field} onChange={e => field.onChange(e.target.value)} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}/>
                         <FormField control={form.control} name={`lines.${index}.unitPrice`} render={({ field }) => (
                           <FormItem className="col-span-4 sm:col-span-2">
                              <FormLabel className="sr-only">Unit Price</FormLabel>
-                            <FormControl><Input type="number" placeholder="Price" {...field} onChange={e => field.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))} /></FormControl>
+                            <FormControl><Input type="number" placeholder="Price" {...field} onChange={e => field.onChange(e.target.value)} /></FormControl>
                              <FormMessage />
                           </FormItem>
                         )}/>
                          <FormField control={form.control} name={`lines.${index}.taxRate`} render={({ field }) => (
                           <FormItem className="col-span-4 sm:col-span-2">
                              <FormLabel className="sr-only">Tax Rate</FormLabel>
-                            <FormControl><Input type="number" step="0.01" placeholder="Tax (0.21)" {...field} onChange={e => field.onChange(e.target.value === '' ? 0 : parseFloat(e.target.value))} /></FormControl>
+                            <FormControl><Input type="number" step="0.01" placeholder="Tax (0.21)" {...field} onChange={e => field.onChange(e.target.value)} /></FormControl>
                              <FormMessage />
                           </FormItem>
                         )}/>
