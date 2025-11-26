@@ -8,7 +8,7 @@ import { format, toDate } from "date-fns";
 import { rectifyInvoiceFormSchema, type RectifyInvoiceFormValues } from "@/lib/schemas";
 import { createInvoiceAction } from "@/app/actions/invoice.actions";
 import { useToast } from "@/hooks/use-toast";
-import type { Invoice } from "@/backend/invoice/domain/entities";
+import type { Invoice, Issuer, Customer } from "@/backend/invoice/domain/entities";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -38,8 +38,16 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
+
+// Define a more specific type for the original invoice prop
+type OriginalInvoiceProp = Omit<Invoice, 'issueDate' | 'dueDate' | 'issuer' | 'customer'> & {
+  issueDate: string;
+  dueDate: string;
+  issuer: Issuer;
+  customer: Customer;
+};
 interface RectifyInvoiceFormProps {
-    originalInvoice: Invoice & { issueDate: string, dueDate: string };
+    originalInvoice: OriginalInvoiceProp;
 }
 
 export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps) {
@@ -58,6 +66,7 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
         numero: originalInvoice.invoiceNumber,
         fecha_expedicion: format(toDate(originalInvoice.issueDate), "dd-MM-yyyy"),
       }],
+      importe_rectificativa: originalInvoice.importe_rectificativa ?? undefined, // Ensure null becomes undefined
       customer: {
         name: originalInvoice.customer.name,
         taxId: originalInvoice.customer.taxId,
@@ -181,7 +190,7 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
                 <h3 className="text-lg font-semibold">Customer (Read-only)</h3>
                 <Input value={originalInvoice.customer.name} readOnly disabled />
                 <Input value={originalInvoice.customer.taxId || originalInvoice.customer.id_otro?.id} readOnly disabled />
-                <Input value={originalInvoice.customer.email} readOnly disabled />
+                <Input value={originalInvoice.customer.email || ''} readOnly disabled />
               </div>
             </div>
 
@@ -257,3 +266,5 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     </Form>
   );
 }
+
+    
