@@ -40,6 +40,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { InvoicePDFDownloader } from "@/components/features/invoice/invoice-pdf-downloader";
 
 
 type InvoiceWithSerializedDates = Invoice & {
@@ -218,7 +219,8 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
                   <TableCell className="text-center">
                     <AEATStatusBadge status={invoice.aeatStatus} />
                   </TableCell>
-                  <TableCell className="text-right space-x-2">
+                  <TableCell className="text-right space-x-1">
+                    <InvoicePDFDownloader invoice={invoice as any} />
                     {invoice.verifactiId && invoice.qrCodeContent && (
                        <Dialog>
                         <Tooltip>

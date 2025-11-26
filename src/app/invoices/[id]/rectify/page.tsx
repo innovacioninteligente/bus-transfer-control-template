@@ -1,7 +1,7 @@
 import Header from "@/components/layout/header";
 import { FirestoreInvoiceRepository } from "@/backend/invoice/infrastructure/repositories/firestore.repository";
 import { RectifyInvoiceForm } from "./_components/rectify-invoice-form";
-import type { Invoice } from "@/backend/invoice/domain/entities";
+import type { Invoice, Issuer, Customer } from "@/backend/invoice/domain/entities";
 
 async function getInvoice(id: string) {
   const repo = new FirestoreInvoiceRepository();
@@ -9,8 +9,16 @@ async function getInvoice(id: string) {
   if (!invoice) {
     throw new Error("Invoice not found");
   }
+  
+  // Ensure issuer and customer data is available, as the form needs it
+  const populatedInvoice = {
+      ...invoice,
+      issuer: invoice.issuer || await repo.findIssuerById(invoice.issuerId),
+      customer: invoice.customer || (invoice.customerId ? await repo.findCustomerById(invoice.customerId) : { name: 'N/A' }),
+  }
+
   // We need to serialize the invoice object to pass it to a client component
-  return JSON.parse(JSON.stringify(invoice)) as (Invoice & { issueDate: string, dueDate: string });
+  return JSON.parse(JSON.stringify(populatedInvoice)) as (Invoice & { issueDate: string, dueDate: string });
 }
 
 

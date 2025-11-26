@@ -1,4 +1,4 @@
-import type { BillingRecord, Invoice } from '../entities';
+import type { BillingRecord, Customer, Invoice, Issuer } from '../entities';
 
 export interface InvoiceRepository {
   findInvoiceById(invoiceId: string): Promise<Invoice | null>;
@@ -7,6 +7,9 @@ export interface InvoiceRepository {
   saveInvoiceAndBillingRecord(invoice: Invoice, record: BillingRecord): Promise<{invoiceId: string; recordId: string}>;
   saveCancellation(invoice: Invoice, record: BillingRecord): Promise<{invoiceId: string; recordId: string}>;
   updateAeatStatus(invoiceId: string, status: Invoice['aeatStatus']): Promise<void>;
+  // Methods to fetch related data for PDF generation
+  findIssuerById(issuerId: string): Promise<Issuer | null>;
+  findCustomerById(customerId: string): Promise<Customer | null>;
 }
 
 // Hashing is now a local utility, not a port

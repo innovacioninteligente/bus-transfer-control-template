@@ -1,6 +1,6 @@
 import { db } from '@/lib/firebase';
 import type { InvoiceRepository } from '@/backend/invoice/domain/ports';
-import { BillingRecord, Invoice } from '@/backend/invoice/domain/entities';
+import { BillingRecord, Customer, Invoice, Issuer } from '@/backend/invoice/domain/entities';
 import {
   Timestamp,
   type DocumentSnapshot,
@@ -26,7 +26,17 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
     if (!invoiceSnap.exists) {
         return null;
     }
-    return snapshotToInvoice(invoiceSnap);
+    const invoice = snapshotToInvoice(invoiceSnap);
+    
+    // Also fetch issuer and customer for the single invoice view
+    const issuer = await this.findIssuerById(invoice.issuerId);
+    const customer = invoice.customerId ? await this.findCustomerById(invoice.customerId) : null;
+    
+    return {
+        ...invoice,
+        issuer: issuer,
+        customer: customer,
+    } as Invoice;
   }
 
   async findAllInvoices(): Promise<Invoice[]> {
@@ -64,10 +74,12 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
   ): Promise<{ invoiceId: string; recordId: string }> {
     const newInvoiceRef = db.collection('invoices').doc();
     const newRecordRef = db.collection('billing_records').doc();
+    
+    const { issuer, customer, ...invoiceData } = invoice;
 
     await db.runTransaction(async (transaction) => {
       transaction.set(newInvoiceRef, {
-        ...invoice,
+        ...invoiceData,
         id: newInvoiceRef.id,
       });
       
@@ -111,5 +123,17 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
   async updateAeatStatus(invoiceId: string, status: Invoice['aeatStatus']): Promise<void> {
     const invoiceRef = db.collection('invoices').doc(invoiceId);
     await invoiceRef.update({ aeatStatus: status });
+  }
+
+  async findIssuerById(issuerId: string): Promise<Issuer | null> {
+    const doc = await db.collection('issuers').doc(issuerId).get();
+    if (!doc.exists) return null;
+    return { id: doc.id, ...doc.data() } as Issuer;
+  }
+
+  async findCustomerById(customerId: string): Promise<Customer | null> {
+    const doc = await db.collection('customers').doc(customerId).get();
+    if (!doc.exists) return null;
+    return { id: doc.id, ...doc.data() } as Customer;
   }
 }

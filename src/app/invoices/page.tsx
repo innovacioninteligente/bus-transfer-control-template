@@ -1,13 +1,25 @@
 import Header from "@/components/layout/header";
 import { FirestoreInvoiceRepository } from "@/backend/invoice/infrastructure/repositories/firestore.repository";
 import { InvoicesTable } from "./_components/invoices-table";
-import type { Invoice } from "@/backend/invoice/domain/entities";
+import type { Invoice, Issuer, Customer } from "@/backend/invoice/domain/entities";
 
+// We need to fetch related issuer and customer data for the PDF template
 async function getInvoices() {
   const repo = new FirestoreInvoiceRepository();
   const invoices = await repo.findAllInvoices();
+
+  const populatedInvoices = await Promise.all(invoices.map(async (invoice) => {
+    const issuer = await repo.findIssuerById(invoice.issuerId);
+    const customer = invoice.customerId ? await repo.findCustomerById(invoice.customerId) : null;
+    return {
+      ...invoice,
+      issuer: issuer || { name: 'Unknown', taxId: 'Unknown', address: 'Unknown' },
+      customer: customer || { name: 'N/A' },
+    };
+  }));
+
   // We need to serialize the invoice objects to pass them to a client component
-  return JSON.parse(JSON.stringify(invoices)) as (Invoice & { issueDate: string, dueDate: string })[];
+  return JSON.parse(JSON.stringify(populatedInvoices)) as (Invoice & { issueDate: string, dueDate: string })[];
 }
 
 export default async function InvoicesPage() {
