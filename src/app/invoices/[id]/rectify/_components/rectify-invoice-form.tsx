@@ -37,20 +37,10 @@ import {
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-
 
 interface RectifyInvoiceFormProps {
     originalInvoice: Invoice & { issueDate: string, dueDate: string };
 }
-
 
 export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps) {
   const { toast } = useToast();
