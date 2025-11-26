@@ -3,6 +3,7 @@
 import { z } from 'zod';
 import { invoiceFormSchema } from '@/lib/schemas';
 import { CreateInvoiceUseCase } from '@/backend/invoice/application/use-cases/create-invoice.usecase';
+import { CancelInvoiceUseCase } from '@/backend/invoice/application/use-cases/cancel-invoice.usecase';
 import { FirestoreInvoiceRepository } from '@/backend/invoice/infrastructure/repositories/firestore.repository';
 import type { Issuer, Customer } from '@/backend/invoice/domain/entities';
 import { db } from '@/lib/firebase';
@@ -69,4 +70,23 @@ export async function createInvoiceAction(values: z.infer<typeof invoiceFormSche
     const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
     return { success: false, error: `Failed to create invoice: ${errorMessage}` };
   }
+}
+
+export async function cancelInvoiceAction(invoiceId: string, issuerId: string) {
+    if (!invoiceId || !issuerId) {
+        return { success: false, error: 'Invoice ID and Issuer ID are required.' };
+    }
+
+    try {
+        const invoiceRepository = new FirestoreInvoiceRepository();
+        const cancelInvoiceUseCase = new CancelInvoiceUseCase(invoiceRepository);
+
+        await cancelInvoiceUseCase.execute({ invoiceId, issuerId });
+
+        return { success: true };
+    } catch (error) {
+        console.error('Error cancelling invoice:', error);
+        const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
+        return { success: false, error: `Failed to cancel invoice: ${errorMessage}` };
+    }
 }

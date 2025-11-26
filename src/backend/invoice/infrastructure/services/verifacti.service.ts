@@ -9,6 +9,12 @@ interface VerifactiResponse {
     status: string; // e.g., 'ACCEPTED'
 }
 
+interface VerifactiCancelResponse {
+    id: string;
+    status: string; // e.g., 'CANCELLED'
+    timestamp: string;
+}
+
 /**
  * Sends the invoice payload to the Verifacti API.
  * In a real scenario, this would use `fetch` to make an HTTP POST request.
@@ -64,5 +70,33 @@ export async function sendToVerifacti(payload: any): Promise<VerifactiResponse> 
     };
 
     console.log('[Verifacti Service] Received mock response:', mockResponse);
+    return mockResponse;
+}
+
+
+/**
+ * Sends a cancellation request to the Verifacti API.
+ * @param verifactiId The Verifacti ID of the invoice to cancel.
+ * @returns A promise that resolves to the cancellation response.
+ */
+export async function cancelInVerifacti(verifactiId: string): Promise<VerifactiCancelResponse> {
+    console.log(`[Verifacti Service] Sending cancellation request for ID: ${verifactiId}`);
+
+    // Simulate a failure for a specific ID for testing purposes
+    if (verifactiId.includes('fail')) {
+         console.error('[Verifacti Service] Simulating API error: Cannot cancel this invoice.');
+        throw new Error('La factura no se puede anular (regla de negocio de Verifacti).');
+    }
+
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 500));
+
+    const mockResponse: VerifactiCancelResponse = {
+        id: verifactiId,
+        status: 'CANCELLED',
+        timestamp: new Date().toISOString(),
+    };
+    
+    console.log('[Verifacti Service] Received mock cancellation response:', mockResponse);
     return mockResponse;
 }

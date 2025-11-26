@@ -43,11 +43,11 @@ export class Invoice {
   status: 'draft' | 'issued' | 'cancelled';
   verifactiId?: string;
   qrCodeContent?: string;
-  aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED';
+  aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED' | 'CANCELLATION_REJECTED';
   invoiceType: 'F1' | 'F2'; // F1: Normal, F2: Simplificada
 
   constructor(
-    props: Omit<Invoice, 'status' | 'id'> & { id?: string }
+    props: Omit<Invoice, 'status' | 'issue' | 'cancel' | 'id'> & { id?: string, status?: 'draft' | 'issued' | 'cancelled' }
   ) {
     this.id = props.id;
     this.issuerId = props.issuerId;
@@ -59,7 +59,7 @@ export class Invoice {
     this.subtotal = props.subtotal;
     this.totalTax = props.totalTax;
     this.totalAmount = props.totalAmount;
-    this.status = 'draft';
+    this.status = props.status || 'draft';
     this.verifactiId = props.verifactiId;
     this.qrCodeContent = props.qrCodeContent;
     this.aeatStatus = props.aeatStatus;
@@ -71,6 +71,13 @@ export class Invoice {
       throw new Error("Only draft invoices can be issued.");
     }
     this.status = 'issued';
+  }
+
+  public cancel(): void {
+    if (this.status !== 'issued') {
+      throw new Error("Only issued invoices can be cancelled.");
+    }
+    this.status = 'cancelled';
   }
 }
 

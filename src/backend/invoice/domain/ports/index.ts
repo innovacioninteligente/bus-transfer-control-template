@@ -1,8 +1,10 @@
 import type { BillingRecord, Invoice } from '../entities';
 
 export interface InvoiceRepository {
+  findInvoiceById(invoiceId: string): Promise<Invoice | null>;
   findLastBillingRecord(issuerId: string): Promise<BillingRecord | null>;
   saveInvoiceAndBillingRecord(invoice: Invoice, record: BillingRecord): Promise<{invoiceId: string; recordId: string}>;
+  saveCancellation(invoice: Invoice, record: BillingRecord): Promise<{invoiceId: string; recordId: string}>;
 }
 
 // Hashing is now a local utility, not a port

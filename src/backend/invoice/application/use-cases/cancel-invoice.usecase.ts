@@ -1,0 +1,67 @@
+import type { InvoiceRepository } from '@/backend/invoice/domain/ports';
+import { BillingRecord, Invoice } from '@/backend/invoice/domain/entities';
+import { generateSha256Hash } from '@/lib/hash';
+import { Timestamp } from 'firebase/firestore';
+import { cancelInVerifacti } from '@/backend/invoice/infrastructure/services/verifacti.service';
+
+export interface CancelInvoiceData {
+  invoiceId: string;
+  issuerId: string;
+}
+
+export class CancelInvoiceUseCase {
+  constructor(
+    private readonly invoiceRepository: InvoiceRepository
+  ) {}
+
+  async execute(data: CancelInvoiceData): Promise<void> {
+    const invoice = await this.invoiceRepository.findInvoiceById(data.invoiceId);
+    if (!invoice) {
+      throw new Error(`Invoice with ID ${data.invoiceId} not found.`);
+    }
+
+    if(invoice.status === 'cancelled') {
+        throw new Error('Invoice is already cancelled.');
+    }
+
+    const lastRecord = await this.invoiceRepository.findLastBillingRecord(data.issuerId);
+    const previousRecordHash = lastRecord?.currentRecordHash ?? 'START_OF_CHAIN'; // Should never be start of chain here
+
+    const cancellationTimestamp = new Date();
+    const dataToHash = `${data.invoiceId}${cancellationTimestamp.toISOString()}${previousRecordHash}`;
+    const currentRecordHash = await generateSha256Hash(dataToHash);
+    
+    // In a real scenario, this signature would come from Verifacti itself, but for the flow we need it.
+    const electronicSignature = `sent-to-verifacti-for-cancellation`;
+
+    try {
+        if (!invoice.verifactiId) {
+            throw new Error("Cannot cancel invoice: Missing Verifacti ID.");
+        }
+        await cancelInVerifacti(invoice.verifactiId);
+        invoice.aeatStatus = 'CANCELLED';
+
+    } catch(error) {
+        console.error('[CancelInvoiceUseCase] Error from Verifacti:', error);
+        invoice.aeatStatus = 'CANCELLATION_REJECTED';
+        if (error instanceof Error) {
+            throw new Error(`Verifacti Cancellation Error: ${error.message}`);
+        }
+        throw new Error('An unknown error occurred while communicating with Verifacti for cancellation.');
+    } finally {
+        invoice.cancel();
+        
+        const billingRecord = new BillingRecord({
+            invoiceId: invoice.id!,
+            issuerId: data.issuerId,
+            recordType: 'cancellation',
+            timestamp: Timestamp.fromDate(cancellationTimestamp),
+            previousRecordHash: previousRecordHash,
+            currentRecordHash: currentRecordHash,
+            electronicSignature: electronicSignature,
+        });
+
+        await this.invoiceRepository.saveCancellation(invoice, billingRecord);
+    }
+  }
+}
