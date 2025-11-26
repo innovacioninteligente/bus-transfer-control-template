@@ -57,14 +57,18 @@ export class CreateInvoiceUseCase {
     });
     invoice.issue();
 
-    let billingRecord: BillingRecord;
+    let billingRecord: BillingRecord | null = null;
+    let finalInvoiceId: string | null = null;
     
     try {
+      // Temporarily assign an ID for the mapper, then remove it.
+      invoice.id = 'temp-id';
       const verifactiPayload = invoiceToVerifactiJSON(
-        { ...invoice, id: 'temp-id' }, 
+        invoice,
         { ...data.issuer, certificateSecretId: "placeholder" },
         data.customer,
       );
+      invoice.id = undefined; // Remove temporary ID
 
       const verifactiResponse = await sendToVerifacti(verifactiPayload);
 
@@ -103,11 +107,20 @@ export class CreateInvoiceUseCase {
 
        throw error; // Re-throw the error to be handled by the action
     } finally {
-      const { invoiceId } = await this.invoiceRepository.saveInvoiceAndBillingRecord(
-        invoice,
-        billingRecord
-      );
-       return { invoiceId };
+      if (billingRecord) {
+        const { invoiceId } = await this.invoiceRepository.saveInvoiceAndBillingRecord(
+          invoice,
+          billingRecord
+        );
+        finalInvoiceId = invoiceId;
+      }
     }
+
+    if (!finalInvoiceId) {
+        // This should theoretically not happen if the logic is correct
+        throw new Error('Failed to save invoice and billing record.');
+    }
+
+    return { invoiceId: finalInvoiceId };
   }
 }
