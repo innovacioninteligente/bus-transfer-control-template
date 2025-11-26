@@ -29,6 +29,15 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
     return snapshotToInvoice(invoiceSnap);
   }
 
+  async findAllInvoices(): Promise<Invoice[]> {
+    const invoicesRef = db.collection('invoices');
+    const snapshot = await invoicesRef.orderBy('issueDate', 'desc').get();
+    if (snapshot.empty) {
+      return [];
+    }
+    return snapshot.docs.map(snapshotToInvoice);
+  }
+
   async findLastBillingRecord(issuerId: string): Promise<BillingRecord | null> {
     const recordsRef = db.collection('billing_records');
     const q = await recordsRef
@@ -41,7 +50,12 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
       return null;
     }
 
-    return q.docs[0].data() as BillingRecord;
+    const data = q.docs[0].data();
+    return new BillingRecord({
+        ...data,
+        id: q.docs[0].id,
+        timestamp: data.timestamp,
+    } as any);
   }
 
   async saveInvoiceAndBillingRecord(
