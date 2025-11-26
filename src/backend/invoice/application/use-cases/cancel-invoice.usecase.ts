@@ -35,14 +35,23 @@ export class CancelInvoiceUseCase {
     const electronicSignature = `sent-to-verifacti-for-cancellation`;
 
     try {
-        if (!invoice.verifactiId) {
-            throw new Error("Cannot cancel invoice: Missing Verifacti ID.");
-        }
-        await cancelInVerifacti(invoice.verifactiId);
+        const issueDate = invoice.issueDate.toDate();
+        const formattedDate = `${String(issueDate.getDate()).padStart(2, '0')}-${String(issueDate.getMonth() + 1).padStart(2, '0')}-${issueDate.getFullYear()}`;
+        
+        // The API requires the natural key, not the UUID
+        await cancelInVerifacti({
+            serie: invoice.invoiceNumber.split('-')[0] || '',
+            numero: invoice.invoiceNumber,
+            fecha_expedicion: formattedDate,
+        });
+
+        // The cancellation itself is now asynchronous. We mark our internal status as CANCELLED,
+        // knowing it's pending in Verifacti.
         invoice.aeatStatus = 'CANCELLED';
 
     } catch(error) {
         console.error('[CancelInvoiceUseCase] Error from Verifacti:', error);
+        // If the cancellation call itself fails, we mark it as rejected.
         invoice.aeatStatus = 'CANCELLATION_REJECTED';
         if (error instanceof Error) {
             throw new Error(`Verifacti Cancellation Error: ${error.message}`);

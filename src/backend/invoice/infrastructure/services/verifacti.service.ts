@@ -9,10 +9,15 @@ interface VerifactiCreateResponse {
     huella: string;     // Hash of the record
 }
 
+interface VerifactiCancelPayload {
+    serie: string;
+    numero: string;
+    fecha_expedicion: string;
+}
+
 interface VerifactiCancelResponse {
-    id: string;
-    status: string; // e.g., 'CANCELLED'
-    timestamp: string;
+    uuid: string;
+    estado: 'Pendiente';
 }
 
 interface VerifactiStatusResponse {
@@ -84,25 +89,43 @@ export async function sendToVerifacti(payload: any): Promise<VerifactiCreateResp
 
 /**
  * Sends a cancellation request to the Verifacti API.
- * @param verifactiId The Verifacti ID of the invoice to cancel.
+ * @param payload The natural key of the invoice to cancel.
  * @returns A promise that resolves to the cancellation response.
  */
-export async function cancelInVerifacti(verifactiId: string): Promise<VerifactiCancelResponse> {
-    console.log(`[Verifacti Service] Sending cancellation request for ID: ${verifactiId}`);
+export async function cancelInVerifacti(payload: VerifactiCancelPayload): Promise<VerifactiCancelResponse> {
+    console.log(`[Verifacti Service] Sending cancellation request for:`, payload);
 
-    // Simulate a failure for a specific ID for testing purposes
-    if (verifactiId.includes('fail')) {
-         console.error('[Verifacti Service] Simulating API error: Cannot cancel this invoice.');
-        throw new Error('La factura no se puede anular (regla de negocio de Verifacti).');
+    // --- MOCK API CALL ---
+    /*
+    const VERIFACTI_API_URL = 'https://api.verifacti.com/verifactu/cancel';
+    const VERIFACTI_API_KEY = process.env.VERIFACTI_API_KEY;
+    
+    const response = await fetch(VERIFACTI_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${VERIFACTI_API_KEY}` },
+        body: JSON.stringify(payload)
+    });
+    
+    if (!response.ok) {
+        const errorBody = await response.json();
+        throw new Error(`Verifacti Cancellation Error: ${JSON.stringify(errorBody)}`);
     }
+    
+    return response.json();
+    */
 
     // Simulate network delay
     await new Promise(resolve => setTimeout(resolve, 500));
 
+    // Simulate a failure for a specific number for testing purposes
+    if (payload.numero.includes('fail')) {
+         console.error('[Verifacti Service] Simulating API error: Cannot cancel this invoice.');
+        throw new Error('La factura no se puede anular (regla de negocio de Verifacti).');
+    }
+
     const mockResponse: VerifactiCancelResponse = {
-        id: verifactiId,
-        status: 'CANCELLED',
-        timestamp: new Date().toISOString(),
+        uuid: `vf-uuid-cancel-${crypto.randomUUID()}`,
+        estado: 'Pendiente',
     };
     
     console.log('[Verifacti Service] Received mock cancellation response:', mockResponse);
