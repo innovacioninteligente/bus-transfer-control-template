@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useFieldArray, useForm } from "react-hook-form";
+import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { CalendarIcon, Loader2, PlusCircle, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
@@ -22,6 +22,7 @@ import {
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -34,6 +35,84 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const CustomerForm = ({ control }: { control: any }) => {
+    const invoiceType = useWatch({
+        control,
+        name: "invoiceType",
+    });
+
+    if (invoiceType === 'F2') {
+        return null;
+    }
+
+    return (
+        <div className="space-y-4">
+            <h3 className="text-lg font-semibold">Customer</h3>
+             <FormField control={control} name="customer.name" render={({ field }) => (
+              <FormItem>
+                <FormLabel>Customer Name</FormLabel>
+                <FormControl><Input placeholder="Customer's Name" {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}/>
+            <FormField control={control} name="customer.taxId" render={({ field }) => (
+              <FormItem>
+                <FormLabel>Tax ID (NIF)</FormLabel>
+                <FormControl><Input placeholder="A87654321" {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}/>
+            <p className="text-sm text-muted-foreground text-center">or</p>
+            <div className="space-y-2 rounded-md border p-4">
+                <h4 className="font-medium">Alternative ID</h4>
+                 <FormField control={control} name="customer.id_otro.codigo_pais" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Country Code</FormLabel>
+                    <FormControl><Input placeholder="DE" {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}/>
+                <FormField control={control} name="customer.id_otro.id_type" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>ID Type</FormLabel>
+                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select an ID type" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="02">VIES</SelectItem>
+                          <SelectItem value="03">Passport</SelectItem>
+                          <SelectItem value="04">Official ID (Country)</SelectItem>
+                          <SelectItem value="05">Residence Certificate</SelectItem>
+                          <SelectItem value="06">Other</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}/>
+                <FormField control={control} name="customer.id_otro.id" render={({ field }) => (
+                    <FormItem>
+                        <FormLabel>Identifier</FormLabel>
+                        <FormControl><Input placeholder="F8624KW3J6" {...field} /></FormControl>
+                        <FormMessage />
+                    </FormItem>
+                )}/>
+            </div>
+            <FormField control={control} name="customer.email" render={({ field }) => (
+              <FormItem>
+                <FormLabel>Email</FormLabel>
+                <FormControl><Input placeholder="customer@example.com" {...field} /></FormControl>
+                <FormMessage />
+              </FormItem>
+            )}/>
+        </div>
+    )
+}
 
 export function InvoiceForm() {
   const { toast } = useToast();
@@ -46,10 +125,10 @@ export function InvoiceForm() {
       issueDate: new Date(),
       dueDate: new Date(new Date().setDate(new Date().getDate() + 30)),
       lines: [{ description: "Web Development Services", quantity: 10, unitPrice: 100, taxRate: 0.21 }],
-      invoiceType: 'F1'
+      invoiceType: 'F1',
     },
   });
-
+  
   const { fields, append, remove } = useFieldArray({
     control: form.control,
     name: "lines",
@@ -65,9 +144,8 @@ export function InvoiceForm() {
         title: "Invoice Registration Success",
         description: `Successfully registered invoice with Verifacti. ID: ${result.invoiceId}`,
       });
-      // You might want to reset the form to a new random invoice number
       form.reset({
-        ...form.getValues(), // keep issuer/customer data if desired
+        ...form.getValues(),
         invoiceNumber: `2024-${String(Math.floor(Math.random() * 9000) + 1000).padStart(4, '0')}`,
         lines: [{ description: "", quantity: 1, unitPrice: 0, taxRate: 0.21 }],
       });
@@ -91,7 +169,6 @@ export function InvoiceForm() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-8">
-            {/* Parties Section */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-4">
                 <h3 className="text-lg font-semibold">Issuer</h3>
@@ -117,37 +194,47 @@ export function InvoiceForm() {
                   </FormItem>
                 )}/>
               </div>
-              <div className="space-y-4">
-                <h3 className="text-lg font-semibold">Customer</h3>
-                 <FormField control={form.control} name="customer.name" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Customer Name</FormLabel>
-                    <FormControl><Input placeholder="Customer's Name" {...field} /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}/>
-                <FormField control={form.control} name="customer.taxId" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Tax ID (NIF)</FormLabel>
-                    <FormControl><Input placeholder="A87654321 (optional for non-spanish)" {...field} /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}/>
-                <FormField control={form.control} name="customer.email" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl><Input placeholder="customer@example.com" {...field} /></FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}/>
-              </div>
+              <CustomerForm control={form.control} />
             </div>
 
             <Separator />
 
-            {/* Invoice Details Section */}
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold">Invoice Details</h3>
+               <h3 className="text-lg font-semibold">Invoice Details</h3>
+                 <FormField
+                    control={form.control}
+                    name="invoiceType"
+                    render={({ field }) => (
+                        <FormItem className="space-y-3">
+                        <FormLabel>Invoice Type</FormLabel>
+                        <FormControl>
+                            <RadioGroup
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                            className="flex flex-col space-y-1"
+                            >
+                            <FormItem className="flex items-center space-x-3 space-y-0">
+                                <FormControl>
+                                <RadioGroupItem value="F1" />
+                                </FormControl>
+                                <FormLabel className="font-normal">
+                                 F1 - Normal Invoice
+                                </FormLabel>
+                            </FormItem>
+                            <FormItem className="flex items-center space-x-3 space-y-0">
+                                <FormControl>
+                                <RadioGroupItem value="F2" />
+                                </FormControl>
+                                <FormLabel className="font-normal">
+                                 F2 - Simplified Invoice (no customer data)
+                                </FormLabel>
+                            </FormItem>
+                            </RadioGroup>
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <FormField control={form.control} name="invoiceNumber" render={({ field }) => (
                   <FormItem>
@@ -212,21 +299,21 @@ export function InvoiceForm() {
                         <FormField control={form.control} name={`lines.${index}.quantity`} render={({ field }) => (
                            <FormItem className="col-span-4 sm:col-span-2">
                             <FormLabel className="sr-only">Quantity</FormLabel>
-                            <FormControl><Input type="number" placeholder="Qty" {...field} /></FormControl>
+                            <FormControl><Input type="number" placeholder="Qty" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )}/>
                         <FormField control={form.control} name={`lines.${index}.unitPrice`} render={({ field }) => (
                           <FormItem className="col-span-4 sm:col-span-2">
                              <FormLabel className="sr-only">Unit Price</FormLabel>
-                            <FormControl><Input type="number" placeholder="Price" {...field} /></FormControl>
+                            <FormControl><Input type="number" placeholder="Price" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} /></FormControl>
                              <FormMessage />
                           </FormItem>
                         )}/>
                          <FormField control={form.control} name={`lines.${index}.taxRate`} render={({ field }) => (
                           <FormItem className="col-span-4 sm:col-span-2">
                              <FormLabel className="sr-only">Tax Rate</FormLabel>
-                            <FormControl><Input type="number" step="0.01" placeholder="Tax (0.21)" {...field} /></FormControl>
+                            <FormControl><Input type="number" step="0.01" placeholder="Tax (0.21)" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} /></FormControl>
                              <FormMessage />
                           </FormItem>
                         )}/>
@@ -254,3 +341,5 @@ export function InvoiceForm() {
     </Form>
   );
 }
+
+    
