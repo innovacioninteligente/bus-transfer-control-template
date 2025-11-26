@@ -78,7 +78,7 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     name: "tipo_rectificativa",
   });
   
-  const { formState: { isSubmitting } } = form;
+  const { isSubmitting } = form.formState;
 
   async function onSubmit(values: RectifyInvoiceFormValues) {
     const payload: any = {
@@ -258,5 +258,3 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     </Form>
   );
 }
-
-    
