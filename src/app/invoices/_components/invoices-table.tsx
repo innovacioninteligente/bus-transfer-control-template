@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { Ban, CheckCircle, CircleDot, Loader2, RefreshCw, XCircle } from "lucide-react";
+import { Ban, CheckCircle, CircleDot, FilePenLine, Loader2, RefreshCw, XCircle } from "lucide-react";
 
 import {
   Table,
@@ -208,7 +208,7 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
                     <AEATStatusBadge status={invoice.aeatStatus} />
                   </TableCell>
                   <TableCell className="text-right space-x-2">
-                    {invoice.aeatStatus === 'PENDING' && (
+                     {invoice.aeatStatus === 'PENDING' && (
                        <Tooltip>
                         <TooltipTrigger asChild>
                            <Button 
@@ -229,6 +229,24 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
                           <p>Check Status with Verifacti</p>
                         </TooltipContent>
                       </Tooltip>
+                    )}
+                    {invoice.aeatStatus === 'ACCEPTED' && (
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                              <Button 
+                                variant="ghost" 
+                                size="icon"
+                                disabled={true}
+                                // onClick={() => handleRectify(invoice.id!)}
+                              >
+                                  <FilePenLine className="h-4 w-4" />
+                                  <span className="sr-only">Rectify Invoice</span>
+                              </Button>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            <p>Rectify Invoice (WIP)</p>
+                          </TooltipContent>
+                        </Tooltip>
                     )}
                     {invoice.status === "issued" && (
                       <AlertDialog>
