@@ -11,15 +11,21 @@ async function getInvoices() {
   const populatedInvoices = await Promise.all(invoices.map(async (invoice) => {
     const issuer = await repo.findIssuerById(invoice.issuerId);
     const customer = invoice.customerId ? await repo.findCustomerById(invoice.customerId) : null;
+    
+    // Convert Timestamps to ISO strings for serialization
+    const plainInvoice = JSON.parse(JSON.stringify(invoice));
+
     return {
-      ...invoice,
+      ...plainInvoice,
+      issueDate: invoice.issueDate.toDate().toISOString(),
+      dueDate: invoice.dueDate.toDate().toISOString(),
       issuer: issuer || { name: 'Unknown', taxId: 'Unknown', address: 'Unknown' },
       customer: customer || { name: 'N/A' },
     };
   }));
 
-  // We need to serialize the invoice objects to pass them to a client component
-  return JSON.parse(JSON.stringify(populatedInvoices)) as (Invoice & { issueDate: string, dueDate: string })[];
+  // The data is already serialized correctly, no need for another JSON cycle
+  return populatedInvoices as (Invoice & { issueDate: string, dueDate: string })[];
 }
 
 export default async function InvoicesPage() {
