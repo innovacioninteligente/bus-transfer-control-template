@@ -33,13 +33,14 @@ export class CancelInvoiceUseCase {
     
     // In a real scenario, this signature would come from Verifacti itself, but for the flow we need it.
     const electronicSignature = `sent-to-verifacti-for-cancellation`;
+    let verifactiResponse = null;
 
     try {
         const issueDate = invoice.issueDate.toDate();
         const formattedDate = `${String(issueDate.getDate()).padStart(2, '0')}-${String(issueDate.getMonth() + 1).padStart(2, '0')}-${issueDate.getFullYear()}`;
         
         // The API requires the natural key, not the UUID
-        await cancelInVerifacti({
+        verifactiResponse = await cancelInVerifacti({
             serie: invoice.invoiceNumber.split('-')[0] || '',
             numero: invoice.invoiceNumber,
             fecha_expedicion: formattedDate,
@@ -68,6 +69,7 @@ export class CancelInvoiceUseCase {
             previousRecordHash: previousRecordHash,
             currentRecordHash: currentRecordHash,
             electronicSignature: electronicSignature,
+            verifactuResponse: verifactiResponse,
         });
 
         await this.invoiceRepository.saveCancellation(invoice, billingRecord);

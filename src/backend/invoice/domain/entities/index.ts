@@ -49,13 +49,19 @@ export class Invoice {
   aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED' | 'CANCELLATION_REJECTED';
   invoiceType: 'F1' | 'F2' | 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'F3';
   // --- Rectification Fields ---
-  tipo_rectificativa?: 'S' | 'I' | null;
-  facturas_rectificadas?: { serie: string; numero: string; fecha_expedicion: string }[] | null;
-  importe_rectificativa?: { base_rectificada: number; cuota_rectificada: number } | null;
+  tipo_rectificativa: 'S' | 'I' | null;
+  facturas_rectificadas: { serie: string; numero: string; fecha_expedicion: string }[] | null;
+  importe_rectificativa: { base_rectificada: number; cuota_rectificada: number } | null;
 
 
   constructor(
-    props: Omit<Invoice, 'status' | 'issue' | 'cancel' | 'id'> & { id?: string, status?: 'draft' | 'issued' | 'cancelled' }
+    props: Omit<Invoice, 'status' | 'issue' | 'cancel' | 'id' | 'tipo_rectificativa' | 'facturas_rectificadas' | 'importe_rectificativa'> & { 
+        id?: string, 
+        status?: 'draft' | 'issued' | 'cancelled',
+        tipo_rectificativa?: 'S' | 'I' | null,
+        facturas_rectificadas?: { serie: string; numero: string; fecha_expedicion: string }[] | null,
+        importe_rectificativa?: { base_rectificada: number; cuota_rectificada: number } | null
+    }
   ) {
     this.id = props.id;
     this.issuerId = props.issuerId;
@@ -73,9 +79,9 @@ export class Invoice {
     this.aeatStatus = props.aeatStatus;
     this.invoiceType = props.invoiceType || 'F1';
     // --- Rectification Fields ---
-    this.tipo_rectificativa = props.tipo_rectificativa;
-    this.facturas_rectificadas = props.facturas_rectificadas;
-    this.importe_rectificativa = props.importe_rectificativa;
+    this.tipo_rectificativa = props.tipo_rectificativa || null;
+    this.facturas_rectificadas = props.facturas_rectificadas || null;
+    this.importe_rectificativa = props.importe_rectificativa || null;
   }
 
   public issue(): void {
@@ -102,9 +108,9 @@ export class BillingRecord {
   previousRecordHash: string;
   currentRecordHash: string;
   electronicSignature: string;
-  verifactuResponse?: object;
+  verifactuResponse: object | null;
 
-  constructor(props: Omit<BillingRecord, 'id'> & { id?: string }) {
+  constructor(props: Omit<BillingRecord, 'id' | 'verifactuResponse'> & { id?: string, verifactuResponse?: object | null }) {
     this.id = props.id;
     this.invoiceId = props.invoiceId;
     this.issuerId = props.issuerId;
@@ -113,6 +119,6 @@ export class BillingRecord {
     this.previousRecordHash = props.previousRecordHash;
     this.currentRecordHash = props.currentRecordHash;
     this.electronicSignature = props.electronicSignature;
-    this.verifactuResponse = props.verifactuResponse;
+    this.verifactuResponse = props.verifactuResponse || null;
   }
 }
