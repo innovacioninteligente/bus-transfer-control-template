@@ -73,12 +73,13 @@ export async function sendToVerifacti(payload: any): Promise<VerifactiCreateResp
     }
 
     // --- MOCK SUCCESSFUL RESPONSE (200 OK) ---
+    const verificationUrl = `https://verifacti.es/verify/vf-uuid-${payload.serie}-${payload.numero}`;
     const mockResponse: VerifactiCreateResponse = {
         uuid: `vf-uuid-${crypto.randomUUID()}`,
         estado: 'Pendiente',
-        url: `https://verifacti.es/verify/vf-uuid-${payload.serie}-${payload.numero}`,
-        // This is a placeholder for a real base64 image string
-        qr: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+        url: verificationUrl,
+        // Use a real QR code generator API
+        qr: `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${encodeURIComponent(verificationUrl)}`,
         huella: `mock_hash(${payload.serie})`,
     };
 

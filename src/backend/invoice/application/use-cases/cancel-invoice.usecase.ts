@@ -15,10 +15,18 @@ export class CancelInvoiceUseCase {
   ) {}
 
   async execute(data: CancelInvoiceData): Promise<void> {
-    const invoice = await this.invoiceRepository.findInvoiceById(data.invoiceId);
-    if (!invoice) {
+    const invoiceData = await this.invoiceRepository.findInvoiceById(data.invoiceId);
+    if (!invoiceData) {
       throw new Error(`Invoice with ID ${data.invoiceId} not found.`);
     }
+
+    // Re-instantiate the Invoice to access its methods
+    const invoice = new Invoice({
+      ...invoiceData,
+      issueDate: Timestamp.fromDate(new Date(invoiceData.issueDate)),
+      dueDate: Timestamp.fromDate(new Date(invoiceData.dueDate)),
+    });
+
 
     if(invoice.status === 'cancelled') {
         throw new Error('Invoice is already cancelled.');

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { CalendarIcon, Loader2, PlusCircle, Trash2 } from "lucide-react";
@@ -66,7 +67,10 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
         numero: originalInvoice.invoiceNumber,
         fecha_expedicion: format(toDate(originalInvoice.issueDate), "dd-MM-yyyy"),
       }],
-      importe_rectificativa: originalInvoice.importe_rectificativa ?? undefined, // Ensure null becomes undefined
+      importe_rectificativa: originalInvoice.importe_rectificativa ? {
+          base_rectificada: originalInvoice.importe_rectificativa.base_rectificada,
+          cuota_rectificada: originalInvoice.importe_rectificativa.cuota_rectificada,
+      } : undefined,
       customer: {
         name: originalInvoice.customer.name,
         taxId: originalInvoice.customer.taxId,
@@ -85,17 +89,39 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     control: form.control,
     name: "tipo_rectificativa",
   });
+
+  const lineItems = useWatch({
+    control: form.control,
+    name: 'lines'
+  });
+
+  useEffect(() => {
+    if (tipoRectificativa === 'S') {
+        const newBase = lineItems.reduce((acc, line) => acc + (line.quantity * line.unitPrice), 0);
+        const newTax = lineItems.reduce((acc, line) => acc + (line.quantity * line.unitPrice * line.taxRate), 0);
+        form.setValue('importe_rectificativa.base_rectificada', newBase);
+        form.setValue('importe_rectificativa.cuota_rectificada', newTax);
+    }
+  }, [lineItems, tipoRectificativa, form]);
   
   const { formState: { isSubmitting } } = form;
 
   async function onSubmit(values: RectifyInvoiceFormValues) {
     const payload: any = {
         ...values,
-        importe_rectificativa: tipoRectificativa === 'S' ? {
+    };
+    
+    // Ensure importe_rectificativa is set correctly based on the method
+    if (values.tipo_rectificativa === 'S') {
+        payload.importe_rectificativa = {
             base_rectificada: values.lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice), 0),
             cuota_rectificada: values.lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice * line.taxRate), 0),
-        } : undefined,
-    };
+        };
+    } else {
+        // For 'I' type, we don't send this block, Verifacti calculates it.
+        delete payload.importe_rectificativa;
+    }
+
 
     const result = await createInvoiceAction(payload);
 
@@ -249,8 +275,8 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
             {tipoRectificativa === 'S' && (
                  <div className="space-y-4 rounded-lg border p-4 bg-background/50">
                     <h3 className="text-lg font-semibold">New Totals for Substitution</h3>
-                     <FormField control={form.control} name="importe_rectificativa.base_rectificada" render={({ field }) => (<FormItem><FormLabel>New Subtotal</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} /></FormControl><FormMessage /></FormItem>)}/>
-                     <FormField control={form.control} name="importe_rectificativa.cuota_rectificada" render={({ field }) => (<FormItem><FormLabel>New Total Tax</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} /></FormControl><FormMessage /></FormItem>)}/>
+                     <FormField control={form.control} name="importe_rectificativa.base_rectificada" render={({ field }) => (<FormItem><FormLabel>New Subtotal</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} readOnly /></FormControl><FormMessage /></FormItem>)}/>
+                     <FormField control={form.control} name="importe_rectificativa.cuota_rectificada" render={({ field }) => (<FormItem><FormLabel>New Total Tax</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} readOnly /></FormControl><FormMessage /></FormItem>)}/>
                  </div>
             )}
 
@@ -266,5 +292,3 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     </Form>
   );
 }
-
-    
