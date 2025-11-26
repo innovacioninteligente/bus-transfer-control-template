@@ -34,19 +34,24 @@ const customerSchema = z.object({
     path: ["taxId"],
 });
 
-
-export const invoiceFormSchema = z.object({
+// Base schema without superRefine
+const baseInvoiceSchema = z.object({
   issuer: z.object({
     taxId: z.string().min(1, 'Issuer Tax ID is required.'),
     name: z.string().min(1, 'Issuer Name is required.'),
     address: z.string().min(1, 'Issuer Address is required.'),
   }),
   customer: z.any(),
-  invoiceType: z.enum(['F1', 'F2']).default('F1'),
   invoiceNumber: z.string().min(1, 'Invoice number is required.'),
   issueDate: z.date({ required_error: 'Issue date is required.' }),
   dueDate: z.date({ required_error: 'Due date is required.' }),
   lines: z.array(invoiceLineSchema).min(1, 'At least one line item is required.'),
+});
+
+
+// Normal invoice schema with specific refinements
+export const invoiceFormSchema = baseInvoiceSchema.extend({
+    invoiceType: z.enum(['F1', 'F2']).default('F1'),
 }).superRefine((data, ctx) => {
     if (data.invoiceType === 'F1') {
         const result = customerSchema.safeParse(data.customer);
@@ -65,7 +70,7 @@ export type InvoiceFormValues = z.infer<typeof invoiceFormSchema>;
 
 
 // --- Rectification Schemas ---
-export const rectifyInvoiceFormSchema = invoiceFormSchema.extend({
+export const rectifyInvoiceFormSchema = baseInvoiceSchema.extend({
   invoiceType: z.enum(['R1', 'R2', 'R3', 'R4', 'R5']).default('R1'),
   tipo_rectificativa: z.enum(['S', 'I']).default('S'),
   facturas_rectificadas: z.array(z.object({
@@ -78,6 +83,17 @@ export const rectifyInvoiceFormSchema = invoiceFormSchema.extend({
     cuota_rectificada: z.coerce.number(),
   }).optional(),
 }).superRefine((data, ctx) => {
+    // Customer validation is always needed for rectifying invoices, as they can't be F2-like
+    const result = customerSchema.safeParse(data.customer);
+    if (!result.success) {
+        result.error.issues.forEach(issue => {
+            ctx.addIssue({
+                ...issue,
+                path: ['customer', ...issue.path],
+            });
+        });
+    }
+
     if (data.tipo_rectificativa === 'S' && !data.importe_rectificativa) {
         ctx.addIssue({
             code: z.ZodIssueCode.custom,
