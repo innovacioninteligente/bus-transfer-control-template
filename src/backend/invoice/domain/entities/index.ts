@@ -44,9 +44,9 @@ export class Invoice {
   totalTax: number;
   totalAmount: number;
   status: 'draft' | 'issued' | 'cancelled';
-  verifactiId?: string;
-  qrCodeContent?: string;
-  aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED' | 'CANCELLATION_REJECTED';
+  verifactiId: string | null;
+  qrCodeContent: string | null;
+  aeatStatus: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED' | 'CANCELLATION_REJECTED' | null;
   invoiceType: 'F1' | 'F2' | 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'F3';
   // --- Rectification Fields ---
   tipo_rectificativa: 'S' | 'I' | null;
@@ -55,9 +55,12 @@ export class Invoice {
 
 
   constructor(
-    props: Omit<Invoice, 'status' | 'issue' | 'cancel' | 'id' | 'tipo_rectificativa' | 'facturas_rectificadas' | 'importe_rectificativa'> & { 
+    props: Omit<Invoice, 'status' | 'issue' | 'cancel' | 'id' | 'verifactiId' | 'qrCodeContent' | 'aeatStatus' | 'tipo_rectificativa' | 'facturas_rectificadas' | 'importe_rectificativa'> & { 
         id?: string, 
         status?: 'draft' | 'issued' | 'cancelled',
+        verifactiId?: string | null,
+        qrCodeContent?: string | null,
+        aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED' | 'CANCELLATION_REJECTED' | null,
         tipo_rectificativa?: 'S' | 'I' | null,
         facturas_rectificadas?: { serie: string; numero: string; fecha_expedicion: string }[] | null,
         importe_rectificativa?: { base_rectificada: number; cuota_rectificada: number } | null
@@ -74,9 +77,9 @@ export class Invoice {
     this.totalTax = props.totalTax;
     this.totalAmount = props.totalAmount;
     this.status = props.status || 'draft';
-    this.verifactiId = props.verifactiId;
-    this.qrCodeContent = props.qrCodeContent;
-    this.aeatStatus = props.aeatStatus;
+    this.verifactiId = props.verifactiId || null;
+    this.qrCodeContent = props.qrCodeContent || null;
+    this.aeatStatus = props.aeatStatus || null;
     this.invoiceType = props.invoiceType || 'F1';
     // --- Rectification Fields ---
     this.tipo_rectificativa = props.tipo_rectificativa || null;

@@ -75,7 +75,12 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
     const newInvoiceRef = db.collection('invoices').doc();
     const newRecordRef = db.collection('billing_records').doc();
     
-    const { issuer, customer, ...invoiceData } = invoice;
+    // Convert class instance to a plain object for Firestore
+    const invoiceData = { ...invoice };
+    // These properties are not part of the Invoice data model in the DB
+    delete (invoiceData as any).issuer;
+    delete (invoiceData as any).customer;
+
 
     await db.runTransaction(async (transaction) => {
       transaction.set(newInvoiceRef, {
