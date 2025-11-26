@@ -28,63 +28,55 @@ interface VerifactiStatusResponse {
 
 /**
  * Sends the invoice payload to the Verifacti API.
- * In a real scenario, this would use `fetch` to make an HTTP POST request.
- * For this MVP, we will simulate the API call based on the new documentation.
+ * This function now makes a real HTTP POST request to the Verifacti service.
  *
  * @param payload The invoice data formatted for the Verifacti API.
  * @returns A promise that resolves to the response from Verifacti.
  */
 export async function sendToVerifacti(payload: any): Promise<VerifactiCreateResponse> {
-    console.log('[Verifacti Service] Sending payload to Verifacti API:', JSON.stringify(payload, null, 2));
+    console.log('[Verifacti Service] Sending payload to REAL Verifacti API:', JSON.stringify(payload, null, 2));
 
-    // --- MOCK API CALL ---
-    /*
-    const VERIFACTI_API_URL = process.env.VERIFACTI_API_URL_CREATE; // e.g., https://api.verifacti.es/v1/create
+    const VERIFACTI_API_URL = `${process.env.VERIFACTI_BASE_URL_API}/verifactu/create`;
     const VERIFACTI_API_KEY = process.env.VERIFACTI_API_KEY;
 
-    const response = await fetch(VERIFACTI_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${VERIFACTI_API_KEY}` },
-        body: JSON.stringify(payload)
-    });
-    
-    // Status 400: Validation error
-    if (response.status === 400) {
-        const errorBody = await response.json();
-        throw new Error(`Verifacti API Validation Error: ${JSON.stringify(errorBody)}`);
+    if (!VERIFACTI_API_URL || !VERIFACTI_API_KEY) {
+        throw new Error('Verifacti environment variables are not configured.');
     }
 
-    // Status 500: Server error
-    if (!response.ok && response.status >= 500) {
-         throw new Error(`Verifacti Server Error: ${response.status}`);
+    try {
+        const response = await fetch(VERIFACTI_API_URL, {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json', 
+                'Authorization': `Bearer ${VERIFACTI_API_KEY}` 
+            },
+            body: JSON.stringify(payload)
+        });
+
+        // Status 4xx or 5xx: Handle errors
+        if (!response.ok) {
+            let errorBody;
+            try {
+                errorBody = await response.json();
+            } catch (e) {
+                errorBody = await response.text();
+            }
+            console.error(`[Verifacti Service] API Error: ${response.status}`, errorBody);
+            throw new Error(`Verifacti API Error (${response.status}): ${JSON.stringify(errorBody)}`);
+        }
+
+        // Status 2xx: Success
+        const responseData = await response.json();
+        console.log('[Verifacti Service] Received successful response:', responseData);
+        return responseData;
+
+    } catch (error) {
+        console.error('[Verifacti Service] Failed to send request to Verifacti:', error);
+        if (error instanceof Error) {
+            throw error; // Re-throw the structured error
+        }
+        throw new Error('An unknown network error occurred while communicating with Verifacti.');
     }
-
-    // Status 200: Accepted and queued
-    return response.json();
-    */
-
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 500)); 
-
-    // --- MOCK ERROR HANDLING (400 Bad Request) ---
-    if (payload?.nif === 'INVALID_NIF') {
-        console.error('[Verifacti Service] Simulating API error: Invalid NIF.');
-        throw new Error('NIF del cliente no es válido. Código de error: 400 - Bad Request.');
-    }
-
-    // --- MOCK SUCCESSFUL RESPONSE (200 OK) ---
-    const verificationUrl = `https://verifacti.es/verify/vf-uuid-${payload.serie}-${payload.numero}`;
-    const mockResponse: VerifactiCreateResponse = {
-        uuid: `vf-uuid-${crypto.randomUUID()}`,
-        estado: 'Pendiente',
-        url: verificationUrl,
-        // Use a real QR code generator API
-        qr: `https://api.qrserver.com/v1/create-qr-code/?size=256x256&data=${encodeURIComponent(verificationUrl)}`,
-        huella: `mock_hash(${payload.serie})`,
-    };
-
-    console.log('[Verifacti Service] Received mock response:', mockResponse);
-    return mockResponse;
 }
 
 
@@ -94,43 +86,47 @@ export async function sendToVerifacti(payload: any): Promise<VerifactiCreateResp
  * @returns A promise that resolves to the cancellation response.
  */
 export async function cancelInVerifacti(payload: VerifactiCancelPayload): Promise<VerifactiCancelResponse> {
-    console.log(`[Verifacti Service] Sending cancellation request for:`, payload);
+    console.log(`[Verifacti Service] Sending REAL cancellation request for:`, payload);
 
-    // --- MOCK API CALL ---
-    /*
-    const VERIFACTI_API_URL = 'https://api.verifacti.com/verifactu/cancel';
+    const VERIFACTI_API_URL = `${process.env.VERIFACTI_BASE_URL_API}/verifactu/cancel`;
     const VERIFACTI_API_KEY = process.env.VERIFACTI_API_KEY;
-    
-    const response = await fetch(VERIFACTI_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${VERIFACTI_API_KEY}` },
-        body: JSON.stringify(payload)
-    });
-    
-    if (!response.ok) {
-        const errorBody = await response.json();
-        throw new Error(`Verifacti Cancellation Error: ${JSON.stringify(errorBody)}`);
+
+     if (!VERIFACTI_API_URL || !VERIFACTI_API_KEY) {
+        throw new Error('Verifacti environment variables are not configured.');
     }
     
-    return response.json();
-    */
+    try {
+        const response = await fetch(VERIFACTI_API_URL, {
+            method: 'POST',
+            headers: { 
+                'Content-Type': 'application/json', 
+                'Authorization': `Bearer ${VERIFACTI_API_KEY}` 
+            },
+            body: JSON.stringify(payload)
+        });
+        
+        if (!response.ok) {
+            let errorBody;
+            try {
+                errorBody = await response.json();
+            } catch (e) {
+                errorBody = await response.text();
+            }
+            console.error(`[Verifacti Service] Cancellation API Error: ${response.status}`, errorBody);
+            throw new Error(`Verifacti Cancellation API Error (${response.status}): ${JSON.stringify(errorBody)}`);
+        }
+        
+        const responseData = await response.json();
+        console.log('[Verifacti Service] Received successful cancellation response:', responseData);
+        return responseData;
 
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 500));
-
-    // Simulate a failure for a specific number for testing purposes
-    if (payload.numero.includes('fail')) {
-         console.error('[Verifacti Service] Simulating API error: Cannot cancel this invoice.');
-        throw new Error('La factura no se puede anular (regla de negocio de Verifacti).');
+    } catch(error) {
+        console.error('[Verfacti Service] Failed to send cancellation request to Verifacti:', error);
+        if (error instanceof Error) {
+            throw error;
+        }
+        throw new Error('An unknown network error occurred during cancellation with Verifacti.');
     }
-
-    const mockResponse: VerifactiCancelResponse = {
-        uuid: `vf-uuid-cancel-${crypto.randomUUID()}`,
-        estado: 'Pendiente',
-    };
-    
-    console.log('[Verifacti Service] Received mock cancellation response:', mockResponse);
-    return mockResponse;
 }
 
 
