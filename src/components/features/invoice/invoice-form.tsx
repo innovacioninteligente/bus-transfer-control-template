@@ -119,7 +119,7 @@ export function InvoiceForm() {
   const form = useForm<InvoiceFormValues>({
     resolver: zodResolver(invoiceFormSchema),
     defaultValues: {
-      issuer: { taxId: "B12345678", name: "My Company SL", address: "123 Main St, Madrid" },
+      issuer: { taxId: "B75777847", name: "Empresa de prueba SL", address: "Calle Mayor, 16, 28013 Madrid" },
       customer: { taxId: "A87654321", name: "Client Corp", email: "contact@clientcorp.com" },
       invoiceNumber: `2024-${String(Math.floor(Math.random() * 9000) + 1000).padStart(4, '0')}`,
       issueDate: new Date(),
