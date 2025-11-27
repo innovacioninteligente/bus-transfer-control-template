@@ -48,7 +48,6 @@ export class CreateInvoiceUseCase {
       subtotal: subtotal,
       totalTax: totalTax,
       totalAmount: totalAmount,
-      aeatStatus: 'PENDING', // Start as PENDING
       invoiceType: data.invoiceType,
       // Pass rectification data if it exists, ensuring they are null if not present
       tipo_rectificativa: data.tipo_rectificativa || null,
@@ -73,7 +72,10 @@ export class CreateInvoiceUseCase {
       const verifactiResponse = await sendToVerifacti(verifactiPayload);
 
       invoice.verifactiId = verifactiResponse.uuid; 
-      invoice.qrCodeContent = verifactiResponse.qr;
+      // Ensure the QR content is a full data URL
+      invoice.qrCodeContent = verifactiResponse.qr.startsWith('data:image') 
+        ? verifactiResponse.qr 
+        : `data:image/png;base64,${verifactiResponse.qr}`;
       
       invoice.aeatStatus = 'PENDING';
       

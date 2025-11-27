@@ -68,14 +68,20 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
         fecha_expedicion: format(toDate(originalInvoice.issueDate), "dd-MM-yyyy"),
       }],
       importe_rectificativa: {
-          base_rectificada: originalInvoice.importe_rectificativa?.base_rectificada || 0,
-          cuota_rectificada: originalInvoice.importe_rectificativa?.cuota_rectificada || 0,
+          base_rectificada: 0,
+          cuota_rectificada: 0,
       },
       customer: {
         name: originalInvoice.customer?.name || '',
         taxId: originalInvoice.customer?.taxId || undefined,
         id_otro: originalInvoice.customer?.id_otro || undefined,
         email: originalInvoice.customer?.email || undefined,
+      },
+      // Ensure issuer is correctly populated, even though it's read-only in the form
+      issuer: {
+        name: originalInvoice.issuer.name,
+        taxId: originalInvoice.issuer.taxId,
+        address: originalInvoice.issuer.address,
       },
     },
   });
@@ -97,8 +103,8 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
 
   useEffect(() => {
     if (tipoRectificativa === 'S') {
-        const newBase = lineItems.reduce((acc, line) => acc + (line.quantity * line.unitPrice), 0);
-        const newTax = lineItems.reduce((acc, line) => acc + (line.quantity * line.unitPrice * line.taxRate), 0);
+        const newBase = lineItems.reduce((acc, line) => acc + (Number(line.quantity) * Number(line.unitPrice)), 0);
+        const newTax = lineItems.reduce((acc, line) => acc + (Number(line.quantity) * Number(line.unitPrice) * Number(line.taxRate)), 0);
         form.setValue('importe_rectificativa.base_rectificada', newBase);
         form.setValue('importe_rectificativa.cuota_rectificada', newTax);
     }
@@ -113,9 +119,11 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     
     // Ensure importe_rectificativa is set correctly based on the method
     if (values.tipo_rectificativa === 'S') {
+        const base = values.lines.reduce((acc, line) => acc + (Number(line.quantity) * Number(line.unitPrice)), 0);
+        const tax = values.lines.reduce((acc, line) => acc + (Number(line.quantity) * Number(line.unitPrice) * Number(line.taxRate)), 0);
         payload.importe_rectificativa = {
-            base_rectificada: values.lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice), 0),
-            cuota_rectificada: values.lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice * line.taxRate), 0),
+            base_rectificada: base,
+            cuota_rectificada: tax,
         };
     } else {
         // For 'I' type, we don't send this block, Verifacti calculates it.
@@ -275,8 +283,8 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
             {tipoRectificativa === 'S' && (
                  <div className="space-y-4 rounded-lg border p-4 bg-background/50">
                     <h3 className="text-lg font-semibold">New Totals for Substitution</h3>
-                     <FormField control={form.control} name="importe_rectificativa.base_rectificada" render={({ field }) => (<FormItem><FormLabel>New Subtotal</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value) || 0)} readOnly /></FormControl><FormMessage /></FormItem>)}/>
-                     <FormField control={form.control} name="importe_rectificativa.cuota_rectificada" render={({ field }) => (<FormItem><FormLabel>New Total Tax</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value) || 0)} readOnly /></FormControl><FormMessage /></FormItem>)}/>
+                     <FormField control={form.control} name="importe_rectificativa.base_rectificada" render={({ field }) => (<FormItem><FormLabel>New Subtotal</FormLabel><FormControl><Input type="number" {...field} readOnly /></FormControl><FormMessage /></FormItem>)}/>
+                     <FormField control={form.control} name="importe_rectificativa.cuota_rectificada" render={({ field }) => (<FormItem><FormLabel>New Total Tax</FormLabel><FormControl><Input type="number" {...field} readOnly /></FormControl><FormMessage /></FormItem>)}/>
                  </div>
             )}
 
