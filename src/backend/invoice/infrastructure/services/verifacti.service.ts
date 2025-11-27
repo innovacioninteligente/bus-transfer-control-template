@@ -21,8 +21,8 @@ interface VerifactiCancelResponse {
 }
 
 interface VerifactiStatusResponse {
-    status: 'ACCEPTED' | 'REJECTED';
-    timestamp: string;
+    estado: 'Correcto' | 'Pendiente' | 'Aceptado con errores' | 'Incorrecto' | 'Duplicado' | 'Anulado' | 'Factura inexistente' | 'No registrado' | 'Error servidor AEAT';
+    // ...otros campos que no usamos por ahora
 }
 
 
@@ -131,24 +131,51 @@ export async function cancelInVerifacti(payload: VerifactiCancelPayload): Promis
 
 
 /**
- * Checks the status of a record in Verifacti.
- * @param verifactiId The Verifacti ID of the invoice to check.
+ * Checks the status of a specific billing RECORD in Verifacti using its UUID.
+ * @param verifactiId The Verifacti UUID of the record to check.
  * @returns A promise that resolves to the status response.
  */
 export async function checkVerifactiStatus(verifactiId: string): Promise<VerifactiStatusResponse> {
-    console.log(`[Verifacti Service] Checking status for ID: ${verifactiId}`);
-    
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    // Simulate a random outcome for demonstration purposes
-    const isAccepted = Math.random() > 0.3; // 70% chance of being accepted
+    console.log(`[Verifacti Service] Checking status for record UUID: ${verifactiId}`);
 
-    const mockResponse: VerifactiStatusResponse = {
-        status: isAccepted ? 'ACCEPTED' : 'REJECTED',
-        timestamp: new Date().toISOString(),
-    };
+    const VERIFACTI_API_URL = `${process.env.VERIFACTI_BASE_URL_API}/verifactu/status?uuid=${verifactiId}`;
+    const VERIFACTI_API_KEY = process.env.VERIFACTI_API_KEY;
 
-    console.log('[Verifacti Service] Received mock status response:', mockResponse);
-    return mockResponse;
+    if (!VERIFACTI_API_URL || !VERIFACTI_API_KEY) {
+        throw new Error('Verifacti environment variables are not configured.');
+    }
+
+    try {
+        const response = await fetch(VERIFACTI_API_URL, {
+            method: 'GET',
+            headers: {
+                'Authorization': `Bearer ${VERIFACTI_API_KEY}`
+            }
+        });
+
+        if (!response.ok) {
+            if (response.status === 404) {
+                 throw new Error(`Verifacti Status API Error (404): Record with UUID ${verifactiId} not found.`);
+            }
+            let errorBody;
+            try {
+                errorBody = await response.json();
+            } catch (e) {
+                errorBody = await response.text();
+            }
+            console.error(`[Verifacti Service] Status API Error: ${response.status}`, errorBody);
+            throw new Error(`Verifacti Status API Error (${response.status}): ${JSON.stringify(errorBody)}`);
+        }
+
+        const responseData = await response.json();
+        console.log('[Verifacti Service] Received status response:', responseData);
+        return responseData;
+
+    } catch (error) {
+        console.error('[Verifacti Service] Failed to check status with Verifacti:', error);
+        if (error instanceof Error) {
+            throw error;
+        }
+        throw new Error('An unknown network error occurred while checking status with Verifacti.');
+    }
 }

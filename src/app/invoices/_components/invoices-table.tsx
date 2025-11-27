@@ -91,7 +91,7 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
       if (result.success) {
         toast({
           title: "Status Updated",
-          description: `Invoice status is now: ${result.status}`,
+          description: `Invoice status is now: ${result.newStatus}`,
         });
         router.refresh();
       } else {
@@ -138,7 +138,8 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
       | "REJECTED"
       | "CANCELLED"
       | "CANCELLATION_REJECTED"
-      | undefined;
+      | undefined
+      | null;
   }) => {
     switch (status) {
       case "ACCEPTED":
@@ -257,7 +258,7 @@ export function InvoicesTable({ invoices }: InvoicesTableProps) {
                         </DialogContent>
                       </Dialog>
                     )}
-                     {invoice.aeatStatus === 'PENDING' && (
+                     {invoice.aeatStatus !== 'ACCEPTED' && invoice.aeatStatus !== 'CANCELLED' && (
                        <Tooltip>
                         <TooltipTrigger asChild>
                            <Button 

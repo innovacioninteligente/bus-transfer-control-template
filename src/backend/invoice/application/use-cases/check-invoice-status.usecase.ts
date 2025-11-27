@@ -26,20 +26,30 @@ export class CheckInvoiceStatusUseCase {
     if (!invoice.verifactiId) {
       throw new Error('Invoice does not have a Verifacti ID to check.');
     }
-    
-    if (invoice.aeatStatus !== 'PENDING') {
-      // No need to check status if it's already resolved
-      return { 
-        invoiceId: data.invoiceId, 
-        oldStatus: invoice.aeatStatus,
-        newStatus: invoice.aeatStatus 
-      };
-    }
 
     const verifactiResponse = await checkVerifactiStatus(invoice.verifactiId);
-    const newStatus = verifactiResponse.status;
     
-    await this.invoiceRepository.updateAeatStatus(data.invoiceId, newStatus);
+    let newStatus: Invoice['aeatStatus'];
+    switch (verifactiResponse.estado) {
+        case 'Correcto':
+            newStatus = 'ACCEPTED';
+            break;
+        case 'Incorrecto':
+        case 'No registrado':
+            newStatus = 'REJECTED';
+            break;
+        case 'Anulado':
+            newStatus = 'CANCELLED';
+            break;
+        case 'Pendiente':
+        default:
+            newStatus = 'PENDING';
+            break;
+    }
+    
+    if (newStatus !== invoice.aeatStatus) {
+      await this.invoiceRepository.updateAeatStatus(data.invoiceId, newStatus);
+    }
     
     return {
       invoiceId: data.invoiceId,
