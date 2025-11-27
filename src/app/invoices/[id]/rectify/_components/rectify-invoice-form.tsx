@@ -76,7 +76,6 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
         numero: originalInvoice.invoiceNumber,
         fecha_expedicion: format(toDate(originalInvoice.issueDate), "dd-MM-yyyy"),
       }],
-      // Initialize with 0 to make them controlled inputs from the start
       importe_rectificativa: {
           base_rectificada: 0,
           cuota_rectificada: 0,
@@ -104,10 +103,19 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
   // Auto-calculate totals for substitution method when lines change
   useEffect(() => {
     if (tipoRectificativa === 'S') {
-      const newSubtotal = lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice), 0);
-      const newTotalTax = lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice * line.taxRate), 0);
+        const newSubtotal = lines.reduce((acc, line) => {
+            const quantity = parseFloat(String(line.quantity)) || 0;
+            const unitPrice = parseFloat(String(line.unitPrice)) || 0;
+            return acc + (quantity * unitPrice);
+        }, 0);
+
+        const newTotalTax = lines.reduce((acc, line) => {
+            const quantity = parseFloat(String(line.quantity)) || 0;
+            const unitPrice = parseFloat(String(line.unitPrice)) || 0;
+            const taxRate = parseFloat(String(line.taxRate)) || 0;
+            return acc + (quantity * unitPrice * taxRate);
+        }, 0);
       
-      // Use setValue to update the form state without making inputs read-only
       form.setValue('importe_rectificativa.base_rectificada', parseFloat(newSubtotal.toFixed(2)));
       form.setValue('importe_rectificativa.cuota_rectificada', parseFloat(newTotalTax.toFixed(2)));
     }
@@ -334,6 +342,3 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     </Form>
   );
 }
-
-    
-    
