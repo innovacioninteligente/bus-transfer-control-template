@@ -76,6 +76,7 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
         numero: originalInvoice.invoiceNumber,
         fecha_expedicion: format(toDate(originalInvoice.issueDate), "dd-MM-yyyy"),
       }],
+      // Initialize with 0 to make them controlled inputs from the start
       importe_rectificativa: {
           base_rectificada: 0,
           cuota_rectificada: 0,
@@ -92,8 +93,25 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     control: form.control,
     name: "tipo_rectificativa",
   });
+
+  const lines = useWatch({
+    control: form.control,
+    name: "lines",
+  });
   
   const { formState: { isSubmitting } } = form;
+
+  // Auto-calculate totals for substitution method when lines change
+  useEffect(() => {
+    if (tipoRectificativa === 'S') {
+      const newSubtotal = lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice), 0);
+      const newTotalTax = lines.reduce((acc, line) => acc + (line.quantity * line.unitPrice * line.taxRate), 0);
+      
+      // Use setValue to update the form state without making inputs read-only
+      form.setValue('importe_rectificativa.base_rectificada', parseFloat(newSubtotal.toFixed(2)));
+      form.setValue('importe_rectificativa.cuota_rectificada', parseFloat(newTotalTax.toFixed(2)));
+    }
+  }, [lines, tipoRectificativa, form]);
 
   async function onSubmit(values: RectifyInvoiceFormValues) {
     const result = await createInvoiceAction(values);
@@ -275,8 +293,7 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
                  <div className="space-y-4 rounded-lg border p-4 bg-background/50">
                     <h3 className="text-lg font-semibold">New Totals for Substitution</h3>
                     <FormDescription>
-                        According to the API, these fields are required for a substitution.
-                        Enter the final base and tax amounts for the entire rectifying invoice.
+                        Totals are auto-calculated from the line items above but can be manually adjusted. These fields are required by the API for a substitution.
                     </FormDescription>
                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
                         <FormField
@@ -318,4 +335,5 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
   );
 }
 
+    
     
