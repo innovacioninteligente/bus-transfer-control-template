@@ -41,7 +41,7 @@ import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 // Define a more specific type for the original invoice prop
-type OriginalInvoiceProp = Omit<Invoice, 'issueDate' | 'dueDate' | 'issue' | 'cancel' | 'issuer' | 'customer' > & {
+type OriginalInvoiceProp = Omit<Invoice, 'issueDate' | 'dueDate' > & {
   issueDate: string;
   dueDate: string;
   issuer: Issuer;
@@ -210,6 +210,32 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
 
             <Separator />
 
+            {/* Original Invoice Summary */}
+            <div className="space-y-4 rounded-lg border p-4 bg-background/50">
+              <h3 className="text-lg font-semibold">Original Invoice Summary</h3>
+              <div className="grid grid-cols-3 gap-4">
+                <FormItem>
+                  <FormLabel>Original Subtotal</FormLabel>
+                  <FormControl>
+                    <Input value={originalInvoice.subtotal.toFixed(2)} readOnly disabled />
+                  </FormControl>
+                </FormItem>
+                <FormItem>
+                  <FormLabel>Original Tax</FormLabel>
+                  <FormControl>
+                    <Input value={originalInvoice.totalTax.toFixed(2)} readOnly disabled />
+                  </FormControl>
+                </FormItem>
+                <FormItem>
+                  <FormLabel>Original Total</FormLabel>
+                  <FormControl>
+                    <Input value={originalInvoice.totalAmount.toFixed(2)} readOnly disabled />
+                  </FormControl>
+                </FormItem>
+              </div>
+            </div>
+
+
             {/* Invoice Details */}
             <div className="space-y-4">
                <h3 className="text-lg font-semibold">New Invoice Details</h3>
@@ -263,8 +289,8 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
             {tipoRectificativa === 'S' && (
                  <div className="space-y-4 rounded-lg border p-4 bg-background/50">
                     <h3 className="text-lg font-semibold">New Totals for Substitution</h3>
-                     <FormField control={form.control} name="importe_rectificativa.base_rectificada" render={({ field }) => (<FormItem><FormLabel>New Subtotal</FormLabel><FormControl><Input type="number" {...field} readOnly /></FormControl><FormMessage /></FormItem>)}/>
-                     <FormField control={form.control} name="importe_rectificativa.cuota_rectificada" render={({ field }) => (<FormItem><FormLabel>New Total Tax</FormLabel><FormControl><Input type="number" {...field} readOnly /></FormControl><FormMessage /></FormItem>)}/>
+                     <FormField control={form.control} name="importe_rectificativa.base_rectificada" render={({ field }) => (<FormItem><FormLabel>New Subtotal</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? 0} readOnly /></FormControl><FormMessage /></FormItem>)}/>
+                     <FormField control={form.control} name="importe_rectificativa.cuota_rectificada" render={({ field }) => (<FormItem><FormLabel>New Total Tax</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? 0} readOnly /></FormControl><FormMessage /></FormItem>)}/>
                  </div>
             )}
 
@@ -280,3 +306,5 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     </Form>
   );
 }
+
+    
