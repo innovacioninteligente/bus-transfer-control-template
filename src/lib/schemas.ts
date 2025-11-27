@@ -64,6 +64,21 @@ export const invoiceFormSchema = baseInvoiceSchema.extend({
             });
         }
     }
+
+    if (data.invoiceType === 'F2') {
+        const totalAmount = data.lines.reduce((acc, line) => {
+            const lineSubtotal = line.quantity * line.unitPrice;
+            return acc + lineSubtotal + (lineSubtotal * line.taxRate);
+        }, 0);
+
+        if (totalAmount > 3000) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "The total amount for simplified invoices (F2) cannot exceed 3000€.",
+                path: ['invoiceType'],
+            });
+        }
+    }
 });
 
 export type InvoiceFormValues = z.infer<typeof invoiceFormSchema>;
