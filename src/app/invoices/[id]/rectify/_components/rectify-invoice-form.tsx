@@ -41,11 +41,11 @@ import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 // Define a more specific type for the original invoice prop
-type OriginalInvoiceProp = Omit<Invoice, 'issueDate' | 'dueDate' | 'issue' | 'cancel' > & {
+type OriginalInvoiceProp = Omit<Invoice, 'issueDate' | 'dueDate' | 'issue' | 'cancel' | 'issuer' | 'customer' > & {
   issueDate: string;
   dueDate: string;
   issuer: Issuer;
-  customer?: Customer | null;
+  customer: Customer;
 };
 interface RectifyInvoiceFormProps {
     originalInvoice: OriginalInvoiceProp;
@@ -56,12 +56,21 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
   const form = useForm<RectifyInvoiceFormValues>({
     resolver: zodResolver(rectifyInvoiceFormSchema),
     defaultValues: {
-      ...originalInvoice,
+      // Issuer and customer are read-only and come from the original invoice
+      issuer: originalInvoice.issuer,
+      customer: originalInvoice.customer || { name: 'N/A' },
+      
+      // New details for the rectifying invoice
       issueDate: new Date(),
       dueDate: new Date(new Date().setDate(new Date().getDate() + 30)),
       invoiceNumber: `R-${originalInvoice.invoiceNumber}`,
       invoiceType: 'R1',
-      tipo_rectificativa: 'S',
+      
+      // Lines start empty for the user to fill
+      lines: [],
+
+      // Rectification-specific fields
+      tipo_rectificativa: 'S', // Default to Substitution
       facturas_rectificadas: [{
         serie: originalInvoice.invoiceNumber.split('-')[0] || '',
         numero: originalInvoice.invoiceNumber,
@@ -70,18 +79,6 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
       importe_rectificativa: {
           base_rectificada: 0,
           cuota_rectificada: 0,
-      },
-      customer: {
-        name: originalInvoice.customer?.name || '',
-        taxId: originalInvoice.customer?.taxId || undefined,
-        id_otro: originalInvoice.customer?.id_otro || undefined,
-        email: originalInvoice.customer?.email || undefined,
-      },
-      // Ensure issuer is correctly populated, even though it's read-only in the form
-      issuer: {
-        name: originalInvoice.issuer.name,
-        taxId: originalInvoice.issuer.taxId,
-        address: originalInvoice.issuer.address,
       },
     },
   });
@@ -101,6 +98,7 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     name: 'lines'
   });
 
+  // Automatically calculate totals for "Substitution" method
   useEffect(() => {
     if (tipoRectificativa === 'S') {
         const newBase = lineItems.reduce((acc, line) => acc + (Number(line.quantity) * Number(line.unitPrice)), 0);
@@ -113,32 +111,14 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
   const { formState: { isSubmitting } } = form;
 
   async function onSubmit(values: RectifyInvoiceFormValues) {
-    const payload: any = {
-        ...values,
-    };
-    
-    // Ensure importe_rectificativa is set correctly based on the method
-    if (values.tipo_rectificativa === 'S') {
-        const base = values.lines.reduce((acc, line) => acc + (Number(line.quantity) * Number(line.unitPrice)), 0);
-        const tax = values.lines.reduce((acc, line) => acc + (Number(line.quantity) * Number(line.unitPrice) * Number(line.taxRate)), 0);
-        payload.importe_rectificativa = {
-            base_rectificada: base,
-            cuota_rectificada: tax,
-        };
-    } else {
-        // For 'I' type, we don't send this block, Verifacti calculates it.
-        delete payload.importe_rectificativa;
-    }
-
-
-    const result = await createInvoiceAction(payload);
+    const result = await createInvoiceAction(values);
 
     if (result.success) {
       toast({
         title: "Rectifying Invoice Created",
         description: `Successfully registered rectifying invoice with Verifacti. ID: ${result.invoiceId}`,
       });
-      // Maybe redirect to invoices list
+      // Consider redirecting to the new invoice or the invoices list page
     } else {
       toast({
         variant: "destructive",

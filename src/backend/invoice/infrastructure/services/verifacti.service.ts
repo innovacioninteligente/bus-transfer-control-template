@@ -132,11 +132,12 @@ export async function cancelInVerifacti(payload: VerifactiCancelPayload): Promis
 
 /**
  * Checks the status of a specific billing RECORD in Verifacti using its UUID.
+ * This should be used to know if a creation/cancellation/modification was processed.
  * @param verifactiId The Verifacti UUID of the record to check.
  * @returns A promise that resolves to the status response.
  */
 export async function checkVerifactiStatus(verifactiId: string): Promise<VerifactiStatusResponse> {
-    console.log(`[Verifacti Service] Checking status for record UUID: ${verifactiId}`);
+    console.log(`[Verifacti Service] Checking record status for UUID: ${verifactiId}`);
 
     const VERIFACTI_API_URL = `${process.env.VERIFACTI_BASE_URL_API}/verifactu/status?uuid=${verifactiId}`;
     const VERIFACTI_API_KEY = process.env.VERIFACTI_API_KEY;
@@ -168,7 +169,7 @@ export async function checkVerifactiStatus(verifactiId: string): Promise<Verifac
         }
 
         const responseData = await response.json();
-        console.log('[Verifacti Service] Received status response:', responseData);
+        console.log('[Verifacti Service] Received record status response:', responseData);
         return responseData;
 
     } catch (error) {
@@ -177,5 +178,56 @@ export async function checkVerifactiStatus(verifactiId: string): Promise<Verifac
             throw error;
         }
         throw new Error('An unknown network error occurred while checking status with Verifacti.');
+    }
+}
+
+
+/**
+ * Sends a modification request to the Verifacti API to correct an existing invoice.
+ *
+ * @param payload The modification data formatted for the Verifacti API.
+ * @returns A promise that resolves to the response from Verifacti.
+ */
+export async function modifyInVerifacti(payload: any): Promise<VerifactiCreateResponse> {
+    console.log('[Verifacti Service] Sending modification payload to REAL Verifacti API:', JSON.stringify(payload, null, 2));
+
+    const VERIFACTI_API_URL = `${process.env.VERIFACTI_BASE_URL_API}/verifactu/modify`;
+    const VERIFACTI_API_KEY = process.env.VERIFACTI_API_KEY;
+
+    if (!VERIFACTI_API_URL || !VERIFACTI_API_KEY) {
+        throw new Error('Verifacti environment variables are not configured.');
+    }
+
+    try {
+        const response = await fetch(VERIFACTI_API_URL, {
+            method: 'PUT',
+            headers: { 
+                'Content-Type': 'application/json', 
+                'Authorization': `Bearer ${VERIFACTI_API_KEY}` 
+            },
+            body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+            let errorBody;
+            try {
+                errorBody = await response.json();
+            } catch (e) {
+                errorBody = await response.text();
+            }
+            console.error(`[Verifacti Service] Modify API Error: ${response.status}`, errorBody);
+            throw new Error(`Verifacti Modify API Error (${response.status}): ${JSON.stringify(errorBody)}`);
+        }
+
+        const responseData = await response.json();
+        console.log('[Verifacti Service] Received successful modification response:', responseData);
+        return responseData;
+
+    } catch (error) {
+        console.error('[Verifacti Service] Failed to send modification request to Verifacti:', error);
+        if (error instanceof Error) {
+            throw error;
+        }
+        throw new Error('An unknown network error occurred while communicating with Verifacti for modification.');
     }
 }
