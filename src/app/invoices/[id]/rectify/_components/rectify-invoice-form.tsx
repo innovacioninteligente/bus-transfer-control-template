@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect } from "react";
@@ -40,7 +41,7 @@ import { Separator } from "@/components/ui/separator";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 // Define a more specific type for the original invoice prop
-type OriginalInvoiceProp = Omit<Invoice, 'issueDate' | 'dueDate' | 'issue' | 'cancel' | 'issuer' | 'customer'> & {
+type OriginalInvoiceProp = Omit<Invoice, 'issueDate' | 'dueDate' | 'issue' | 'cancel' > & {
   issueDate: string;
   dueDate: string;
   issuer: Issuer;
@@ -66,15 +67,15 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
         numero: originalInvoice.invoiceNumber,
         fecha_expedicion: format(toDate(originalInvoice.issueDate), "dd-MM-yyyy"),
       }],
-      importe_rectificativa: originalInvoice.importe_rectificativa ? {
-          base_rectificada: originalInvoice.importe_rectificativa.base_rectificada,
-          cuota_rectificada: originalInvoice.importe_rectificativa.cuota_rectificada,
-      } : undefined,
+      importe_rectificativa: {
+          base_rectificada: originalInvoice.importe_rectificativa?.base_rectificada || 0,
+          cuota_rectificada: originalInvoice.importe_rectificativa?.cuota_rectificada || 0,
+      },
       customer: {
         name: originalInvoice.customer?.name || '',
-        taxId: originalInvoice.customer?.taxId,
-        id_otro: originalInvoice.customer?.id_otro,
-        email: originalInvoice.customer?.email,
+        taxId: originalInvoice.customer?.taxId || undefined,
+        id_otro: originalInvoice.customer?.id_otro || undefined,
+        email: originalInvoice.customer?.email || undefined,
       },
     },
   });
@@ -274,8 +275,8 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
             {tipoRectificativa === 'S' && (
                  <div className="space-y-4 rounded-lg border p-4 bg-background/50">
                     <h3 className="text-lg font-semibold">New Totals for Substitution</h3>
-                     <FormField control={form.control} name="importe_rectificativa.base_rectificada" render={({ field }) => (<FormItem><FormLabel>New Subtotal</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} readOnly /></FormControl><FormMessage /></FormItem>)}/>
-                     <FormField control={form.control} name="importe_rectificativa.cuota_rectificada" render={({ field }) => (<FormItem><FormLabel>New Total Tax</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value))} readOnly /></FormControl><FormMessage /></FormItem>)}/>
+                     <FormField control={form.control} name="importe_rectificativa.base_rectificada" render={({ field }) => (<FormItem><FormLabel>New Subtotal</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value) || 0)} readOnly /></FormControl><FormMessage /></FormItem>)}/>
+                     <FormField control={form.control} name="importe_rectificativa.cuota_rectificada" render={({ field }) => (<FormItem><FormLabel>New Total Tax</FormLabel><FormControl><Input type="number" {...field} onChange={e => field.onChange(parseFloat(e.target.value) || 0)} readOnly /></FormControl><FormMessage /></FormItem>)}/>
                  </div>
             )}
 
