@@ -92,21 +92,6 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
     control: form.control,
     name: "tipo_rectificativa",
   });
-
-  const lineItems = useWatch({
-    control: form.control,
-    name: 'lines'
-  });
-
-  // Automatically calculate totals for "Substitution" method
-  useEffect(() => {
-    if (tipoRectificativa === 'S') {
-        const newBase = lineItems.reduce((acc, line) => acc + (Number(line.quantity) * Number(line.unitPrice)), 0);
-        const newTax = lineItems.reduce((acc, line) => acc + (Number(line.quantity) * Number(line.unitPrice) * Number(line.taxRate)), 0);
-        form.setValue('importe_rectificativa.base_rectificada', newBase);
-        form.setValue('importe_rectificativa.cuota_rectificada', newTax);
-    }
-  }, [lineItems, tipoRectificativa, form]);
   
   const { formState: { isSubmitting } } = form;
 
@@ -289,8 +274,34 @@ export function RectifyInvoiceForm({ originalInvoice }: RectifyInvoiceFormProps)
             {tipoRectificativa === 'S' && (
                  <div className="space-y-4 rounded-lg border p-4 bg-background/50">
                     <h3 className="text-lg font-semibold">New Totals for Substitution</h3>
-                     <FormField control={form.control} name="importe_rectificativa.base_rectificada" render={({ field }) => (<FormItem><FormLabel>New Subtotal</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? 0} readOnly /></FormControl><FormMessage /></FormItem>)}/>
-                     <FormField control={form.control} name="importe_rectificativa.cuota_rectificada" render={({ field }) => (<FormItem><FormLabel>New Total Tax</FormLabel><FormControl><Input type="number" {...field} value={field.value ?? 0} readOnly /></FormControl><FormMessage /></FormItem>)}/>
+                    <FormDescription>
+                        According to the API, these fields are required for a substitution.
+                        Enter the final base and tax amounts for the entire rectifying invoice.
+                    </FormDescription>
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                        <FormField
+                            control={form.control}
+                            name="importe_rectificativa.base_rectificada"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>New Subtotal</FormLabel>
+                                    <FormControl><Input type="number" {...field} onChange={field.onChange} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name="importe_rectificativa.cuota_rectificada"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>New Total Tax</FormLabel>
+                                    <FormControl><Input type="number" {...field} onChange={field.onChange} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                     </div>
                  </div>
             )}
 
