@@ -7,36 +7,35 @@ import {
 } from 'firebase-admin/firestore';
 
 function snapshotToInvoice(snapshot: DocumentSnapshot): Invoice {
-    const data = snapshot.data()!;
-    // Firestore Timestamps need to be converted to our domain entity, which expects Timestamps.
-    return new Invoice({
-        ...data,
-        id: snapshot.id,
-        issueDate: data.issueDate,
-        dueDate: data.dueDate,
-    } as any); // 'as any' to bypass strict constructor typing, assuming data matches
+  const data = snapshot.data()!;
+  // Firestore Timestamps need to be converted to our domain entity, which expects Timestamps.
+  return new Invoice({
+    ...data,
+    id: snapshot.id,
+    issueDate: data.issueDate,
+    dueDate: data.dueDate,
+  } as any); // 'as any' to bypass strict constructor typing, assuming data matches
 }
 
 export class FirestoreInvoiceRepository implements InvoiceRepository {
-  
+
   async findInvoiceById(invoiceId: string): Promise<Invoice | null> {
     const invoiceRef = db.collection('invoices').doc(invoiceId);
     const invoiceSnap = await invoiceRef.get();
 
     if (!invoiceSnap.exists) {
-        return null;
+      return null;
     }
     const invoice = snapshotToInvoice(invoiceSnap);
-    
+
     // Also fetch issuer and customer for the single invoice view
     const issuer = await this.findIssuerById(invoice.issuerId);
     const customer = invoice.customerId ? await this.findCustomerById(invoice.customerId) : null;
-    
-    return {
-        ...invoice,
-        issuer: issuer,
-        customer: customer,
-    } as Invoice;
+
+    if (issuer) invoice.issuer = issuer;
+    if (customer) invoice.customer = customer;
+
+    return invoice;
   }
 
   async findAllInvoices(): Promise<Invoice[]> {
@@ -62,9 +61,9 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
 
     const data = q.docs[0].data();
     return new BillingRecord({
-        ...data,
-        id: q.docs[0].id,
-        timestamp: data.timestamp,
+      ...data,
+      id: q.docs[0].id,
+      timestamp: data.timestamp,
     } as any);
   }
 
@@ -74,7 +73,7 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
   ): Promise<{ invoiceId: string; recordId: string }> {
     const newInvoiceRef = db.collection('invoices').doc();
     const newRecordRef = db.collection('billing_records').doc();
-    
+
     // Convert class instance to a plain object for Firestore
     const invoiceData = { ...invoice };
     // These properties are not part of the Invoice data model in the DB
@@ -87,7 +86,7 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
         ...invoiceData,
         id: newInvoiceRef.id,
       });
-      
+
       transaction.set(newRecordRef, {
         ...record,
         id: newRecordRef.id,
@@ -108,11 +107,11 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
 
     await db.runTransaction(async (transaction) => {
       // Update the existing invoice's status
-      transaction.update(invoiceRef, { 
+      transaction.update(invoiceRef, {
         status: 'cancelled',
         aeatStatus: invoice.aeatStatus,
       });
-      
+
       // Create a new billing record for the cancellation
       transaction.set(newRecordRef, {
         ...record,
@@ -131,14 +130,36 @@ export class FirestoreInvoiceRepository implements InvoiceRepository {
   }
 
   async findIssuerById(issuerId: string): Promise<Issuer | null> {
-    const doc = await db.collection('issuers').doc(issuerId).get();
+    // Companies are now acting as Issuers
+    const doc = await db.collection('companies').doc(issuerId).get();
     if (!doc.exists) return null;
-    return { id: doc.id, ...doc.data() } as Issuer;
+    return { id: doc.id, ...doc.data() } as unknown as Issuer;
   }
 
   async findCustomerById(customerId: string): Promise<Customer | null> {
     const doc = await db.collection('customers').doc(customerId).get();
     if (!doc.exists) return null;
     return { id: doc.id, ...doc.data() } as Customer;
+  }
+
+  async findAllBillingRecords(issuerId: string): Promise<BillingRecord[]> {
+    const recordsRef = db.collection('billing_records');
+    const snapshot = await recordsRef
+      .where('issuerId', '==', issuerId)
+      .orderBy('timestamp', 'asc') // Order by timestamp ascending to traverse the chain
+      .get();
+
+    if (snapshot.empty) {
+      return [];
+    }
+
+    return snapshot.docs.map(doc => {
+      const data = doc.data();
+      return new BillingRecord({
+        ...data,
+        id: doc.id,
+        timestamp: data.timestamp,
+      } as any);
+    });
   }
 }

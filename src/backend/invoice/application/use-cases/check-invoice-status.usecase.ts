@@ -7,15 +7,16 @@ export interface CheckInvoiceStatusData {
 }
 
 export interface CheckInvoiceStatusResult {
-    invoiceId: string;
-    oldStatus: Invoice['aeatStatus'];
-    newStatus: Invoice['aeatStatus'];
+  invoiceId: string;
+  oldStatus: Invoice['aeatStatus'];
+  newStatus: Invoice['aeatStatus'];
+  verifactiStatus: string;
 }
 
 export class CheckInvoiceStatusUseCase {
   constructor(
     private readonly invoiceRepository: InvoiceRepository
-  ) {}
+  ) { }
 
   async execute(data: CheckInvoiceStatusData): Promise<CheckInvoiceStatusResult> {
     const invoice = await this.invoiceRepository.findInvoiceById(data.invoiceId);
@@ -28,33 +29,34 @@ export class CheckInvoiceStatusUseCase {
     }
 
     const verifactiResponse = await checkVerifactiStatus(invoice.verifactiId);
-    
+
     let newStatus: Invoice['aeatStatus'];
     switch (verifactiResponse.estado) {
-        case 'Correcto':
-            newStatus = 'ACCEPTED';
-            break;
-        case 'Incorrecto':
-        case 'No registrado':
-            newStatus = 'REJECTED';
-            break;
-        case 'Anulado':
-            newStatus = 'CANCELLED';
-            break;
-        case 'Pendiente':
-        default:
-            newStatus = 'PENDING';
-            break;
+      case 'Correcto':
+        newStatus = 'ACCEPTED';
+        break;
+      case 'Incorrecto':
+      case 'No registrado':
+        newStatus = 'REJECTED';
+        break;
+      case 'Anulado':
+        newStatus = 'CANCELLED';
+        break;
+      case 'Pendiente':
+      default:
+        newStatus = 'PENDING';
+        break;
     }
-    
+
     if (newStatus !== invoice.aeatStatus) {
       await this.invoiceRepository.updateAeatStatus(data.invoiceId, newStatus);
     }
-    
+
     return {
       invoiceId: data.invoiceId,
       oldStatus: invoice.aeatStatus,
       newStatus,
+      verifactiStatus: verifactiResponse.estado,
     };
   }
 }

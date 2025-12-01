@@ -1,0 +1,174 @@
+{
+    "Index": {
+        "title": "Trasllats en Autobús Premium",
+        "Hero": {
+            "title": "Experimenta Mallorca amb <span>Luxe</span>",
+            "subtitle": "Serveis de trasllat premium per a VIPs, Golfistes i Viatgers Exigents. Fiabilitat, comoditat i estil en cada viatge.",
+            "bookNow": "Reserva Ara",
+            "ourServices": "Els Nostres Serveis"
+        },
+        "Services": {
+            "title": "Els Nostres <span>Serveis</span>",
+            "subtitle": "Oferim una gamma de solucions de transport premium dissenyades per satisfer les teves necessitats específiques.",
+            "items": {
+                "airport": {
+                    "title": "Trasllats a l'Aeroport",
+                    "description": "Connexions perfectes des de l'Aeroport de Palma al teu destí. Puntual, professional i sense estrès."
+                },
+                "vip": {
+                    "title": "Tours VIP i Privats",
+                    "description": "Explora les joies ocultes de l'illa amb un xofer privat. Itineraris a mida per a una experiència exclusiva."
+                },
+                "golf": {
+                    "title": "Trasllats de Golf",
+                    "description": "Vehicles espaiosos per a tu i el teu equip. Transport directe als principals camps de golf de Mallorca."
+                }
+            }
+        },
+        "Fleet": {
+            "title": "La Nostra <span>Flota</span>",
+            "description": "Viatja amb comoditat i estil. La nostra flota consta de vehicles moderns d'alta gamma mantinguts amb els més alts estàndards.",
+            "items": {
+                "vclass": "Mercedes-Benz Classe V (Minivan de Luxe)",
+                "sprinter": "Mercedes-Benz Sprinter (Minibús Premium)",
+                "sedan": "Sedans de Luxe per a Viatges Executius"
+            }
+        },
+        "About": {
+            "title": "Sobre <span>Nosaltres</span>",
+            "description": "Amb més de 10 anys d'experiència a Mallorca, ens enorgullim d'oferir serveis de transport puntuals, segurs i exclusius. Els nostres conductors professionals són experts locals, assegurant que arribis al teu destí de manera eficient mentre gaudeixes del viatge.",
+            "contactUs": "Contacta'ns"
+        },
+        "Footer": {
+            "rights": "© {year} Bus Transfer Control. Tots els drets reservats."
+        }
+    },
+    "Header": {
+        "title": "Bus Transfer Control",
+        "nav": {
+            "home": "Inici",
+            "book": "Reservar",
+            "manage": "Gestionar Reserva",
+            "admin": "Admin"
+        }
+    },
+    "Book": {
+        "title": "Reserva el teu Trasllat",
+        "subtitle": "Obté un pressupost instantani i reserva el teu viatge en minuts.",
+        "Form": {
+            "step1": {
+                "pickup": "Lloc de Recollida",
+                "pickupPlaceholder": "ex. Aeroport de Palma",
+                "dropoff": "Lloc de Destí",
+                "dropoffPlaceholder": "ex. Alcúdia",
+                "date": "Data",
+                "pickDate": "Seleccionar data",
+                "time": "Hora",
+                "passengers": "Passatgers",
+                "selectPassengers": "Seleccionar passatgers",
+                "vehicle": "Tipus de Vehicle",
+                "selectVehicle": "Seleccionar vehicle",
+                "vehicles": {
+                    "standard": "Estàndard (Sedan)",
+                    "minivan": "Minivan (fins a 7)",
+                    "minibus": "Minibús (fins a 16)"
+                },
+                "submit": "Obtenir Pressupost i Reservar",
+                "loading": "Carregant..."
+            },
+            "step2": {
+                "title": "Pressupost Disponible!",
+                "subtitle": "Trasllat Estàndard de {origin} a {destination}",
+                "editDetails": "Editar Detalls"
+            },
+            "step3": {
+                "title": "Reserva Confirmada!",
+                "subtitle": "Gràcies per la teva reserva. Se t'ha enviat un correu electrònic de confirmació.",
+                "returnHome": "Tornar a l'Inici"
+            }
+        }
+    },
+    "ManageBooking": {
+        "title": "Gestionar Reserva",
+        "subtitle": "Introdueix la teva referència de reserva i correu electrònic per veure els detalls.",
+        "Form": {
+            "reference": "Referència de Reserva",
+            "referencePlaceholder": "ex. BK-123456",
+            "email": "Adreça de Correu",
+            "emailPlaceholder": "joan@exemple.com",
+            "submit": "Cercar Reserva",
+            "loading": "Cercant..."
+        }
+    },
+    "Landing": {
+        "Hero": {
+            "badge": "NOU: VERSIÓ 2.0",
+            "title": "Control Total per a la teva <span>Flota d'Autobusos</span>",
+            "subtitle": "La plataforma integral que centralitza la teva operativa: Fulls de ruta, Facturació Verifactu, App de Conductors i Web Corporativa.",
+            "ctaPrimary": "Sol·licitar Demo",
+            "ctaSecondary": "Explorar Funcions",
+            "benefit1": "Sense instal·lació",
+            "benefit2": "Suport 24/7",
+            "benefit3": "Actualitzacions gratuïtes",
+            "whatsappMessage": "Hola, m'agradaria sol·licitar una demo de Bus Transfer Control."
+        },
+        "Features": {
+            "title": "Tot el que necessites en un sol lloc",
+            "subtitle": "Oblida't d'utilitzar múltiples eines desconnectades. Bus Transfer Control unifica el teu negoci.",
+            "items": {
+                "fleet": {
+                    "title": "Control de Flota 360º",
+                    "description": "Gestiona vehicles, manteniments i assignació de conductors en temps real."
+                },
+                "roadmaps": {
+                    "title": "Fulls de Ruta Intel·ligents",
+                    "description": "Generació automàtica de PDFs, enviament per email i traçabilitat completa."
+                },
+                "app": {
+                    "title": "App per a Conductors",
+                    "description": "Els teus conductors reben serveis i actualitzen estats des del seu mòbil."
+                },
+                "billing": {
+                    "title": "Facturació Verifactu",
+                    "description": "Compleix amb la normativa antifrau i TicketBAI. Emissió de factures amb QR."
+                },
+                "web": {
+                    "title": "La teva Web Corporativa",
+                    "description": "Inclou una pàgina web moderna amb SEO optimitzat per a la teva empresa."
+                },
+                "booking": {
+                    "title": "Motor de Reserves",
+                    "description": "Cotitzador instantani perquè els teus clients reservin 24/7."
+                }
+            }
+        },
+        "Turnkey": {
+            "badge": "CLAUS EN MÀ",
+            "title": "El teu sistema llest en menys de 2 setmanes",
+            "description": "Sabem que no tens temps per perdre. Ens encarreguem de la configuració inicial, importació de dades i formació.",
+            "speed": {
+                "title": "Implementació Ràpida",
+                "description": "En 14 dies tindràs el teu sistema operatiu i el teu equip format."
+            },
+            "stripe": {
+                "title": "Passarel·la de Pagaments Integrada",
+                "description": "Cobra als teus clients a l'instant amb Stripe. Segur i automàtic."
+            },
+            "timeline": {
+                "setup": "Configuració Inicial",
+                "import": "Importació de Dades",
+                "training": "Formació d'Equip",
+                "launch": "Llançament Oficial"
+            }
+        },
+        "Future": {
+            "title": "Sempre evolucionant",
+            "subtitle": "El nostre programari creix amb tu i amb la normativa.",
+            "feature": {
+                "title": "Control d'Horari",
+                "description": "Properament: Registre de jornada laboral integrat per complir amb la llei espanyola.",
+                "compliance": "100% Adaptat a la Normativa"
+            }
+        }
+    }
+}

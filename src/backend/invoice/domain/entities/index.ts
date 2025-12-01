@@ -5,13 +5,18 @@ export interface Issuer {
   taxId: string;
   name: string;
   address: string;
+  city?: string;
+  postalCode?: string;
+  country?: string;
+  email?: string;
+  phone?: string;
   certificateSecretId: string;
 }
 
 export interface CustomerIdOtro {
-    codigo_pais: string;
-    id_type: "02" | "03" | "04" | "05" | "06"; // 02: VIES, 03: Passport...
-    id: string;
+  codigo_pais: string;
+  id_type: "02" | "03" | "04" | "05" | "06"; // 02: VIES, 03: Passport...
+  id: string;
 }
 
 export interface Customer {
@@ -19,7 +24,12 @@ export interface Customer {
   taxId?: string; // NIF
   id_otro?: CustomerIdOtro;
   name: string;
+  address?: string;
+  city?: string;
+  postalCode?: string;
+  country?: string;
   email?: string;
+  phone?: string;
 }
 
 export interface InvoiceLine {
@@ -36,6 +46,7 @@ export class Invoice {
   id?: string;
   issuerId: string;
   customerId: string;
+  customerName: string; // Denormalized for listing
   invoiceNumber: string;
   issueDate: Timestamp;
   dueDate: Timestamp;
@@ -52,23 +63,26 @@ export class Invoice {
   tipo_rectificativa: 'S' | 'I' | null;
   facturas_rectificadas: { serie: string; numero: string; fecha_expedicion: string }[] | null;
   importe_rectificativa: { base_rectificada: number; cuota_rectificada: number } | null;
+  issuer?: Issuer;
+  customer?: Customer;
 
 
   constructor(
-    props: Omit<Invoice, 'status' | 'issue' | 'cancel' | 'id' | 'verifactiId' | 'qrCodeContent' | 'aeatStatus' | 'tipo_rectificativa' | 'facturas_rectificadas' | 'importe_rectificativa'> & { 
-        id?: string, 
-        status?: 'draft' | 'issued' | 'cancelled',
-        verifactiId?: string | null,
-        qrCodeContent?: string | null,
-        aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED' | 'CANCELLATION_REJECTED' | null,
-        tipo_rectificativa?: 'S' | 'I' | null,
-        facturas_rectificadas?: { serie: string; numero: string; fecha_expedicion: string }[] | null,
-        importe_rectificativa?: { base_rectificada: number; cuota_rectificada: number } | null
+    props: Omit<Invoice, 'status' | 'issue' | 'cancel' | 'id' | 'verifactiId' | 'qrCodeContent' | 'aeatStatus' | 'tipo_rectificativa' | 'facturas_rectificadas' | 'importe_rectificativa'> & {
+      id?: string,
+      status?: 'draft' | 'issued' | 'cancelled',
+      verifactiId?: string | null,
+      qrCodeContent?: string | null,
+      aeatStatus?: 'PENDING' | 'ACCEPTED' | 'REJECTED' | 'CANCELLED' | 'CANCELLATION_REJECTED' | null,
+      tipo_rectificativa?: 'S' | 'I' | null,
+      facturas_rectificadas?: { serie: string; numero: string; fecha_expedicion: string }[] | null,
+      importe_rectificativa?: { base_rectificada: number; cuota_rectificada: number } | null
     }
   ) {
     this.id = props.id;
     this.issuerId = props.issuerId;
     this.customerId = props.customerId;
+    this.customerName = props.customerName;
     this.invoiceNumber = props.invoiceNumber;
     this.issueDate = props.issueDate;
     this.dueDate = props.dueDate;

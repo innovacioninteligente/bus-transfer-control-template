@@ -1,5 +1,6 @@
 import { Invoice, BillingRecord, type InvoiceLine, type Issuer, type Customer } from '@/backend/invoice/domain/entities';
 import type { InvoiceRepository } from '@/backend/invoice/domain/ports';
+import type { RetryQueueRepository } from '@/backend/invoice/domain/repositories/retry-queue.repository';
 import { generateSha256Hash } from '@/lib/hash';
 import { Timestamp } from 'firebase-admin/firestore';
 import { invoiceToVerifactiJSON } from '@/backend/invoice/infrastructure/services/verifacti.mapper';
@@ -23,8 +24,9 @@ export interface CreateInvoiceData {
 
 export class CreateInvoiceUseCase {
   constructor(
-    private readonly invoiceRepository: InvoiceRepository
-  ) {}
+    private readonly invoiceRepository: InvoiceRepository,
+    private readonly retryQueueRepository: RetryQueueRepository
+  ) { }
 
   async execute(data: CreateInvoiceData): Promise<{ invoiceId: string }> {
     const lastRecord = await this.invoiceRepository.findLastBillingRecord(data.issuerId);
@@ -37,19 +39,20 @@ export class CreateInvoiceUseCase {
     const issueDateString = data.issueDate.toISOString().split('T')[0]; // YYYY-MM-DD
     const dataToHash = `${data.issuerId}${data.invoiceNumber}${issueDateString}${totalAmount}${previousRecordHash}`;
     const currentRecordHash = await generateSha256Hash(dataToHash);
-    
-    // This signature is for our internal hash chain, not for Verifacti.
-    const electronicSignature = `internal_hash_record`;
+    const electronicSignature = `internal_hash_record_creation`;
 
     const invoice = new Invoice({
-      ...data,
+      issuerId: data.issuerId,
+      customerId: data.customerId,
+      customerName: data.customer.name,
+      invoiceNumber: data.invoiceNumber,
       issueDate: Timestamp.fromDate(data.issueDate),
       dueDate: Timestamp.fromDate(data.dueDate),
+      lines: data.lines,
       subtotal: subtotal,
       totalTax: totalTax,
       totalAmount: totalAmount,
       invoiceType: data.invoiceType,
-      // Pass rectification data if it exists, ensuring they are null if not present
       tipo_rectificativa: data.tipo_rectificativa || null,
       facturas_rectificadas: data.facturas_rectificadas || null,
       importe_rectificativa: data.importe_rectificativa || null,
@@ -58,7 +61,9 @@ export class CreateInvoiceUseCase {
 
     let billingRecord: BillingRecord | null = null;
     let finalInvoiceId: string | null = null;
-    
+    let shouldRetry = false;
+    let retryError = '';
+
     try {
       // Temporarily assign an ID for the mapper, then remove it.
       invoice.id = 'temp-id';
@@ -71,17 +76,25 @@ export class CreateInvoiceUseCase {
 
       const verifactiResponse = await sendToVerifacti(verifactiPayload);
 
-      invoice.verifactiId = verifactiResponse.uuid; 
+      invoice.verifactiId = verifactiResponse.uuid;
       // Ensure the QR content is a full data URL
-      invoice.qrCodeContent = verifactiResponse.qr.startsWith('data:image') 
-        ? verifactiResponse.qr 
+      invoice.qrCodeContent = verifactiResponse.qr.startsWith('data:image')
+        ? verifactiResponse.qr
         : `data:image/png;base64,${verifactiResponse.qr}`;
-      
-      invoice.aeatStatus = 'PENDING';
-      
+
+      // Map Verifacti status to domain status
+      const statusMap: Record<string, 'ACCEPTED' | 'REJECTED' | 'PENDING'> = {
+        'Correcta': 'ACCEPTED',
+        'Aceptada con errores': 'ACCEPTED', // Or a new status if needed
+        'Incorrecta': 'REJECTED',
+        'Pendiente': 'PENDING',
+      };
+      // Default to ACCEPTED if unknown but successful (2xx), or PENDING
+      invoice.aeatStatus = statusMap[verifactiResponse.estado] || 'ACCEPTED';
+
       // Create the billing record AFTER getting the response
       billingRecord = new BillingRecord({
-        invoiceId: '', 
+        invoiceId: '',
         issuerId: data.issuerId,
         recordType: 'creation',
         timestamp: Timestamp.now(),
@@ -90,24 +103,28 @@ export class CreateInvoiceUseCase {
         electronicSignature: electronicSignature,
         verifactuResponse: verifactiResponse, // Save the response
       });
-    
-    } catch (error) {
-       console.error('[CreateInvoiceUseCase] Error from Verifacti:', error);
-       invoice.aeatStatus = 'REJECTED';
 
-       // Create the billing record even on failure to log the attempt
-       billingRecord = new BillingRecord({
-        invoiceId: '', 
+    } catch (error) {
+      console.error('[CreateInvoiceUseCase] Error from Verifacti:', error);
+      // Instead of REJECTED, we keep it PENDING if we are going to retry.
+      // Or we can use a specific status if we had one. PENDING is fine.
+      invoice.aeatStatus = 'PENDING';
+      shouldRetry = true;
+      retryError = error instanceof Error ? error.message : "Unknown error";
+
+      // Create the billing record even on failure to log the attempt
+      billingRecord = new BillingRecord({
+        invoiceId: '',
         issuerId: data.issuerId,
         recordType: 'creation',
         timestamp: Timestamp.now(),
         previousRecordHash: previousRecordHash,
         currentRecordHash: currentRecordHash,
         electronicSignature: electronicSignature,
-        verifactuResponse: { error: error instanceof Error ? error.message : "Unknown error" },
-       });
+        verifactuResponse: { error: retryError },
+      });
 
-       throw error; // Re-throw the error to be handled by the action
+      // Do NOT throw error here. We want to save the invoice locally.
     } finally {
       if (billingRecord) {
         const { invoiceId } = await this.invoiceRepository.saveInvoiceAndBillingRecord(
@@ -119,8 +136,22 @@ export class CreateInvoiceUseCase {
     }
 
     if (!finalInvoiceId) {
-        // This should theoretically not happen if the logic is correct
-        throw new Error('Failed to save invoice and billing record.');
+      throw new Error('Failed to save invoice and billing record.');
+    }
+
+    if (shouldRetry) {
+      console.log(`[CreateInvoiceUseCase] Queuing retry for invoice ${finalInvoiceId}`);
+      await this.retryQueueRepository.save({
+        id: finalInvoiceId, // Use invoiceId as task ID for simplicity, or generate new one
+        invoiceId: finalInvoiceId,
+        attemptCount: 1,
+        lastAttempt: new Date(),
+        nextAttempt: new Date(Date.now() + 1000 * 60 * 5), // Retry in 5 minutes
+        status: 'PENDING',
+        error: retryError,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
     }
 
     return { invoiceId: finalInvoiceId };

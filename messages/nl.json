@@ -1,0 +1,174 @@
+{
+    "Index": {
+        "title": "Premium Bustransfers",
+        "Hero": {
+            "title": "Ervaar Mallorca in <span>Luxe</span>",
+            "subtitle": "Premium transferdiensten voor VIP's, golfers en veeleisende reizigers. Betrouwbaarheid, comfort en stijl tijdens elke reis.",
+            "bookNow": "Boek Nu",
+            "ourServices": "Onze Diensten"
+        },
+        "Services": {
+            "title": "Onze <span>Diensten</span>",
+            "subtitle": "Wij bieden een scala aan premium transportoplossingen die zijn afgestemd op uw specifieke behoeften.",
+            "items": {
+                "airport": {
+                    "title": "Luchthaventransfers",
+                    "description": "Naadloze verbindingen van Palma Airport naar uw bestemming. Punctueel, professioneel en stressvrij."
+                },
+                "vip": {
+                    "title": "VIP & Privétours",
+                    "description": "Ontdek de verborgen pareltjes van het eiland met een privéchauffeur. Op maat gemaakte routes voor een exclusieve ervaring."
+                },
+                "golf": {
+                    "title": "Golftransfers",
+                    "description": "Ruime voertuigen voor u en uw uitrusting. Direct vervoer naar de beste golfbanen van Mallorca."
+                }
+            }
+        },
+        "Fleet": {
+            "title": "Onze <span>Vloot</span>",
+            "description": "Reis in comfort en stijl. Onze vloot bestaat uit moderne, hoogwaardige voertuigen die volgens de hoogste normen worden onderhouden.",
+            "items": {
+                "vclass": "Mercedes-Benz V-Klasse (Luxe Minivan)",
+                "sprinter": "Mercedes-Benz Sprinter (Premium Minibus)",
+                "sedan": "Luxe Sedans voor Zakelijk Reizen"
+            }
+        },
+        "About": {
+            "title": "Over <span>Ons</span>",
+            "description": "Met meer dan 10 jaar ervaring op Mallorca zijn we er trots op punctuele, veilige en exclusieve transportdiensten te leveren. Onze professionele chauffeurs zijn lokale experts, zodat u uw bestemming efficiënt bereikt terwijl u van de reis geniet.",
+            "contactUs": "Neem Contact Op"
+        },
+        "Footer": {
+            "rights": "© {year} Bus Transfer Control. Alle rechten voorbehouden."
+        }
+    },
+    "Header": {
+        "title": "Bus Transfer Control",
+        "nav": {
+            "home": "Home",
+            "book": "Boeken",
+            "manage": "Boeking Beheren",
+            "admin": "Admin"
+        }
+    },
+    "Book": {
+        "title": "Boek Uw Transfer",
+        "subtitle": "Ontvang direct een offerte en boek uw rit in minuten.",
+        "Form": {
+            "step1": {
+                "pickup": "Ophaallocatie",
+                "pickupPlaceholder": "bijv. Palma Airport",
+                "dropoff": "Bestemming",
+                "dropoffPlaceholder": "bijv. Alcudia",
+                "date": "Datum",
+                "pickDate": "Kies een datum",
+                "time": "Tijd",
+                "passengers": "Passagiers",
+                "selectPassengers": "Selecteer passagiers",
+                "vehicle": "Voertuigtype",
+                "selectVehicle": "Selecteer voertuig",
+                "vehicles": {
+                    "standard": "Standaard (Sedan)",
+                    "minivan": "Minivan (tot 7)",
+                    "minibus": "Minibus (tot 16)"
+                },
+                "submit": "Offerte & Boeken",
+                "loading": "Laden..."
+            },
+            "step2": {
+                "title": "Offerte Beschikbaar!",
+                "subtitle": "Standaard Transfer van {origin} naar {destination}",
+                "editDetails": "Details Bewerken"
+            },
+            "step3": {
+                "title": "Boeking Bevestigd!",
+                "subtitle": "Bedankt voor uw boeking. Er is een bevestigingsmail naar u verzonden.",
+                "returnHome": "Terug naar Home"
+            }
+        }
+    },
+    "ManageBooking": {
+        "title": "Boeking Beheren",
+        "subtitle": "Voer uw boekingsreferentie en e-mailadres in om details te bekijken.",
+        "Form": {
+            "reference": "Boekingsreferentie",
+            "referencePlaceholder": "bijv. BK-123456",
+            "email": "E-mailadres",
+            "emailPlaceholder": "jan@voorbeeld.nl",
+            "submit": "Boeking Zoeken",
+            "loading": "Zoeken..."
+        }
+    },
+    "Landing": {
+        "Hero": {
+            "badge": "NIEUW: VERSIE 2.0",
+            "title": "Totale Controle voor uw <span>Busvloot</span>",
+            "subtitle": "Het alles-in-één platform om uw activiteiten te centraliseren: Routeplannen, Verifactu-facturering, Chauffeurs-app en Bedrijfswebsite.",
+            "ctaPrimary": "Demo Aanvragen",
+            "ctaSecondary": "Ontdek Functies",
+            "benefit1": "Geen installatie",
+            "benefit2": "24/7 Ondersteuning",
+            "benefit3": "Gratis updates",
+            "whatsappMessage": "Hallo, ik wil graag een demo aanvragen van Bus Transfer Control."
+        },
+        "Features": {
+            "title": "Alles wat u nodig heeft op één plek",
+            "subtitle": "Vergeet het gebruik van meerdere losse tools. Bus Transfer Control verenigt uw bedrijf.",
+            "items": {
+                "fleet": {
+                    "title": "360º Vlootbeheer",
+                    "description": "Beheer voertuigen, onderhoud en chauffeurstoewijzing in realtime."
+                },
+                "roadmaps": {
+                    "title": "Slimme Routeplannen",
+                    "description": "Automatische PDF-generatie, e-mailverzending en volledige traceerbaarheid."
+                },
+                "app": {
+                    "title": "Chauffeurs-app",
+                    "description": "Uw chauffeurs ontvangen diensten en werken statussen bij vanaf hun mobiel."
+                },
+                "billing": {
+                    "title": "Verifactu Facturering",
+                    "description": "Voldoet aan anti-fraude regelgeving en TicketBAI. Factuuruitgifte met QR."
+                },
+                "web": {
+                    "title": "Uw Bedrijfswebsite",
+                    "description": "Inclusief een moderne website met geoptimaliseerde SEO voor uw bedrijf."
+                },
+                "booking": {
+                    "title": "Boekingsmachine",
+                    "description": "Directe offertecalculator zodat uw klanten 24/7 kunnen boeken."
+                }
+            }
+        },
+        "Turnkey": {
+            "badge": "SLEUTELKLAAR",
+            "title": "Uw systeem klaar in minder dan 2 weken",
+            "description": "We weten dat u geen tijd te verliezen heeft. Wij zorgen voor de initiële setup, data-import en training.",
+            "speed": {
+                "title": "Snelle Implementatie",
+                "description": "In 14 dagen heeft u uw systeem operationeel en uw team getraind."
+            },
+            "stripe": {
+                "title": "Geïntegreerde Betaalpoort",
+                "description": "Laat uw klanten direct betalen met Stripe. Veilig en automatisch."
+            },
+            "timeline": {
+                "setup": "Initiële Setup",
+                "import": "Data Import",
+                "training": "Teamtraining",
+                "launch": "Officiële Lancering"
+            }
+        },
+        "Future": {
+            "title": "Altijd in ontwikkeling",
+            "subtitle": "Onze software groeit met u en de regelgeving mee.",
+            "feature": {
+                "title": "Tijdregistratie",
+                "description": "Binnenkort: Geïntegreerde werkurenregistratie om te voldoen aan de Spaanse wetgeving.",
+                "compliance": "100% Conform"
+            }
+        }
+    }
+}

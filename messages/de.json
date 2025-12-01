@@ -1,0 +1,174 @@
+{
+    "Index": {
+        "title": "Premium Bustransfers",
+        "Hero": {
+            "title": "Erleben Sie Mallorca in <span>Luxus</span>",
+            "subtitle": "Premium-Transferdienste für VIPs, Golfer und anspruchsvolle Reisende. Zuverlässigkeit, Komfort und Stil auf jeder Reise.",
+            "bookNow": "Jetzt Buchen",
+            "ourServices": "Unsere Dienstleistungen"
+        },
+        "Services": {
+            "title": "Unsere <span>Dienstleistungen</span>",
+            "subtitle": "Wir bieten eine Reihe von Premium-Transportlösungen, die auf Ihre spezifischen Bedürfnisse zugeschnitten sind.",
+            "items": {
+                "airport": {
+                    "title": "Flughafentransfers",
+                    "description": "Nahtlose Verbindungen vom Flughafen Palma zu Ihrem Ziel. Pünktlich, professionell und stressfrei."
+                },
+                "vip": {
+                    "title": "VIP & Private Touren",
+                    "description": "Entdecken Sie die verborgenen Schätze der Insel mit einem privaten Chauffeur. Maßgeschneiderte Reiserouten für ein exklusives Erlebnis."
+                },
+                "golf": {
+                    "title": "Golftransfers",
+                    "description": "Geräumige Fahrzeuge für Sie und Ihre Ausrüstung. Direkter Transport zu den besten Golfplätzen Mallorcas."
+                }
+            }
+        },
+        "Fleet": {
+            "title": "Unsere <span>Flotte</span>",
+            "description": "Reisen Sie mit Komfort und Stil. Unsere Flotte besteht aus modernen, hochwertigen Fahrzeugen, die nach höchsten Standards gewartet werden.",
+            "items": {
+                "vclass": "Mercedes-Benz V-Klasse (Luxus-Minivan)",
+                "sprinter": "Mercedes-Benz Sprinter (Premium-Minibus)",
+                "sedan": "Luxuslimousinen für Geschäftsreisen"
+            }
+        },
+        "About": {
+            "title": "Über <span>Uns</span>",
+            "description": "Mit über 10 Jahren Erfahrung auf Mallorca sind wir stolz darauf, pünktliche, sichere und exklusive Transportdienste anzubieten. Unsere professionellen Fahrer sind lokale Experten und sorgen dafür, dass Sie Ihr Ziel effizient erreichen und die Reise genießen.",
+            "contactUs": "Kontaktieren Sie uns"
+        },
+        "Footer": {
+            "rights": "© {year} Bus Transfer Control. Alle Rechte vorbehalten."
+        }
+    },
+    "Header": {
+        "title": "Bus Transfer Control",
+        "nav": {
+            "home": "Startseite",
+            "book": "Buchen",
+            "manage": "Buchung Verwalten",
+            "admin": "Admin"
+        }
+    },
+    "Book": {
+        "title": "Buchen Sie Ihren Transfer",
+        "subtitle": "Erhalten Sie ein Sofortangebot und buchen Sie Ihre Fahrt in Minuten.",
+        "Form": {
+            "step1": {
+                "pickup": "Abholort",
+                "pickupPlaceholder": "z.B. Flughafen Palma",
+                "dropoff": "Zielort",
+                "dropoffPlaceholder": "z.B. Alcudia",
+                "date": "Datum",
+                "pickDate": "Datum wählen",
+                "time": "Zeit",
+                "passengers": "Passagiere",
+                "selectPassengers": "Passagiere wählen",
+                "vehicle": "Fahrzeugtyp",
+                "selectVehicle": "Fahrzeug wählen",
+                "vehicles": {
+                    "standard": "Standard (Limousine)",
+                    "minivan": "Minivan (bis zu 7)",
+                    "minibus": "Minibus (bis zu 16)"
+                },
+                "submit": "Angebot erhalten & Buchen",
+                "loading": "Laden..."
+            },
+            "step2": {
+                "title": "Angebot Verfügbar!",
+                "subtitle": "Standardtransfer von {origin} nach {destination}",
+                "editDetails": "Details Bearbeiten"
+            },
+            "step3": {
+                "title": "Buchung Bestätigt!",
+                "subtitle": "Vielen Dank für Ihre Buchung. Eine Bestätigungs-E-Mail wurde an Sie gesendet.",
+                "returnHome": "Zur Startseite"
+            }
+        }
+    },
+    "ManageBooking": {
+        "title": "Buchung Verwalten",
+        "subtitle": "Geben Sie Ihre Buchungsreferenz und E-Mail-Adresse ein, um Details anzuzeigen.",
+        "Form": {
+            "reference": "Buchungsreferenz",
+            "referencePlaceholder": "z.B. BK-123456",
+            "email": "E-Mail-Adresse",
+            "emailPlaceholder": "max@beispiel.de",
+            "submit": "Buchung Finden",
+            "loading": "Suchen..."
+        }
+    },
+    "Landing": {
+        "Hero": {
+            "badge": "NEU: VERSION 2.0",
+            "title": "Totale Kontrolle für Ihre <span>Busflotte</span>",
+            "subtitle": "Die All-in-One-Plattform zur Zentralisierung Ihres Betriebs: Fahrpläne, Verifactu-Abrechnung, Fahrer-App und Unternehmenswebsite.",
+            "ctaPrimary": "Demo Anfordern",
+            "ctaSecondary": "Funktionen erkunden",
+            "benefit1": "Keine Installation",
+            "benefit2": "24/7 Support",
+            "benefit3": "Kostenlose Updates",
+            "whatsappMessage": "Hallo, ich möchte eine Demo von Bus Transfer Control anfordern."
+        },
+        "Features": {
+            "title": "Alles, was Sie brauchen, an einem Ort",
+            "subtitle": "Vergessen Sie die Verwendung mehrerer getrennter Tools. Bus Transfer Control vereinheitlicht Ihr Geschäft.",
+            "items": {
+                "fleet": {
+                    "title": "360º Flottenkontrolle",
+                    "description": "Verwalten Sie Fahrzeuge, Wartung und Fahrerzuweisung in Echtzeit."
+                },
+                "roadmaps": {
+                    "title": "Intelligente Fahrpläne",
+                    "description": "Automatische PDF-Erstellung, E-Mail-Versand und vollständige Rückverfolgbarkeit."
+                },
+                "app": {
+                    "title": "Fahrer-App",
+                    "description": "Ihre Fahrer erhalten Dienste und aktualisieren den Status von ihrem Handy aus."
+                },
+                "billing": {
+                    "title": "Verifactu-Abrechnung",
+                    "description": "Erfüllt die Anti-Betrugs-Vorschriften und TicketBAI. Rechnungsausstellung mit QR."
+                },
+                "web": {
+                    "title": "Ihre Unternehmenswebsite",
+                    "description": "Beinhaltet eine moderne Website mit optimiertem SEO für Ihr Unternehmen."
+                },
+                "booking": {
+                    "title": "Buchungsmaschine",
+                    "description": "Sofortiger Preisrechner, damit Ihre Kunden rund um die Uhr buchen können."
+                }
+            }
+        },
+        "Turnkey": {
+            "badge": "SCHLÜSSELFERTIG",
+            "title": "Ihr System in weniger als 2 Wochen bereit",
+            "description": "Wir wissen, dass Sie keine Zeit zu verlieren haben. Wir kümmern uns um die Ersteinrichtung, den Datenimport und die Schulung.",
+            "speed": {
+                "title": "Schnelle Implementierung",
+                "description": "In 14 Tagen haben Sie Ihr System betriebsbereit und Ihr Team geschult."
+            },
+            "stripe": {
+                "title": "Integriertes Zahlungsgateway",
+                "description": "Kassieren Sie Ihre Kunden sofort mit Stripe. Sicher und automatisch."
+            },
+            "timeline": {
+                "setup": "Ersteinrichtung",
+                "import": "Datenimport",
+                "training": "Teamschulung",
+                "launch": "Offizieller Start"
+            }
+        },
+        "Future": {
+            "title": "Immer in Entwicklung",
+            "subtitle": "Unsere Software wächst mit Ihnen und den Vorschriften.",
+            "feature": {
+                "title": "Zeiterfassung",
+                "description": "Demnächst: Integrierte Arbeitszeiterfassung zur Einhaltung des spanischen Gesetzes.",
+                "compliance": "100% Konform"
+            }
+        }
+    }
+}

@@ -1,0 +1,506 @@
+{
+    "Index": {
+        "title": "Premium Bus Transfers",
+        "Hero": {
+            "title": "Experience Mallorca in <span class=\"text-amber-500\">Luxury</span>",
+            "subtitle": "Premium transfer services for VIPs, Golfers, and Discerning Travelers. Reliability, comfort, and style in every journey.",
+            "bookNow": "Book Now",
+            "ourServices": "Our Services"
+        },
+        "Services": {
+            "title": "Our <span class=\"text-amber-500\">Services</span>",
+            "subtitle": "We offer a range of premium transport solutions designed to meet your specific needs.",
+            "items": {
+                "airport": {
+                    "title": "Airport Transfers",
+                    "description": "Seamless connections from Palma Airport to your destination. Punctual, professional, and stress-free."
+                },
+                "vip": {
+                    "title": "VIP & Private Tours",
+                    "description": "Explore the island's hidden gems with a private chauffeur. Tailored itineraries for an exclusive experience."
+                },
+                "golf": {
+                    "title": "Golf Transfers",
+                    "description": "Spacious vehicles for you and your equipment. Direct transport to Mallorca's premier golf courses."
+                }
+            }
+        },
+        "Fleet": {
+            "title": "Our <span class=\"text-amber-500\">Fleet</span>",
+            "description": "Travel in comfort and style. Our fleet consists of modern, high-end vehicles maintained to the highest standards.",
+            "items": {
+                "vclass": "Mercedes-Benz V-Class (Luxury Minivan)",
+                "sprinter": "Mercedes-Benz Sprinter (Premium Minibus)",
+                "sedan": "Luxury Sedans for Executive Travel"
+            }
+        },
+        "About": {
+            "title": "About <span class=\"text-amber-500\">Us</span>",
+            "description": "With over 10 years of experience in Mallorca, we pride ourselves on delivering punctual, safe, and exclusive transport services. Our professional drivers are local experts, ensuring you reach your destination efficiently while enjoying the journey.",
+            "contactUs": "Contact Us"
+        },
+        "Footer": {
+            "rights": "© {year} Bus Transfer Control. All rights reserved."
+        }
+    },
+    "Header": {
+        "title": "Bus Transfer Control",
+        "nav": {
+            "home": "Home",
+            "book": "Book Now",
+            "manage": "Manage Booking",
+            "admin": "Admin"
+        }
+    },
+    "Book": {
+        "title": "Book Your Transfer",
+        "subtitle": "Get an instant quote and book your ride in minutes.",
+        "Form": {
+            "step1": {
+                "pickup": "Pick-up Location",
+                "pickupPlaceholder": "e.g. Palma Airport",
+                "dropoff": "Drop-off Location",
+                "dropoffPlaceholder": "e.g. Alcudia",
+                "date": "Date",
+                "pickDate": "Pick a date",
+                "time": "Time",
+                "passengers": "Passengers",
+                "selectPassengers": "Select passengers",
+                "vehicle": "Vehicle Type",
+                "selectVehicle": "Select vehicle",
+                "vehicles": {
+                    "standard": "Standard (Sedan)",
+                    "minivan": "Minivan (up to 7)",
+                    "minibus": "Minibus (up to 16)"
+                },
+                "submit": "Get Quote & Book",
+                "loading": "Loading..."
+            },
+            "step2": {
+                "title": "Quote Available!",
+                "subtitle": "Standard Transfer from {origin} to {destination}",
+                "editDetails": "Edit Details"
+            },
+            "step3": {
+                "title": "Booking Confirmed!",
+                "subtitle": "Thank you for your booking. A confirmation email has been sent to you.",
+                "returnHome": "Return Home"
+            }
+        }
+    },
+    "ManageBooking": {
+        "title": "Manage Booking",
+        "subtitle": "Enter your booking reference and email to view details.",
+        "Form": {
+            "reference": "Booking Reference",
+            "referencePlaceholder": "e.g. BK-123456",
+            "email": "Email Address",
+            "emailPlaceholder": "john@example.com",
+            "submit": "Find Booking",
+            "loading": "Searching..."
+        }
+    },
+    "Auth": {
+        "Login": {
+            "title": "Login",
+            "subtitle": "Enter your credentials to access your account",
+            "email": "Email",
+            "password": "Password",
+            "submit": "Sign In",
+            "loading": "Signing in...",
+            "noAccount": "Don't have an account?",
+            "signup": "Sign up"
+        },
+        "Signup": {
+            "title": "Create an Account",
+            "subtitle": "Enter your email below to create your account",
+            "email": "Email",
+            "password": "Password",
+            "confirmPassword": "Confirm Password",
+            "submit": "Sign Up",
+            "loading": "Signing up...",
+            "hasAccount": "Already have an account?",
+            "login": "Login"
+        }
+    },
+    "Admin": {
+        "Sidebar": {
+            "title": "Bus Control",
+            "management": "Management",
+            "dashboard": "Dashboard",
+            "roadmaps": "Roadmaps",
+            "billing": "Billing",
+            "fleet": "Fleet & Drivers",
+            "users": "Users",
+            "settings": "Settings",
+            "logout": "Logout"
+        },
+        "Dashboard": {
+            "title": "Dashboard",
+            "pendingRoadmaps": "Pending Roadmaps",
+            "invoicesIssued": "Invoices Issued",
+            "activeDrivers": "Active Drivers"
+        },
+        "Roadmaps": {
+            "title": "Roadmap Management",
+            "create": "Create Roadmap",
+            "Table": {
+                "id": "ID",
+                "date": "Date",
+                "client": "Client",
+                "route": "Route",
+                "to": "to",
+                "service": "Service",
+                "status": "Status",
+                "price": "Price",
+                "actions": "Actions",
+                "assignDriver": "Assign Driver",
+                "editDetails": "Edit details",
+                "viewPdf": "View PDF",
+                "generateInvoice": "Generate Invoice",
+                "noRoadmaps": "No roadmaps found."
+            },
+            "AssignDriverSheet": {
+                "title": "Assign Driver",
+                "description": "Select a driver to assign to this roadmap. The status will change to Pending.",
+                "driver": "Driver",
+                "driverPlaceholder": "Select a driver",
+                "submit": "Assign Driver",
+                "submitting": "Assigning...",
+                "success": "Driver assigned",
+                "successDesc": "Roadmap status updated to Pending.",
+                "error": "Failed to assign driver."
+            },
+            "CreateRoadmapSheet": {
+                "title": "Create New Roadmap",
+                "editTitle": "Edit Roadmap",
+                "description": "Create a new service roadmap.",
+                "editDescription": "Editing roadmap {id}",
+                "clientDetails": "Client Details",
+                "clientName": "Client Name",
+                "clientNamePlaceholder": "Agency or Passenger Name",
+                "email": "Email (Optional)",
+                "emailPlaceholder": "client@example.com",
+                "phone": "Phone (Optional)",
+                "phonePlaceholder": "+34...",
+                "routeDetails": "Route Details",
+                "origin": "Origin",
+                "originPlaceholder": "Airport, Hotel...",
+                "destination": "Destination",
+                "destinationPlaceholder": "City Center, Hotel...",
+                "date": "Date",
+                "pickDate": "Pick a date",
+                "time": "Time",
+                "serviceDetails": "Service Details",
+                "serviceType": "Service Type",
+                "serviceTypePlaceholder": "Select Type",
+                "passengers": "Passengers",
+                "vehicle": "Vehicle",
+                "vehiclePlaceholder": "Select Vehicle",
+                "driver": "Driver",
+                "driverPlaceholder": "Select Driver",
+                "price": "Price (€)",
+                "paymentMethod": "Payment Method",
+                "paymentMethodPlaceholder": "Select Method",
+                "submit": "Create Roadmap",
+                "save": "Save Changes",
+                "created": "Roadmap created",
+                "createdDesc": "New roadmap created successfully.",
+                "updated": "Roadmap updated",
+                "updatedDesc": "Changes saved successfully.",
+                "error": "Failed to save roadmap.",
+                "validation": {
+                    "clientName": "Client Name is required",
+                    "email": "Invalid email",
+                    "origin": "Origin is required",
+                    "destination": "Destination is required",
+                    "time": "Invalid time format (HH:MM)",
+                    "passengers": "At least 1 passenger",
+                    "vehicle": "Vehicle is required",
+                    "driver": "Driver is required",
+                    "serviceType": "Service Type is required",
+                    "price": "Price must be positive"
+                }
+            },
+            "Status": {
+                "Unassigned": "Unassigned",
+                "Pending": "Pending",
+                "InProgress": "In Progress",
+                "Completed": "Completed",
+                "Invoiced": "Invoiced",
+                "Cancelled": "Cancelled"
+            }
+        },
+        "Billing": {
+            "title": "Billing",
+            "subtitle": "Monitor invoices and Verifactu status.",
+            "newCompany": "New Company",
+            "createInvoice": "Create Invoice",
+            "Table": {
+                "invoiceNumber": "Invoice #",
+                "customer": "Customer",
+                "date": "Date",
+                "amount": "Amount",
+                "status": "Status",
+                "verifactu": "Verifactu",
+                "actions": "Actions",
+                "downloadPdf": "Download PDF",
+                "viewQr": "View QR",
+                "rectify": "Rectify Invoice",
+                "cancel": "Cancel Invoice",
+                "checkStatus": "Check Status",
+                "loading": "Loading..."
+            },
+            "CompanySheet": {
+                "title": "Company Profile",
+                "description": "Create a new company profile to issue invoices.",
+                "name": "Company Name (Razón Social)",
+                "taxId": "Tax ID (NIF/CIF)",
+                "email": "Email",
+                "phone": "Phone",
+                "address": "Address",
+                "city": "City",
+                "postalCode": "Postal Code",
+                "country": "Country",
+                "verifactiConfig": "Verifacti Configuration",
+                "hacienda": "Hacienda Foral / AEAT",
+                "save": "Save Company",
+                "created": "Company created",
+                "createdDesc": "Company profile has been saved successfully."
+            },
+            "CreateInvoiceSheet": {
+                "title": "Create New Invoice",
+                "description": "Manually create a new invoice. This will be reported to Verifacti immediately.",
+                "issuer": "Issuer (Company)",
+                "type": "Type",
+                "customerDetails": "Customer Details",
+                "customerName": "Name / Reason Social",
+                "customerTaxId": "Tax ID (NIF/CIF)",
+                "customerAddress": "Address",
+                "customerEmail": "Email",
+                "customerPhone": "Phone",
+                "issueDate": "Issue Date",
+                "items": "Items",
+                "itemDescription": "Description",
+                "qty": "Qty",
+                "price": "Price",
+                "vat": "VAT",
+                "addItem": "Add Item",
+                "submit": "Create & Send",
+                "created": "Invoice created",
+                "createdDesc": "The invoice has been successfully created and sent to Verifacti."
+            },
+            "GenerateInvoiceSheet": {
+                "title": "Generate Invoice",
+                "description": "Verify and edit the invoice details for Roadmap {id}.",
+                "submit": "Generate Invoice",
+                "cancel": "Cancel",
+                "generated": "Invoice Generated",
+                "generatedDesc": "The invoice has been successfully created and linked to the roadmap."
+            },
+            "Toasts": {
+                "pdfGenerated": "PDF Generated",
+                "downloading": "Downloading invoice PDF...",
+                "error": "Error",
+                "cancelSuccess": "Invoice cancelled successfully.",
+                "statusUpdated": "Status Updated",
+                "newStatus": "New status:",
+                "failedPdf": "Failed to generate PDF.",
+                "failedQr": "QR Code not available.",
+                "success": "Success"
+            },
+            "InvoiceList": {
+                "confirmCancel": "Are you sure you want to cancel this invoice?",
+                "cancelReason": "Reason for cancellation",
+                "cancelReasonPlaceholder": "e.g. Error in invoice"
+            },
+            "RectifyInvoiceForm": {
+                "title": "Rectify Invoice",
+                "description": "Modify the invoice lines below to correct errors.",
+                "type": "Rectification Type",
+                "types": {
+                    "S": "Substitution (Complete Replacement)",
+                    "I": "Differences (Adjustment)"
+                },
+                "reason": "Reason for Rectification",
+                "reasonPlaceholder": "e.g. Incorrect tax rate applied",
+                "lines": "Invoice Lines (Edit as needed)",
+                "cancel": "Cancel",
+                "submit": "Create Rectification Invoice",
+                "success": "Rectification invoice created successfully!",
+                "error": "Failed to rectify invoice."
+            }
+        },
+        "Fleet": {
+            "title": "Fleet & Drivers",
+            "vehicles": "Vehicles",
+            "drivers": "Drivers",
+            "addBus": "Add Bus",
+            "addDriver": "Add Driver",
+            "BusTable": {
+                "plate": "Plate",
+                "model": "Model",
+                "capacity": "Capacity",
+                "status": "Status",
+                "actions": "Actions"
+            },
+            "DriverTable": {
+                "name": "Name",
+                "email": "Email",
+                "phone": "Phone",
+                "license": "License",
+                "joined": "Joined",
+                "status": "Status",
+                "actions": "Actions"
+            },
+            "BusSheet": {
+                "title": "Add Bus",
+                "editTitle": "Edit Bus",
+                "description": "Add a new bus to your fleet.",
+                "editDescription": "Update bus details.",
+                "plate": "License Plate",
+                "platePlaceholder": "e.g., 1234 ABC",
+                "model": "Model",
+                "modelPlaceholder": "e.g., Mercedes Sprinter",
+                "capacity": "Capacity (Pax)",
+                "status": "Status",
+                "statusPlaceholder": "Select status",
+                "submit": "Save Bus",
+                "submitting": "Saving...",
+                "created": "Bus Created",
+                "updated": "Bus Updated",
+                "saved": "The bus has been saved.",
+                "error": "Failed to save bus."
+            },
+            "InviteDriverSheet": {
+                "title": "Invite Driver",
+                "description": "Send an email invitation to a new driver.",
+                "email": "Email Address",
+                "emailPlaceholder": "driver@example.com",
+                "role": "Role",
+                "rolePlaceholder": "Select a role",
+                "submit": "Send Invitation",
+                "submitting": "Sending...",
+                "sent": "Invitation Sent",
+                "sentDesc": "Invitation sent to {email}",
+                "error": "Failed to send invitation."
+            }
+        }
+    },
+    "Driver": {
+        "Header": {
+            "title": "Driver App",
+            "profile": "Profile",
+            "logout": "Logout"
+        },
+        "Profile": {
+            "title": "Edit Profile",
+            "description": "Make changes to your profile here. Click save when you're done.",
+            "name": "Name",
+            "phone": "Phone",
+            "license": "License",
+            "submit": "Save changes",
+            "submitting": "Saving...",
+            "updated": "Profile Updated",
+            "saved": "Your information has been saved.",
+            "error": "Failed to update profile."
+        },
+        "Roadmaps": {
+            "title": "My Roadmaps",
+            "Tabs": {
+                "today": "Today",
+                "upcoming": "Upcoming",
+                "history": "History"
+            },
+            "Card": {
+                "start": "Start Trip",
+                "complete": "Complete Trip",
+                "downloadPdf": "Download PDF",
+                "generatePdf": "Generate PDF",
+                "starting": "Starting...",
+                "generating": "Generating...",
+                "completing": "Completing...",
+                "pax": "pax"
+            },
+            "Status": {
+                "Unassigned": "Unassigned",
+                "Pending": "Pending",
+                "InProgress": "In Progress",
+                "Completed": "Completed",
+                "Invoiced": "Invoiced",
+                "Cancelled": "Cancelled"
+            }
+        }
+    },
+    "Landing": {
+        "Hero": {
+            "badge": "NEW: VERSION 2.0",
+            "title": "Total Control for your <span>Bus Fleet</span>",
+            "subtitle": "The all-in-one platform to centralize your operations: Roadmaps, Verifactu Billing, Driver App, and Corporate Website.",
+            "ctaPrimary": "Request Demo",
+            "ctaSecondary": "Explore Features",
+            "benefit1": "No installation",
+            "benefit2": "24/7 Support",
+            "benefit3": "Free updates",
+            "whatsappMessage": "Hello, I would like to request a demo of Bus Transfer Control."
+        },
+        "Features": {
+            "title": "Everything you need in one place",
+            "subtitle": "Forget about using multiple disconnected tools. Bus Transfer Control unifies your business.",
+            "items": {
+                "fleet": {
+                    "title": "360º Fleet Control",
+                    "description": "Manage vehicles, maintenance, and driver assignment in real-time."
+                },
+                "roadmaps": {
+                    "title": "Smart Roadmaps",
+                    "description": "Automatic PDF generation, email sending, and full traceability."
+                },
+                "app": {
+                    "title": "Driver App",
+                    "description": "Your drivers receive services and update statuses from their mobile."
+                },
+                "billing": {
+                    "title": "Verifactu Billing",
+                    "description": "Complies with anti-fraud regulations and TicketBAI. Invoice issuance with QR."
+                },
+                "web": {
+                    "title": "Your Corporate Website",
+                    "description": "Includes a modern website with optimized SEO for your company."
+                },
+                "booking": {
+                    "title": "Booking Engine",
+                    "description": "Instant quoter for your clients to book 24/7."
+                }
+            }
+        },
+        "Turnkey": {
+            "badge": "TURNKEY SOLUTION",
+            "title": "Your system ready in less than 2 weeks",
+            "description": "We know you have no time to waste. We handle the initial setup, data import, and training.",
+            "speed": {
+                "title": "Fast Implementation",
+                "description": "In 14 days you will have your system operational and your team trained."
+            },
+            "stripe": {
+                "title": "Integrated Payment Gateway",
+                "description": "Charge your clients instantly with Stripe. Secure and automatic."
+            },
+            "timeline": {
+                "setup": "Initial Setup",
+                "import": "Data Import",
+                "training": "Team Training",
+                "launch": "Official Launch"
+            }
+        },
+        "Future": {
+            "title": "Always evolving",
+            "subtitle": "Our software grows with you and regulations.",
+            "feature": {
+                "title": "Time Control",
+                "description": "Coming Soon: Integrated work schedule registration to comply with Spanish law.",
+                "compliance": "100% Compliant"
+            }
+        }
+    }
+}

@@ -1,0 +1,506 @@
+{
+    "Index": {
+        "title": "Traslados en Autobús Premium",
+        "Hero": {
+            "title": "Experimente Mallorca con <span class=\"text-amber-500\">Lujo</span>",
+            "subtitle": "Servicios de traslado premium para VIPs, Golfistas y Viajeros Exigentes. Fiabilidad, comodidad y estilo en cada viaje.",
+            "bookNow": "Reservar Ahora",
+            "ourServices": "Nuestros Servicios"
+        },
+        "Services": {
+            "title": "Nuestros <span class=\"text-amber-500\">Servicios</span>",
+            "subtitle": "Ofrecemos una gama de soluciones de transporte premium diseñadas para satisfacer sus necesidades específicas.",
+            "items": {
+                "airport": {
+                    "title": "Traslados al Aeropuerto",
+                    "description": "Conexiones perfectas desde el Aeropuerto de Palma a su destino. Puntual, profesional y sin estrés."
+                },
+                "vip": {
+                    "title": "Tours VIP y Privados",
+                    "description": "Explore las joyas ocultas de la isla con un chófer privado. Itinerarios a medida para una experiencia exclusiva."
+                },
+                "golf": {
+                    "title": "Traslados de Golf",
+                    "description": "Vehículos espaciosos para usted y su equipo. Transporte directo a los principales campos de golf de Mallorca."
+                }
+            }
+        },
+        "Fleet": {
+            "title": "Nuestra <span class=\"text-amber-500\">Flota</span>",
+            "description": "Viaje con comodidad y estilo. Nuestra flota consta de vehículos modernos de alta gama mantenidos con los más altos estándares.",
+            "items": {
+                "vclass": "Mercedes-Benz Clase V (Minivan de Lujo)",
+                "sprinter": "Mercedes-Benz Sprinter (Minibús Premium)",
+                "sedan": "Sedanes de Lujo para Viajes Ejecutivos"
+            }
+        },
+        "About": {
+            "title": "Sobre <span class=\"text-amber-500\">Nosotros</span>",
+            "description": "Con más de 10 años de experiencia en Mallorca, nos enorgullecemos de ofrecer servicios de transporte puntuales, seguros y exclusivos. Nuestros conductores profesionales son expertos locales, asegurando que llegue a su destino de manera eficiente mientras disfruta del viaje.",
+            "contactUs": "Contáctenos"
+        },
+        "Footer": {
+            "rights": "© {year} Bus Transfer Control. Todos los derechos reservados."
+        }
+    },
+    "Header": {
+        "title": "Bus Transfer Control",
+        "nav": {
+            "home": "Inicio",
+            "book": "Reservar",
+            "manage": "Gestionar Reserva",
+            "admin": "Admin"
+        }
+    },
+    "Book": {
+        "title": "Reserve su Traslado",
+        "subtitle": "Obtenga un presupuesto instantáneo y reserve su viaje en minutos.",
+        "Form": {
+            "step1": {
+                "pickup": "Lugar de Recogida",
+                "pickupPlaceholder": "ej. Aeropuerto de Palma",
+                "dropoff": "Lugar de Destino",
+                "dropoffPlaceholder": "ej. Alcudia",
+                "date": "Fecha",
+                "pickDate": "Seleccionar fecha",
+                "time": "Hora",
+                "passengers": "Pasajeros",
+                "selectPassengers": "Seleccionar pasajeros",
+                "vehicle": "Tipo de Vehículo",
+                "selectVehicle": "Seleccionar vehículo",
+                "vehicles": {
+                    "standard": "Estándar (Sedán)",
+                    "minivan": "Minivan (hasta 7)",
+                    "minibus": "Minibús (hasta 16)"
+                },
+                "submit": "Obtener Presupuesto y Reservar",
+                "loading": "Cargando..."
+            },
+            "step2": {
+                "title": "¡Presupuesto Disponible!",
+                "subtitle": "Traslado Estándar de {origin} a {destination}",
+                "editDetails": "Editar Detalles"
+            },
+            "step3": {
+                "title": "¡Reserva Confirmada!",
+                "subtitle": "Gracias por su reserva. Se le ha enviado un correo electrónico de confirmación.",
+                "returnHome": "Volver al Inicio"
+            }
+        }
+    },
+    "ManageBooking": {
+        "title": "Gestionar Reserva",
+        "subtitle": "Introduzca su referencia de reserva y correo electrónico para ver los detalles.",
+        "Form": {
+            "reference": "Referencia de Reserva",
+            "referencePlaceholder": "ej. BK-123456",
+            "email": "Dirección de Correo",
+            "emailPlaceholder": "juan@ejemplo.com",
+            "submit": "Buscar Reserva",
+            "loading": "Buscando..."
+        }
+    },
+    "Auth": {
+        "Login": {
+            "title": "Iniciar Sesión",
+            "subtitle": "Ingrese sus credenciales para acceder a su cuenta",
+            "email": "Correo Electrónico",
+            "password": "Contraseña",
+            "submit": "Iniciar Sesión",
+            "loading": "Iniciando...",
+            "noAccount": "¿No tiene una cuenta?",
+            "signup": "Regístrese"
+        },
+        "Signup": {
+            "title": "Crear una Cuenta",
+            "subtitle": "Ingrese su correo electrónico para crear su cuenta",
+            "email": "Correo Electrónico",
+            "password": "Contraseña",
+            "confirmPassword": "Confirmar Contraseña",
+            "submit": "Registrarse",
+            "loading": "Registrando...",
+            "hasAccount": "¿Ya tiene una cuenta?",
+            "login": "Inicie Sesión"
+        }
+    },
+    "Admin": {
+        "Sidebar": {
+            "title": "Control de Autobuses",
+            "management": "Gestión",
+            "dashboard": "Panel de Control",
+            "roadmaps": "Hojas de Ruta",
+            "billing": "Facturación",
+            "fleet": "Flota y Conductores",
+            "users": "Usuarios",
+            "settings": "Configuración",
+            "logout": "Cerrar Sesión"
+        },
+        "Dashboard": {
+            "title": "Panel de Control",
+            "pendingRoadmaps": "Hojas de Ruta Pendientes",
+            "invoicesIssued": "Facturas Emitidas",
+            "activeDrivers": "Conductores Activos"
+        },
+        "Roadmaps": {
+            "title": "Gestión de Hojas de Ruta",
+            "create": "Crear Hoja de Ruta",
+            "Table": {
+                "id": "ID",
+                "date": "Fecha",
+                "client": "Cliente",
+                "route": "Ruta",
+                "to": "a",
+                "service": "Servicio",
+                "status": "Estado",
+                "price": "Precio",
+                "actions": "Acciones",
+                "assignDriver": "Asignar Conductor",
+                "editDetails": "Editar detalles",
+                "viewPdf": "Ver PDF",
+                "generateInvoice": "Generar Factura",
+                "noRoadmaps": "No se encontraron hojas de ruta."
+            },
+            "AssignDriverSheet": {
+                "title": "Asignar Conductor",
+                "description": "Seleccione un conductor para asignar a esta hoja de ruta. El estado cambiará a Pendiente.",
+                "driver": "Conductor",
+                "driverPlaceholder": "Seleccionar un conductor",
+                "submit": "Asignar Conductor",
+                "submitting": "Asignando...",
+                "success": "Conductor asignado",
+                "successDesc": "El estado de la hoja de ruta se actualizó a Pendiente.",
+                "error": "Error al asignar conductor."
+            },
+            "CreateRoadmapSheet": {
+                "title": "Crear Nueva Hoja de Ruta",
+                "editTitle": "Editar Hoja de Ruta",
+                "description": "Cree una nueva hoja de ruta de servicio.",
+                "editDescription": "Editando hoja de ruta {id}",
+                "clientDetails": "Detalles del Cliente",
+                "clientName": "Nombre del Cliente",
+                "clientNamePlaceholder": "Agencia o Nombre del Pasajero",
+                "email": "Correo (Opcional)",
+                "emailPlaceholder": "cliente@ejemplo.com",
+                "phone": "Teléfono (Opcional)",
+                "phonePlaceholder": "+34...",
+                "routeDetails": "Detalles de la Ruta",
+                "origin": "Origen",
+                "originPlaceholder": "Aeropuerto, Hotel...",
+                "destination": "Destino",
+                "destinationPlaceholder": "Centro Ciudad, Hotel...",
+                "date": "Fecha",
+                "pickDate": "Seleccionar fecha",
+                "time": "Hora",
+                "serviceDetails": "Detalles del Servicio",
+                "serviceType": "Tipo de Servicio",
+                "serviceTypePlaceholder": "Seleccionar Tipo",
+                "passengers": "Pasajeros",
+                "vehicle": "Vehículo",
+                "vehiclePlaceholder": "Seleccionar Vehículo",
+                "driver": "Conductor",
+                "driverPlaceholder": "Seleccionar Conductor",
+                "price": "Precio (€)",
+                "paymentMethod": "Método de Pago",
+                "paymentMethodPlaceholder": "Seleccionar Método",
+                "submit": "Crear Hoja de Ruta",
+                "save": "Guardar Cambios",
+                "created": "Hoja de Ruta creada",
+                "createdDesc": "Nueva hoja de ruta creada exitosamente.",
+                "updated": "Hoja de Ruta actualizada",
+                "updatedDesc": "Cambios guardados exitosamente.",
+                "error": "Error al guardar la hoja de ruta.",
+                "validation": {
+                    "clientName": "Nombre del Cliente es requerido",
+                    "email": "Correo inválido",
+                    "origin": "Origen es requerido",
+                    "destination": "Destino es requerido",
+                    "time": "Formato de hora inválido (HH:MM)",
+                    "passengers": "Al menos 1 pasajero",
+                    "vehicle": "Vehículo es requerido",
+                    "driver": "Conductor es requerido",
+                    "serviceType": "Tipo de Servicio es requerido",
+                    "price": "El precio debe ser positivo"
+                }
+            },
+            "Status": {
+                "Unassigned": "Sin Asignar",
+                "Pending": "Pendiente",
+                "InProgress": "En Progreso",
+                "Completed": "Completado",
+                "Invoiced": "Facturado",
+                "Cancelled": "Cancelado"
+            }
+        },
+        "Billing": {
+            "title": "Facturación",
+            "subtitle": "Supervise las facturas y el estado de Verifactu.",
+            "newCompany": "Nueva Empresa",
+            "createInvoice": "Crear Factura",
+            "Table": {
+                "invoiceNumber": "Factura #",
+                "customer": "Cliente",
+                "date": "Fecha",
+                "amount": "Importe",
+                "status": "Estado",
+                "verifactu": "Verifactu",
+                "actions": "Acciones",
+                "downloadPdf": "Descargar PDF",
+                "viewQr": "Ver QR",
+                "rectify": "Rectificar Factura",
+                "cancel": "Cancelar Factura",
+                "checkStatus": "Verificar Estado",
+                "loading": "Cargando..."
+            },
+            "CompanySheet": {
+                "title": "Perfil de Empresa",
+                "description": "Cree un nuevo perfil de empresa para emitir facturas.",
+                "name": "Nombre de la Empresa (Razón Social)",
+                "taxId": "NIF/CIF",
+                "email": "Correo",
+                "phone": "Teléfono",
+                "address": "Dirección",
+                "city": "Ciudad",
+                "postalCode": "Código Postal",
+                "country": "País",
+                "verifactiConfig": "Configuración Verifactu",
+                "hacienda": "Hacienda Foral / AEAT",
+                "save": "Guardar Empresa",
+                "created": "Empresa creada",
+                "createdDesc": "El perfil de la empresa se ha guardado correctamente."
+            },
+            "CreateInvoiceSheet": {
+                "title": "Crear Nueva Factura",
+                "description": "Cree manualmente una nueva factura. Esto se informará a Verifactu inmediatamente.",
+                "issuer": "Emisor (Empresa)",
+                "type": "Tipo",
+                "customerDetails": "Detalles del Cliente",
+                "customerName": "Nombre / Razón Social",
+                "customerTaxId": "NIF/CIF",
+                "customerAddress": "Dirección",
+                "customerEmail": "Correo",
+                "customerPhone": "Teléfono",
+                "issueDate": "Fecha de Emisión",
+                "items": "Conceptos",
+                "itemDescription": "Descripción",
+                "qty": "Cant.",
+                "price": "Precio",
+                "vat": "IVA",
+                "addItem": "Añadir Concepto",
+                "submit": "Crear y Enviar",
+                "created": "Factura creada",
+                "createdDesc": "La factura se ha creado y enviado correctamente a Verifactu."
+            },
+            "GenerateInvoiceSheet": {
+                "title": "Generar Factura",
+                "description": "Verifique y edite los detalles de la factura para la Hoja de Ruta {id}.",
+                "submit": "Generar Factura",
+                "cancel": "Cancelar",
+                "generated": "Factura Generada",
+                "generatedDesc": "La factura se ha creado y vinculado correctamente a la hoja de ruta."
+            },
+            "Toasts": {
+                "pdfGenerated": "PDF Generado",
+                "downloading": "Descargando factura PDF...",
+                "error": "Error",
+                "cancelSuccess": "Factura cancelada correctamente.",
+                "statusUpdated": "Estado Actualizado",
+                "newStatus": "Nuevo estado:",
+                "failedPdf": "Error al generar PDF.",
+                "failedQr": "Código QR no disponible.",
+                "success": "Éxito"
+            },
+            "InvoiceList": {
+                "confirmCancel": "¿Está seguro de que desea cancelar esta factura?",
+                "cancelReason": "Motivo de la cancelación",
+                "cancelReasonPlaceholder": "ej. Error en la factura"
+            },
+            "RectifyInvoiceForm": {
+                "title": "Rectificar Factura",
+                "description": "Modifique las líneas de la factura a continuación para corregir errores.",
+                "type": "Tipo de Rectificación",
+                "types": {
+                    "S": "Sustitución (Reemplazo Completo)",
+                    "I": "Diferencias (Ajuste)"
+                },
+                "reason": "Motivo de la Rectificación",
+                "reasonPlaceholder": "ej. Tipo impositivo incorrecto aplicado",
+                "lines": "Líneas de Factura (Editar según sea necesario)",
+                "cancel": "Cancelar",
+                "submit": "Crear Factura Rectificativa",
+                "success": "Factura rectificativa creada correctamente!",
+                "error": "Error al rectificar la factura."
+            }
+        },
+        "Fleet": {
+            "title": "Flota y Conductores",
+            "vehicles": "Vehículos",
+            "drivers": "Conductores",
+            "addBus": "Añadir Autobús",
+            "addDriver": "Añadir Conductor",
+            "BusTable": {
+                "plate": "Matrícula",
+                "model": "Modelo",
+                "capacity": "Capacidad",
+                "status": "Estado",
+                "actions": "Acciones"
+            },
+            "DriverTable": {
+                "name": "Nombre",
+                "email": "Correo",
+                "phone": "Teléfono",
+                "license": "Licencia",
+                "joined": "Unido",
+                "status": "Estado",
+                "actions": "Acciones"
+            },
+            "BusSheet": {
+                "title": "Añadir Autobús",
+                "editTitle": "Editar Autobús",
+                "description": "Añada un nuevo autobús a su flota.",
+                "editDescription": "Actualice los detalles del autobús.",
+                "plate": "Matrícula",
+                "platePlaceholder": "ej. 1234 ABC",
+                "model": "Modelo",
+                "modelPlaceholder": "ej. Mercedes Sprinter",
+                "capacity": "Capacidad (Pax)",
+                "status": "Estado",
+                "statusPlaceholder": "Seleccionar estado",
+                "submit": "Guardar Autobús",
+                "submitting": "Guardando...",
+                "created": "Autobús Creado",
+                "updated": "Autobús Actualizado",
+                "saved": "El autobús ha sido guardado.",
+                "error": "Error al guardar el autobús."
+            },
+            "InviteDriverSheet": {
+                "title": "Invitar Conductor",
+                "description": "Envíe un correo de invitación a un nuevo conductor.",
+                "email": "Dirección de Correo",
+                "emailPlaceholder": "conductor@ejemplo.com",
+                "role": "Rol",
+                "rolePlaceholder": "Seleccionar rol",
+                "submit": "Enviar Invitación",
+                "submitting": "Enviando...",
+                "sent": "Invitación Enviada",
+                "sentDesc": "Invitación enviada a {email}",
+                "error": "Error al enviar la invitación."
+            }
+        }
+    },
+    "Driver": {
+        "Header": {
+            "title": "App Conductor",
+            "profile": "Perfil",
+            "logout": "Cerrar Sesión"
+        },
+        "Profile": {
+            "title": "Editar Perfil",
+            "description": "Realice cambios en su perfil aquí. Haga clic en guardar cuando termine.",
+            "name": "Nombre",
+            "phone": "Teléfono",
+            "license": "Licencia",
+            "submit": "Guardar cambios",
+            "submitting": "Guardando...",
+            "updated": "Perfil Actualizado",
+            "saved": "Su información ha sido guardada.",
+            "error": "Error al actualizar el perfil."
+        },
+        "Roadmaps": {
+            "title": "Mis Hojas de Ruta",
+            "Tabs": {
+                "today": "Hoy",
+                "upcoming": "Próximos",
+                "history": "Historial"
+            },
+            "Card": {
+                "start": "Iniciar Viaje",
+                "complete": "Completar Viaje",
+                "downloadPdf": "Descargar PDF",
+                "generatePdf": "Generar PDF",
+                "starting": "Iniciando...",
+                "generating": "Generando...",
+                "completing": "Completando...",
+                "pax": "pax"
+            },
+            "Status": {
+                "Unassigned": "Sin Asignar",
+                "Pending": "Pendiente",
+                "InProgress": "En Progreso",
+                "Completed": "Completado",
+                "Invoiced": "Facturado",
+                "Cancelled": "Cancelado"
+            }
+        }
+    },
+    "Landing": {
+        "Hero": {
+            "badge": "NUEVO: VERSIÓN 2.0",
+            "title": "Control Total para tu <span>Flota de Autobuses</span>",
+            "subtitle": "La plataforma integral que centraliza tu operativa: Hojas de ruta, Facturación Verifactu, App de Conductores y Web Corporativa.",
+            "ctaPrimary": "Solicitar Demo",
+            "ctaSecondary": "Explorar Funciones",
+            "benefit1": "Sin instalación",
+            "benefit2": "Soporte 24/7",
+            "benefit3": "Actualizaciones gratuitas",
+            "whatsappMessage": "Hola, me gustaría solicitar una demo de Bus Transfer Control."
+        },
+        "Features": {
+            "title": "Todo lo que necesitas en un solo lugar",
+            "subtitle": "Olvídate de usar múltiples herramientas desconectadas. Bus Transfer Control unifica tu negocio.",
+            "items": {
+                "fleet": {
+                    "title": "Control de Flota 360º",
+                    "description": "Gestiona vehículos, mantenimientos y asignación de conductores en tiempo real."
+                },
+                "roadmaps": {
+                    "title": "Hojas de Ruta Inteligentes",
+                    "description": "Generación automática de PDFs, envío por email y trazabilidad completa."
+                },
+                "app": {
+                    "title": "App para Conductores",
+                    "description": "Tus conductores reciben servicios y actualizan estados desde su móvil."
+                },
+                "billing": {
+                    "title": "Facturación Verifactu",
+                    "description": "Cumple con la normativa antifraude y TicketBAI. Emisión de facturas con QR."
+                },
+                "web": {
+                    "title": "Tu Web Corporativa",
+                    "description": "Incluye una página web moderna con SEO optimizado para tu empresa."
+                },
+                "booking": {
+                    "title": "Motor de Reservas",
+                    "description": "Cotizador instantáneo para que tus clientes reserven 24/7."
+                }
+            }
+        },
+        "Turnkey": {
+            "badge": "LLAVES EN MANO",
+            "title": "Tu sistema listo en menos de 2 semanas",
+            "description": "Sabemos que no tienes tiempo que perder. Nos encargamos de la configuración inicial, importación de datos y formación.",
+            "speed": {
+                "title": "Implementación Rápida",
+                "description": "En 14 días tendrás tu sistema operativo y a tu equipo formado."
+            },
+            "stripe": {
+                "title": "Pasarela de Pagos Integrada",
+                "description": "Cobra a tus clientes al instante con Stripe. Seguro y automático."
+            },
+            "timeline": {
+                "setup": "Configuración Inicial",
+                "import": "Importación de Datos",
+                "training": "Formación de Equipo",
+                "launch": "Lanzamiento Oficial"
+            }
+        },
+        "Future": {
+            "title": "Siempre evolucionando",
+            "subtitle": "Nuestro software crece contigo y con la normativa.",
+            "feature": {
+                "title": "Control de Horario",
+                "description": "Próximamente: Registro de jornada laboral integrado para cumplir con la ley española.",
+                "compliance": "100% Adaptado a la Normativa"
+            }
+        }
+    }
+}
