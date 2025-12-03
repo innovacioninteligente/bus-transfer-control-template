@@ -8,7 +8,7 @@ export function TurnkeySection() {
 
     return (
         <section className="py-20 bg-background border-y">
-            <div className="container px-4 md:px-6 mx-auto">
+            <div className="w-full px-4 md:w-[80vw] md:px-0 mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
                     <div className="space-y-6">
                         <div className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-100">

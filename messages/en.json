@@ -1,4 +1,8 @@
 {
+    "Metadata": {
+        "title": "Bus Transfer Control",
+        "description": "Premium transfer services in Mallorca"
+    },
     "Index": {
         "title": "Premium Bus Transfers",
         "Hero": {
@@ -40,7 +44,21 @@
             "contactUs": "Contact Us"
         },
         "Footer": {
-            "rights": "© {year} Bus Transfer Control. All rights reserved."
+            "rights": "© {year} Bus Transfer Control. All rights reserved.",
+            "poweredBy": "Powered by",
+            "description": "The all-in-one platform for bus fleet management. Roadmaps, billing, and driver app.",
+            "Product": {
+                "title": "Product",
+                "features": "Features",
+                "pricing": "Pricing",
+                "demo": "Demo"
+            },
+            "Legal": {
+                "title": "Legal",
+                "privacy": "Privacy",
+                "terms": "Terms",
+                "cookies": "Cookies"
+            }
         }
     },
     "Header": {
@@ -450,27 +468,63 @@
             "items": {
                 "fleet": {
                     "title": "360º Fleet Control",
-                    "description": "Manage vehicles, maintenance, and driver assignment in real-time."
+                    "description": "Manage vehicles, maintenance, and driver assignment in real-time.",
+                    "list": [
+                        "Real-time tracking of every vehicle.",
+                        "Preventive and corrective maintenance management.",
+                        "Smart assignment of drivers and vehicles.",
+                        "Documentation and expiration control."
+                    ]
                 },
                 "roadmaps": {
                     "title": "Smart Roadmaps",
-                    "description": "Automatic PDF generation, email sending, and full traceability."
+                    "description": "Automatic PDF generation, email sending, and full traceability.",
+                    "list": [
+                        "Automatic generation of PDF roadmaps.",
+                        "Direct sending to drivers and clients.",
+                        "Digital history of all performed services.",
+                        "Customization with your corporate image."
+                    ]
                 },
                 "app": {
                     "title": "Driver App",
-                    "description": "Your drivers receive services and update statuses from their mobile."
+                    "description": "Your drivers receive services and update statuses from their mobile.",
+                    "list": [
+                        "Real-time service reception.",
+                        "Status updates (En route, On board, Finished).",
+                        "Digital client signature in the app.",
+                        "Direct chat with headquarters."
+                    ]
                 },
                 "billing": {
                     "title": "Verifactu Billing",
-                    "description": "Complies with anti-fraud regulations and TicketBAI. Invoice issuance with QR."
+                    "description": "Complies with anti-fraud regulations and TicketBAI. Invoice issuance with QR.",
+                    "list": [
+                        "Issuance of invoices adapted to anti-fraud law.",
+                        "Generation of Verifactu QR codes.",
+                        "Automatic submission to tax authorities.",
+                        "Collection and expiration management."
+                    ]
                 },
                 "web": {
                     "title": "Your Corporate Website",
-                    "description": "Includes a modern website with optimized SEO for your company."
+                    "description": "Includes a modern website with optimized SEO for your company.",
+                    "list": [
+                        "Modern and mobile-adapted design.",
+                        "SEO optimization for search engines.",
+                        "Integration with the booking engine.",
+                        "Easy-to-use content management panel."
+                    ]
                 },
                 "booking": {
                     "title": "Booking Engine",
-                    "description": "Instant quoter for your clients to book 24/7."
+                    "description": "Instant quoter for your clients to book 24/7.",
+                    "list": [
+                        "Instant transfer quoting.",
+                        "24/7 online bookings without human intervention.",
+                        "Integration with payment gateways.",
+                        "Automatic email confirmation."
+                    ]
                 }
             }
         },
@@ -493,14 +547,33 @@
                 "launch": "Official Launch"
             }
         },
-        "Future": {
-            "title": "Always evolving",
-            "subtitle": "Our software grows with you and regulations.",
-            "feature": {
-                "title": "Time Control",
-                "description": "Coming Soon: Integrated work schedule registration to comply with Spanish law.",
-                "compliance": "100% Compliant"
+        "TimeTracking": {
+            "title": "Time Tracking & Legal Compliance",
+            "subtitle": "Comply with Spanish work schedule registration regulations effortlessly.",
+            "features": {
+                "clockIn": {
+                    "title": "Digital Clock-in",
+                    "description": "Check-in, check-out, and breaks from the mobile app or web."
+                },
+                "geolocation": {
+                    "title": "Geolocation",
+                    "description": "Exact location of the clock-in for greater control and transparency."
+                },
+                "reports": {
+                    "title": "Inspection Reports",
+                    "description": "Generation of official reports ready to present for labor inspection."
+                },
+                "compliance": {
+                    "title": "Spanish Regulations",
+                    "description": "Adapted to Royal Decree-law 8/2019 on urgent social protection measures."
+                }
             }
+        },
+        "BrilliantPlan": {
+            "title": "Have a brilliant idea?",
+            "subtitle": "If your business needs a custom technological solution that goes beyond the standard, we are your tech partner.",
+            "description": "At ConsultorIA we don't just offer software, we build your company's future with you. Tell us your vision and we'll provide the technology.",
+            "cta": "Let's Talk About Your Project"
         }
     }
 }

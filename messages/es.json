@@ -1,4 +1,8 @@
 {
+    "Metadata": {
+        "title": "Bus Transfer Control",
+        "description": "Servicios de traslado premium en Mallorca"
+    },
     "Index": {
         "title": "Traslados en Autobús Premium",
         "Hero": {
@@ -40,7 +44,21 @@
             "contactUs": "Contáctenos"
         },
         "Footer": {
-            "rights": "© {year} Bus Transfer Control. Todos los derechos reservados."
+            "rights": "© {year} Bus Transfer Control. Todos los derechos reservados.",
+            "poweredBy": "Potenciado por",
+            "description": "La plataforma integral para la gestión de flotas de autobuses. Hojas de ruta, facturación y app de conductores.",
+            "Product": {
+                "title": "Producto",
+                "features": "Características",
+                "pricing": "Precios",
+                "demo": "Demo"
+            },
+            "Legal": {
+                "title": "Legal",
+                "privacy": "Privacidad",
+                "terms": "Términos",
+                "cookies": "Cookies"
+            }
         }
     },
     "Header": {
@@ -450,27 +468,63 @@
             "items": {
                 "fleet": {
                     "title": "Control de Flota 360º",
-                    "description": "Gestiona vehículos, mantenimientos y asignación de conductores en tiempo real."
+                    "description": "Gestiona vehículos, mantenimientos y asignación de conductores en tiempo real.",
+                    "list": [
+                        "Seguimiento en tiempo real de cada vehículo.",
+                        "Gestión de mantenimientos preventivos y correctivos.",
+                        "Asignación inteligente de conductores y vehículos.",
+                        "Control de documentación y vencimientos."
+                    ]
                 },
                 "roadmaps": {
                     "title": "Hojas de Ruta Inteligentes",
-                    "description": "Generación automática de PDFs, envío por email y trazabilidad completa."
+                    "description": "Generación automática de PDFs, envío por email y trazabilidad completa.",
+                    "list": [
+                        "Generación automática de hojas de ruta en PDF.",
+                        "Envío directo a conductores y clientes.",
+                        "Histórico digital de todos los servicios realizados.",
+                        "Personalización con tu imagen corporativa."
+                    ]
                 },
                 "app": {
                     "title": "App para Conductores",
-                    "description": "Tus conductores reciben servicios y actualizan estados desde su móvil."
+                    "description": "Tus conductores reciben servicios y actualizan estados desde su móvil.",
+                    "list": [
+                        "Recepción de servicios en tiempo real.",
+                        "Actualización de estados (En camino, A bordo, Finalizado).",
+                        "Firma digital de clientes en la app.",
+                        "Chat directo con la central."
+                    ]
                 },
                 "billing": {
                     "title": "Facturación Verifactu",
-                    "description": "Cumple con la normativa antifraude y TicketBAI. Emisión de facturas con QR."
+                    "description": "Cumple con la normativa antifraude y TicketBAI. Emisión de facturas con QR.",
+                    "list": [
+                        "Emisión de facturas adaptadas a la ley antifraude.",
+                        "Generación de códigos QR Verifactu.",
+                        "Envío automático a la administración tributaria.",
+                        "Gestión de cobros y vencimientos."
+                    ]
                 },
                 "web": {
                     "title": "Tu Web Corporativa",
-                    "description": "Incluye una página web moderna con SEO optimizado para tu empresa."
+                    "description": "Incluye una página web moderna con SEO optimizado para tu empresa.",
+                    "list": [
+                        "Diseño moderno y adaptado a móviles.",
+                        "Optimización SEO para motores de búsqueda.",
+                        "Integración con el motor de reservas.",
+                        "Panel de gestión de contenidos fácil de usar."
+                    ]
                 },
                 "booking": {
                     "title": "Motor de Reservas",
-                    "description": "Cotizador instantáneo para que tus clientes reserven 24/7."
+                    "description": "Cotizador instantáneo para que tus clientes reserven 24/7.",
+                    "list": [
+                        "Cotización instantánea de traslados.",
+                        "Reservas online 24/7 sin intervención humana.",
+                        "Integración con pasarelas de pago.",
+                        "Confirmación automática por email."
+                    ]
                 }
             }
         },
@@ -501,6 +555,34 @@
                 "description": "Próximamente: Registro de jornada laboral integrado para cumplir con la ley española.",
                 "compliance": "100% Adaptado a la Normativa"
             }
+        },
+        "TimeTracking": {
+            "title": "Control de Horario y Cumplimiento Legal",
+            "subtitle": "Cumple con la normativa española de registro de jornada laboral sin esfuerzo.",
+            "features": {
+                "clockIn": {
+                    "title": "Fichaje Digital",
+                    "description": "Registro de entrada, salida y pausas desde la app móvil o web."
+                },
+                "geolocation": {
+                    "title": "Geolocalización",
+                    "description": "Ubicación exacta del fichaje para mayor control y transparencia."
+                },
+                "reports": {
+                    "title": "Informes para Inspección",
+                    "description": "Generación de informes oficiales listos para presentar ante una inspección de trabajo."
+                },
+                "compliance": {
+                    "title": "Normativa Española",
+                    "description": "Adaptado al Real Decreto-ley 8/2019 de medidas urgentes de protección social."
+                }
+            }
+        },
+        "BrilliantPlan": {
+            "title": "¿Tienes una idea brillante?",
+            "subtitle": "Si tu negocio necesita una solución tecnológica a medida que va más allá de lo estándar, somos tu socio tecnológico.",
+            "description": "En ConsultorIA no solo ofrecemos software, construimos el futuro de tu empresa contigo. Cuéntanos tu visión y nosotros pondremos la tecnología.",
+            "cta": "Hablemos de tu Proyecto"
         }
     }
 }

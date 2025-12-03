@@ -1,4 +1,8 @@
 {
+    "Metadata": {
+        "title": "Bus Transfer Control",
+        "description": "Premium transferdiensten op Mallorca"
+    },
     "Index": {
         "title": "Premium Bustransfers",
         "Hero": {
@@ -40,7 +44,21 @@
             "contactUs": "Neem Contact Op"
         },
         "Footer": {
-            "rights": "© {year} Bus Transfer Control. Alle rechten voorbehouden."
+            "rights": "© {year} Bus Transfer Control. Alle rechten voorbehouden.",
+            "poweredBy": "Aangedreven door",
+            "description": "Het alles-in-één platform voor busvlootbeheer. Routeplannen, facturering en chauffeurs-app.",
+            "Product": {
+                "title": "Product",
+                "features": "Functies",
+                "pricing": "Prijzen",
+                "demo": "Demo"
+            },
+            "Legal": {
+                "title": "Juridisch",
+                "privacy": "Privacy",
+                "terms": "Voorwaarden",
+                "cookies": "Cookies"
+            }
         }
     },
     "Header": {
@@ -118,27 +136,63 @@
             "items": {
                 "fleet": {
                     "title": "360º Vlootbeheer",
-                    "description": "Beheer voertuigen, onderhoud en chauffeurstoewijzing in realtime."
+                    "description": "Beheer voertuigen, onderhoud en chauffeurstoewijzing in realtime.",
+                    "list": [
+                        "Realtime tracking van elk voertuig.",
+                        "Beheer van preventief en correctief onderhoud.",
+                        "Slimme toewijzing van chauffeurs en voertuigen.",
+                        "Documentatie- en verloopbeheer."
+                    ]
                 },
                 "roadmaps": {
                     "title": "Slimme Routeplannen",
-                    "description": "Automatische PDF-generatie, e-mailverzending en volledige traceerbaarheid."
+                    "description": "Automatische PDF-generatie, e-mailverzending en volledige traceerbaarheid.",
+                    "list": [
+                        "Automatische generatie van routeplannen in PDF.",
+                        "Directe verzending naar chauffeurs en klanten.",
+                        "Digitale historie van alle uitgevoerde diensten.",
+                        "Aanpassing met uw huisstijl."
+                    ]
                 },
                 "app": {
                     "title": "Chauffeurs-app",
-                    "description": "Uw chauffeurs ontvangen diensten en werken statussen bij vanaf hun mobiel."
+                    "description": "Uw chauffeurs ontvangen diensten en werken statussen bij vanaf hun mobiel.",
+                    "list": [
+                        "Realtime ontvangst van diensten.",
+                        "Statusupdates (Onderweg, Aan boord, Voltooid).",
+                        "Digitale handtekening van klanten in de app.",
+                        "Directe chat met het hoofdkantoor."
+                    ]
                 },
                 "billing": {
                     "title": "Verifactu Facturering",
-                    "description": "Voldoet aan anti-fraude regelgeving en TicketBAI. Factuuruitgifte met QR."
+                    "description": "Voldoet aan anti-fraude regelgeving en TicketBAI. Factuuruitgifte met QR.",
+                    "list": [
+                        "Uitgifte van facturen aangepast aan anti-fraudewet.",
+                        "Generatie van Verifactu QR-codes.",
+                        "Automatische indiening bij belastingdienst.",
+                        "Incasso- en vervalbeheer."
+                    ]
                 },
                 "web": {
                     "title": "Uw Bedrijfswebsite",
-                    "description": "Inclusief een moderne website met geoptimaliseerde SEO voor uw bedrijf."
+                    "description": "Inclusief een moderne website met geoptimaliseerde SEO voor uw bedrijf.",
+                    "list": [
+                        "Modern en mobiel-aangepast ontwerp.",
+                        "SEO-optimalisatie voor zoekmachines.",
+                        "Integratie met de boekingsmachine.",
+                        "Eenvoudig te gebruiken contentbeheerpaneel."
+                    ]
                 },
                 "booking": {
                     "title": "Boekingsmachine",
-                    "description": "Directe offertecalculator zodat uw klanten 24/7 kunnen boeken."
+                    "description": "Directe offertecalculator zodat uw klanten 24/7 kunnen boeken.",
+                    "list": [
+                        "Directe transferoffertes.",
+                        "24/7 online boekingen zonder menselijke tussenkomst.",
+                        "Integratie met betaalpoorten.",
+                        "Automatische e-mailbevestiging."
+                    ]
                 }
             }
         },
@@ -161,14 +215,33 @@
                 "launch": "Officiële Lancering"
             }
         },
-        "Future": {
-            "title": "Altijd in ontwikkeling",
-            "subtitle": "Onze software groeit met u en de regelgeving mee.",
-            "feature": {
-                "title": "Tijdregistratie",
-                "description": "Binnenkort: Geïntegreerde werkurenregistratie om te voldoen aan de Spaanse wetgeving.",
-                "compliance": "100% Conform"
+        "TimeTracking": {
+            "title": "Tijdregistratie & Wettelijke Naleving",
+            "subtitle": "Voldoe moeiteloos aan de Spaanse regelgeving voor werkurenregistratie.",
+            "features": {
+                "clockIn": {
+                    "title": "Digitaal Inklokken",
+                    "description": "Inchecken, uitchecken en pauzes via de mobiele app of web."
+                },
+                "geolocation": {
+                    "title": "Geolocatie",
+                    "description": "Exacte locatie van het inklokken voor meer controle en transparantie."
+                },
+                "reports": {
+                    "title": "Inspectierapporten",
+                    "description": "Generatie van officiële rapporten klaar om te presenteren bij arbeidsinspectie."
+                },
+                "compliance": {
+                    "title": "Spaanse Regelgeving",
+                    "description": "Aangepast aan Koninklijk Wetsbesluit 8/2019 over dringende sociale beschermingsmaatregelen."
+                }
             }
+        },
+        "BrilliantPlan": {
+            "title": "Heeft u een briljant idee?",
+            "subtitle": "Als uw bedrijf een technologische oplossing op maat nodig heeft die verder gaat dan de standaard, zijn wij uw technische partner.",
+            "description": "Bij ConsultorIA bieden we niet alleen software, we bouwen samen met u aan de toekomst van uw bedrijf. Vertel ons uw visie en wij leveren de technologie.",
+            "cta": "Laten we praten over uw project"
         }
     }
 }

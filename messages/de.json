@@ -1,4 +1,8 @@
 {
+    "Metadata": {
+        "title": "Bus Transfer Control",
+        "description": "Premium-Transferdienste auf Mallorca"
+    },
     "Index": {
         "title": "Premium Bustransfers",
         "Hero": {
@@ -40,7 +44,21 @@
             "contactUs": "Kontaktieren Sie uns"
         },
         "Footer": {
-            "rights": "© {year} Bus Transfer Control. Alle Rechte vorbehalten."
+            "rights": "© {year} Bus Transfer Control. Alle Rechte vorbehalten.",
+            "poweredBy": "Bereitgestellt von",
+            "description": "Die All-in-One-Plattform für Busflottenmanagement. Fahrpläne, Abrechnung und Fahrer-App.",
+            "Product": {
+                "title": "Produkt",
+                "features": "Funktionen",
+                "pricing": "Preise",
+                "demo": "Demo"
+            },
+            "Legal": {
+                "title": "Rechtliches",
+                "privacy": "Datenschutz",
+                "terms": "AGB",
+                "cookies": "Cookies"
+            }
         }
     },
     "Header": {
@@ -118,27 +136,63 @@
             "items": {
                 "fleet": {
                     "title": "360º Flottenkontrolle",
-                    "description": "Verwalten Sie Fahrzeuge, Wartung und Fahrerzuweisung in Echtzeit."
+                    "description": "Verwalten Sie Fahrzeuge, Wartung und Fahrerzuweisung in Echtzeit.",
+                    "list": [
+                        "Echtzeit-Tracking jedes Fahrzeugs.",
+                        "Verwaltung von präventiver und korrigierender Wartung.",
+                        "Intelligente Zuweisung von Fahrern und Fahrzeugen.",
+                        "Dokumentations- und Ablaufkontrolle."
+                    ]
                 },
                 "roadmaps": {
                     "title": "Intelligente Fahrpläne",
-                    "description": "Automatische PDF-Erstellung, E-Mail-Versand und vollständige Rückverfolgbarkeit."
+                    "description": "Automatische PDF-Erstellung, E-Mail-Versand und vollständige Rückverfolgbarkeit.",
+                    "list": [
+                        "Automatische Erstellung von Fahrplänen im PDF-Format.",
+                        "Direkter Versand an Fahrer und Kunden.",
+                        "Digitale Historie aller durchgeführten Dienste.",
+                        "Anpassung mit Ihrem Firmenimage."
+                    ]
                 },
                 "app": {
                     "title": "Fahrer-App",
-                    "description": "Ihre Fahrer erhalten Dienste und aktualisieren den Status von ihrem Handy aus."
+                    "description": "Ihre Fahrer erhalten Dienste und aktualisieren den Status von ihrem Handy aus.",
+                    "list": [
+                        "Echtzeit-Empfang von Diensten.",
+                        "Statusaktualisierung (Unterwegs, An Bord, Beendet).",
+                        "Digitale Kundenunterschrift in der App.",
+                        "Direkter Chat mit der Zentrale."
+                    ]
                 },
                 "billing": {
                     "title": "Verifactu-Abrechnung",
-                    "description": "Erfüllt die Anti-Betrugs-Vorschriften und TicketBAI. Rechnungsausstellung mit QR."
+                    "description": "Erfüllt die Anti-Betrugs-Vorschriften und TicketBAI. Rechnungsausstellung mit QR.",
+                    "list": [
+                        "Ausstellung von Rechnungen gemäß Anti-Betrugs-Gesetz.",
+                        "Generierung von Verifactu-QR-Codes.",
+                        "Automatische Übermittlung an die Steuerbehörden.",
+                        "Inkasso- und Fälligkeitsmanagement."
+                    ]
                 },
                 "web": {
                     "title": "Ihre Unternehmenswebsite",
-                    "description": "Beinhaltet eine moderne Website mit optimiertem SEO für Ihr Unternehmen."
+                    "description": "Beinhaltet eine moderne Website mit optimiertem SEO für Ihr Unternehmen.",
+                    "list": [
+                        "Modernes und mobiloptimiertes Design.",
+                        "SEO-Optimierung für Suchmaschinen.",
+                        "Integration mit der Buchungsmaschine.",
+                        "Einfach zu bedienendes Content-Management-Panel."
+                    ]
                 },
                 "booking": {
                     "title": "Buchungsmaschine",
-                    "description": "Sofortiger Preisrechner, damit Ihre Kunden rund um die Uhr buchen können."
+                    "description": "Sofortiger Preisrechner, damit Ihre Kunden rund um die Uhr buchen können.",
+                    "list": [
+                        "Sofortige Transferangebote.",
+                        "24/7 Online-Buchungen ohne menschliches Eingreifen.",
+                        "Integration mit Zahlungsgateways.",
+                        "Automatische E-Mail-Bestätigung."
+                    ]
                 }
             }
         },
@@ -161,14 +215,33 @@
                 "launch": "Offizieller Start"
             }
         },
-        "Future": {
-            "title": "Immer in Entwicklung",
-            "subtitle": "Unsere Software wächst mit Ihnen und den Vorschriften.",
-            "feature": {
-                "title": "Zeiterfassung",
-                "description": "Demnächst: Integrierte Arbeitszeiterfassung zur Einhaltung des spanischen Gesetzes.",
-                "compliance": "100% Konform"
+        "TimeTracking": {
+            "title": "Zeiterfassung & Rechtliche Konformität",
+            "subtitle": "Erfüllen Sie die spanischen Vorschriften zur Arbeitszeiterfassung mühelos.",
+            "features": {
+                "clockIn": {
+                    "title": "Digitales Stempeln",
+                    "description": "Check-in, Check-out und Pausen über die mobile App oder das Web."
+                },
+                "geolocation": {
+                    "title": "Geolokalisierung",
+                    "description": "Exakter Standort der Stempelung für mehr Kontrolle und Transparenz."
+                },
+                "reports": {
+                    "title": "Inspektionsberichte",
+                    "description": "Erstellung offizieller Berichte zur Vorlage bei der Arbeitsinspektion."
+                },
+                "compliance": {
+                    "title": "Spanische Vorschriften",
+                    "description": "Angepasst an das Königliche Gesetzesdekret 8/2019 über dringende soziale Schutzmaßnahmen."
+                }
             }
+        },
+        "BrilliantPlan": {
+            "title": "Haben Sie eine brillante Idee?",
+            "subtitle": "Wenn Ihr Unternehmen eine maßgeschneiderte technologische Lösung benötigt, die über den Standard hinausgeht, sind wir Ihr Technologiepartner.",
+            "description": "Bei ConsultorIA bieten wir nicht nur Software an, wir bauen gemeinsam mit Ihnen die Zukunft Ihres Unternehmens. Erzählen Sie uns Ihre Vision und wir liefern die Technologie.",
+            "cta": "Lassen Sie uns über Ihr Projekt sprechen"
         }
     }
 }

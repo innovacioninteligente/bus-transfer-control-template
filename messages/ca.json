@@ -1,4 +1,8 @@
 {
+    "Metadata": {
+        "title": "Bus Transfer Control",
+        "description": "Serveis de trasllat premium a Mallorca"
+    },
     "Index": {
         "title": "Trasllats en Autobús Premium",
         "Hero": {
@@ -40,7 +44,21 @@
             "contactUs": "Contacta'ns"
         },
         "Footer": {
-            "rights": "© {year} Bus Transfer Control. Tots els drets reservats."
+            "rights": "© {year} Bus Transfer Control. Tots els drets reservats.",
+            "poweredBy": "Potenciat per",
+            "description": "La plataforma integral per a la gestió de flotes d'autobusos. Fulls de ruta, facturació i app de conductors.",
+            "Product": {
+                "title": "Producte",
+                "features": "Característiques",
+                "pricing": "Preus",
+                "demo": "Demo"
+            },
+            "Legal": {
+                "title": "Legal",
+                "privacy": "Privacitat",
+                "terms": "Termes",
+                "cookies": "Cookies"
+            }
         }
     },
     "Header": {
@@ -118,27 +136,63 @@
             "items": {
                 "fleet": {
                     "title": "Control de Flota 360º",
-                    "description": "Gestiona vehicles, manteniments i assignació de conductors en temps real."
+                    "description": "Gestiona vehicles, manteniments i assignació de conductors en temps real.",
+                    "list": [
+                        "Seguiment en temps real de cada vehicle.",
+                        "Gestió de manteniments preventius i correctius.",
+                        "Assignació intel·ligent de conductors i vehicles.",
+                        "Control de documentació i venciments."
+                    ]
                 },
                 "roadmaps": {
                     "title": "Fulls de Ruta Intel·ligents",
-                    "description": "Generació automàtica de PDFs, enviament per email i traçabilitat completa."
+                    "description": "Generació automàtica de PDFs, enviament per email i traçabilitat completa.",
+                    "list": [
+                        "Generació automàtica de fulls de ruta en PDF.",
+                        "Enviament directe a conductors i clients.",
+                        "Històric digital de tots els serveis realitzats.",
+                        "Personalització amb la teva imatge corporativa."
+                    ]
                 },
                 "app": {
                     "title": "App per a Conductors",
-                    "description": "Els teus conductors reben serveis i actualitzen estats des del seu mòbil."
+                    "description": "Els teus conductors reben serveis i actualitzen estats des del seu mòbil.",
+                    "list": [
+                        "Recepció de serveis en temps real.",
+                        "Actualització d'estats (En camí, A bord, Finalitzat).",
+                        "Signatura digital de clients a l'app.",
+                        "Xat directe amb la central."
+                    ]
                 },
                 "billing": {
                     "title": "Facturació Verifactu",
-                    "description": "Compleix amb la normativa antifrau i TicketBAI. Emissió de factures amb QR."
+                    "description": "Compleix amb la normativa antifrau i TicketBAI. Emissió de factures amb QR.",
+                    "list": [
+                        "Emissió de factures adaptades a la llei antifrau.",
+                        "Generació de codis QR Verifactu.",
+                        "Enviament automàtic a l'administració tributària.",
+                        "Gestió de cobraments i venciments."
+                    ]
                 },
                 "web": {
                     "title": "La teva Web Corporativa",
-                    "description": "Inclou una pàgina web moderna amb SEO optimitzat per a la teva empresa."
+                    "description": "Inclou una pàgina web moderna amb SEO optimitzat per a la teva empresa.",
+                    "list": [
+                        "Disseny modern i adaptat a mòbils.",
+                        "Optimització SEO per a motors de cerca.",
+                        "Integració amb el motor de reserves.",
+                        "Panell de gestió de continguts fàcil d'utilitzar."
+                    ]
                 },
                 "booking": {
                     "title": "Motor de Reserves",
-                    "description": "Cotitzador instantani perquè els teus clients reservin 24/7."
+                    "description": "Cotitzador instantani perquè els teus clients reservin 24/7.",
+                    "list": [
+                        "Cotització instantània de trasllats.",
+                        "Reserves online 24/7 sense intervenció humana.",
+                        "Integració amb passarel·les de pagament.",
+                        "Confirmació automàtica per email."
+                    ]
                 }
             }
         },
@@ -161,14 +215,33 @@
                 "launch": "Llançament Oficial"
             }
         },
-        "Future": {
-            "title": "Sempre evolucionant",
-            "subtitle": "El nostre programari creix amb tu i amb la normativa.",
-            "feature": {
-                "title": "Control d'Horari",
-                "description": "Properament: Registre de jornada laboral integrat per complir amb la llei espanyola.",
-                "compliance": "100% Adaptat a la Normativa"
+        "TimeTracking": {
+            "title": "Control d'Horari i Compliment Legal",
+            "subtitle": "Compleix amb la normativa espanyola de registre de jornada laboral sense esforç.",
+            "features": {
+                "clockIn": {
+                    "title": "Fitxatge Digital",
+                    "description": "Registre d'entrada, sortida i pauses des de l'app mòbil o web."
+                },
+                "geolocation": {
+                    "title": "Geolocalització",
+                    "description": "Ubicació exacta del fitxatge per a major control i transparència."
+                },
+                "reports": {
+                    "title": "Informes per a Inspecció",
+                    "description": "Generació d'informes oficials llestos per presentar davant una inspecció de treball."
+                },
+                "compliance": {
+                    "title": "Normativa Espanyola",
+                    "description": "Adaptat al Reial Decret-llei 8/2019 de mesures urgents de protecció social."
+                }
             }
+        },
+        "BrilliantPlan": {
+            "title": "Tens una idea brillant?",
+            "subtitle": "Si el teu negoci necessita una solució tecnològica a mida que va més enllà de l'estàndard, som el teu soci tecnològic.",
+            "description": "A ConsultorIA no només oferim programari, construïm el futur de la teva empresa amb tu. Explica'ns la teva visió i nosaltres posarem la tecnologia.",
+            "cta": "Parlem del teu Projecte"
         }
     }
 }

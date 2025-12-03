@@ -8,12 +8,16 @@ const Header = () => {
   const t = useTranslations('Header');
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/95 backdrop-blur supports-[backdrop-filter]:bg-black/60 text-white">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
+    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
+      <div className="w-full px-4 md:w-[80vw] md:px-0 mx-auto flex h-16 items-center justify-between">
         <div className="flex items-center gap-2">
           <Link href="/" className='flex items-center gap-2'>
-            <Car className="h-7 w-7 text-amber-500" />
-            <h1 className="text-xl font-bold tracking-tight text-white">
+            <img
+              src="https://firebasestorage.googleapis.com/v0/b/local-digital-eye.firebasestorage.app/o/public%2Fimages%2Flogo.png?alt=media&token=605ffe6e-2468-4c1c-a589-4388ee449481"
+              alt="Bus Transfer Control Logo"
+              className="h-12 w-auto"
+            />
+            <h1 className="text-xl font-bold tracking-tight text-foreground">
               {t('title')}
             </h1>
           </Link>

@@ -8,7 +8,7 @@ export function FutureRoadmap() {
 
     return (
         <section className="py-20 bg-slate-900 text-white">
-            <div className="container px-4 md:px-6 mx-auto text-center">
+            <div className="w-full px-4 md:w-[80vw] md:px-0 mx-auto text-center">
                 <div className="max-w-3xl mx-auto space-y-8">
                     <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">
                         {t('title')}

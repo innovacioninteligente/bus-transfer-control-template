@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import '../globals.css';
@@ -21,19 +21,27 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
+
   return {
-    title: 'Bus Transfer Control',
-    description: 'Premium transfer services in Mallorca',
+    title: t('title'),
+    description: t('description'),
+    icons: {
+      icon: '/favicon.png',
+      shortcut: '/favicon.png',
+      apple: '/favicon.png',
+    },
     openGraph: {
-      title: 'Bus Transfer Control',
-      description: 'Premium transfer services in Mallorca',
+      title: t('title'),
+      description: t('description'),
       url: 'https://bustransfercontrol.com',
       siteName: 'Bus Transfer Control',
       images: [
         {
-          url: 'https://bustransfercontrol.com/og-image.jpg',
-          width: 1200,
-          height: 630,
+          url: 'https://firebasestorage.googleapis.com/v0/b/local-digital-eye.firebasestorage.app/o/public%2Fimages%2Flogo.png?alt=media&token=605ffe6e-2468-4c1c-a589-4388ee449481',
+          width: 800,
+          height: 600,
+          alt: 'Bus Transfer Control Logo',
         },
       ],
       locale: locale,
@@ -67,7 +75,7 @@ export default async function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased min-h-screen bg-background">
         <NextIntlClientProvider messages={messages}>

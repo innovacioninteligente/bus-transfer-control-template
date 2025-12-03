@@ -1,10 +1,13 @@
 import { LandingHero } from "@/components/landing/landing-hero";
 import { FeaturesGrid } from "@/components/landing/features-grid";
 import { TurnkeySection } from "@/components/landing/turnkey-section";
-import { FutureRoadmap } from "@/components/landing/future-roadmap";
+import { TimeTrackingSection } from "@/components/landing/time-tracking-section";
+import { BrilliantPlanSection } from "@/components/landing/brilliant-plan-section";
 import Header from "@/components/layout/header";
 import { useTranslations } from 'next-intl';
 import { JsonLd } from "@/components/seo/json-ld";
+
+import { Footer } from "@/components/layout/footer";
 
 export default function Home() {
   const t = useTranslations('Index.Footer');
@@ -31,11 +34,10 @@ export default function Home() {
         <LandingHero />
         <FeaturesGrid />
         <TurnkeySection />
-        <FutureRoadmap />
+        <TimeTrackingSection />
+        <BrilliantPlanSection />
       </main>
-      <footer className="py-8 bg-background border-t text-center text-muted-foreground text-sm">
-        {t('rights', { year: new Date().getFullYear() })}
-      </footer>
+      <Footer />
     </div>
   );
 }
